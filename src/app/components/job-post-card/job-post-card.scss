@@ -173,6 +173,24 @@ h4 {
   font-weight: 600;
 }
 
+.entry-benefits span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-color: transparent;
+  background: var(--muted);
+}
+
+.entry-benefits .icon {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: currentColor;
+  color: var(--primary);
+}
+
 .tags-label {
   margin: 0 0 8px;
   color: var(--muted-foreground);

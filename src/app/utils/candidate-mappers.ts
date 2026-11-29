@@ -11,7 +11,6 @@ export function candidateToProfile(
     headline: candidate.headline,
     location: candidate.location,
     phone: candidate.phone,
-    desiredRole: candidate.desiredRole,
     yearsOfExperience: candidate.experienceYears,
     about: candidate.summary,
     avatarUrl: null,
@@ -43,6 +42,7 @@ export function candidateToJob(
     salary: `${candidate.experienceYears} ${experienceLabel}`,
     description: candidate.summary,
     tags: candidate.skills,
+    benefits: [],
     candidateProfile: candidateToProfile(candidate),
   };
 }

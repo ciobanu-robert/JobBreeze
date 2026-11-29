@@ -73,6 +73,18 @@
         >
         </app-skills-input>
       </div>
+      <div class="tags-field field-full">
+        <p class="tags-label">
+          {{ language.t('company.benefits') }}
+        </p>
+        <app-skills-input
+          placeholderKey="company.benefitPlaceholder"
+          addLabelKey="company.addBenefit"
+          [skills]="draft().benefits"
+          (changed)="setBenefits($event)"
+        >
+        </app-skills-input>
+      </div>
     </div>
 
     <div class="form-actions">
@@ -113,6 +125,19 @@
         <div class="entry-tags">
           @for (tag of job().tags; track tag) {
             <span>{{ tag }}</span>
+          }
+        </div>
+      }
+      @if (job().benefits.length) {
+        <div class="entry-tags entry-benefits">
+          @for (benefit of job().benefits; track benefit) {
+            <span>
+              <span
+                class="icon"
+                style="--icon: url(/assets/jobs/award.svg)"
+              ></span>
+              {{ benefit }}
+            </span>
           }
         </div>
       }

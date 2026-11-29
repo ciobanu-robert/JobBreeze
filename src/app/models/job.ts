@@ -13,6 +13,7 @@ export interface Job {
   salary: string;
   description: string;
   tags: string[];
+  benefits: string[];
   candidateProfile?: CandidateProfile;
   companyProfile?: CompanyProfile;
 }

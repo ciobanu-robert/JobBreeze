@@ -41,6 +41,7 @@ export class ProfileJobsTab {
       salary: '',
       description: '',
       tags: [],
+      benefits: [],
     };
     this.changed.emit([job, ...this.jobs()]);
     this.editingId.set(job.id);

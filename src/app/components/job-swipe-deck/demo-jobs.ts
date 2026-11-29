@@ -21,6 +21,12 @@ export const DEMO_JOBS: Job[] = [
       'regular usability sessions with real freelancers and translate that feedback directly ' +
       'into our design system.',
     tags: ['Figma', 'Design systems', 'Prototyping'],
+    benefits: [
+      'Remote budget',
+      'Learning stipend',
+      '30 days off',
+      'Stock options',
+    ],
   },
   {
     id: 'demo-2',
@@ -41,6 +47,12 @@ export const DEMO_JOBS: Job[] = [
       'clean code, fast feedback loops, and genuinely enjoying the people we work with. Expect ' +
       'a proper onboarding, a say in the tools we adopt, and zero bureaucracy.',
     tags: ['Angular', 'TypeScript', 'RxJS'],
+    benefits: [
+      'Private healthcare',
+      'Meal tickets',
+      'Gym membership',
+      'Hybrid schedule',
+    ],
   },
   {
     id: 'demo-3',
@@ -61,5 +73,11 @@ export const DEMO_JOBS: Job[] = [
       'quarterly business reviews, and act as the voice of the customer in every internal ' +
       'planning meeting. Prior experience in HR tech or enterprise SaaS is a strong plus.',
     tags: ['Communication', 'SaaS', 'CRM'],
+    benefits: [
+      'Performance bonus',
+      'Private healthcare',
+      'Team retreats',
+      'Modern office',
+    ],
   },
 ];

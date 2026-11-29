@@ -52,13 +52,37 @@
   transform: rotateY(180deg);
 }
 
+/*
+ * backface-visibility is ignored by descendants that get their own
+ * layer (scroll containers, mask-image), so the hidden face is also
+ * faded out. steps(2, jump-none) over the full flip duration jumps
+ * exactly at 50% (the 90deg edge-on point) and runs on the
+ * compositor in the same frame as the rotation, so it stays in sync.
+ */
+.card-face {
+  transition: opacity var(--flip-duration)
+    steps(2, jump-none);
+}
+
+.card-back,
+.flipped .card-front {
+  opacity: 0;
+}
+
+.flipped .card-back {
+  opacity: 1;
+}
+
 .face-body {
   display: flex;
   grid-row: 1;
+  min-width: 0;
   min-height: 0;
   flex-direction: column;
   gap: 14px;
+  overflow: hidden;
   padding: 22px 22px 14px;
+  overflow-wrap: anywhere;
 }
 
 .card-actions {
@@ -66,8 +90,8 @@
   grid-row: 2;
   padding: 0 22px 22px;
   transform: translateZ(1px);
-  transition: transform 0s linear
-    calc(var(--flip-duration) / 2);
+  transition: transform var(--flip-duration)
+    steps(2, jump-none);
 }
 
 .flipped .card-actions {
@@ -185,6 +209,7 @@
 
 .swipe-card-top {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 12px;
 }
@@ -223,6 +248,7 @@
 
 .job-meta {
   display: flex;
+  flex-shrink: 0;
   flex-wrap: wrap;
   gap: 8px;
 }

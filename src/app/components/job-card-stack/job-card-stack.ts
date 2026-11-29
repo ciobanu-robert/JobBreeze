@@ -27,5 +27,6 @@ export class JobCardStack {
     salary: '€3500-4500',
     description: this.language.t('jobCard.description'),
     tags: ['Figma', 'UX research', 'Prototyping'],
+    benefits: [],
   }));
 }

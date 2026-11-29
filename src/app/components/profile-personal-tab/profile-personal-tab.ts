@@ -12,12 +12,7 @@ import {
 import { ProfileSectionHeader } from '../profile-section-header/profile-section-header';
 
 type TextField =
-  | 'fullName'
-  | 'headline'
-  | 'location'
-  | 'phone'
-  | 'desiredRole'
-  | 'about';
+  'fullName' | 'headline' | 'location' | 'phone' | 'about';
 
 @Component({
   selector: 'app-profile-personal-tab',

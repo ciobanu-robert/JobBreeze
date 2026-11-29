@@ -5,7 +5,6 @@ export const EMPTY_PROFILE: CandidateProfile = {
   headline: '',
   location: '',
   phone: '',
-  desiredRole: '',
   yearsOfExperience: 0,
   about: '',
   avatarUrl: null,

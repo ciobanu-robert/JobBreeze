@@ -9,7 +9,6 @@ export interface CompanyProfile {
   location: string;
   size: string;
   founded: string;
-  benefits: string[];
   about: string;
   links: CompanyLinks;
 }

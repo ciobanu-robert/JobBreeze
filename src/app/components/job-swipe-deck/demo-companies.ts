@@ -8,12 +8,6 @@ const DEMO_COMPANIES: CompanyProfile[] = [
     location: 'Berlin · Remote-first',
     size: '24',
     founded: '2021',
-    benefits: [
-      'Remote budget',
-      'Learning stipend',
-      '30 days off',
-      'Stock options',
-    ],
     about:
       'Northwind Labs builds money tools for freelancers: ' +
       'invoicing, instant payouts and tax estimates in one ' +
@@ -32,12 +26,6 @@ const DEMO_COMPANIES: CompanyProfile[] = [
     location: 'Cluj-Napoca',
     size: '100-200',
     founded: '2014',
-    benefits: [
-      'Private healthcare',
-      'Meal tickets',
-      'Gym membership',
-      'Hybrid schedule',
-    ],
     about:
       'Vela Software makes scheduling and workforce tools ' +
       'used by 2,000+ companies. Product-led teams, short ' +
@@ -55,12 +43,6 @@ const DEMO_COMPANIES: CompanyProfile[] = [
     location: 'Bucharest',
     size: '50-100',
     founded: '2018',
-    benefits: [
-      'Performance bonus',
-      'Private healthcare',
-      'Team retreats',
-      'Modern office',
-    ],
     about:
       'Brightline helps e-commerce brands support their ' +
       'customers across chat, email and social, with an ' +

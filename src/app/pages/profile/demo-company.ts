@@ -7,12 +7,6 @@ export const DEMO_COMPANY_PROFILE: CompanyProfile = {
   location: 'București',
   size: '50-200',
   founded: '2016',
-  benefits: [
-    'Program hibrid',
-    'Abonament medical',
-    'Buget de training',
-    'Tichete de masă',
-  ],
   about:
     'Construim produse SaaS pentru retail și logistică, ' +
     'folosite zilnic de peste 300 de clienți din Europa. ' +
@@ -39,6 +33,12 @@ export const DEMO_COMPANY_JOBS: Job[] = [
       'pentru retaileri, alături de o echipă de 6 ' +
       'ingineri și un designer dedicat.',
     tags: ['React', 'TypeScript', 'GraphQL'],
+    benefits: [
+      'Program hibrid',
+      'Abonament medical',
+      'Buget de training',
+      'Tichete de masă',
+    ],
   },
   {
     id: 'novatech-2',
@@ -54,5 +54,10 @@ export const DEMO_COMPANY_JOBS: Job[] = [
       'Construiești API-uri scalabile pentru modulul de ' +
       'logistică și integrările cu partenerii noștri.',
     tags: ['Node.js', 'PostgreSQL', 'AWS'],
+    benefits: [
+      '100% remote',
+      'Abonament medical',
+      'Buget pentru echipament',
+    ],
   },
 ];

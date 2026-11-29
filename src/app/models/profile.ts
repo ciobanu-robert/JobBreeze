@@ -27,7 +27,6 @@ export interface CandidateProfile {
   headline: string;
   location: string;
   phone: string;
-  desiredRole: string;
   yearsOfExperience: number;
   about: string;
   avatarUrl: string | null;

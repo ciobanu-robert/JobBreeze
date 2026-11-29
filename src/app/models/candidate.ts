@@ -16,7 +16,6 @@ export interface Candidate {
   languages: string[];
   status: CandidateStatus;
   appliedAt: string;
-  desiredRole: string;
   phone: string;
   links: ProfileLinks;
   experience: ProfileEntry[];

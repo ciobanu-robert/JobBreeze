@@ -28,6 +28,23 @@
       </div>
     </section>
   }
+
+  @if (job.benefits.length) {
+    <section class="detail-block">
+      <h3>
+        <span
+          class="icon"
+          style="--icon: url(/assets/jobs/award.svg)"
+        ></span>
+        {{ language.t('cardProfile.benefits') }}
+      </h3>
+      <div class="detail-pills">
+        @for (benefit of job.benefits; track benefit) {
+          <span class="detail-pill">{{ benefit }}</span>
+        }
+      </div>
+    </section>
+  }
 }
 
 @if (candidate(); as profile) {
@@ -41,21 +58,6 @@
         {{ language.t('cardProfile.about') }}
       </h3>
       <p class="detail-text">{{ profile.about }}</p>
-    </section>
-  }
-
-  @if (part() === 'back' && profile.desiredRole) {
-    <section class="detail-block">
-      <h3>
-        <span
-          class="icon"
-          style="
-            --icon: url(/assets/navigation/compass.svg);
-          "
-        ></span>
-        {{ language.t('profile.desiredRole') }}
-      </h3>
-      <p class="detail-text">{{ profile.desiredRole }}</p>
     </section>
   }
 
@@ -264,25 +266,5 @@
         }
       </div>
     </section>
-
-    @if (profile.benefits.length) {
-      <section class="detail-block">
-        <h3>
-          <span
-            class="icon"
-            style="--icon: url(/assets/jobs/award.svg)"
-          ></span>
-          {{ language.t('cardProfile.benefits') }}
-        </h3>
-        <div class="detail-pills">
-          @for (
-            benefit of profile.benefits;
-            track benefit
-          ) {
-            <span class="detail-pill">{{ benefit }}</span>
-          }
-        </div>
-      </section>
-    }
   }
 }

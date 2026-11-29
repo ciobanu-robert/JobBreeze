@@ -10,7 +10,6 @@ import {
   CompanyProfile,
 } from '../../models/company';
 import { ProfileSectionHeader } from '../profile-section-header/profile-section-header';
-import { SkillsInput } from '../skills-input/skills-input';
 
 type TextField =
   | 'name'
@@ -22,7 +21,7 @@ type TextField =
 
 @Component({
   selector: 'app-profile-company-tab',
-  imports: [ProfileSectionHeader, SkillsInput],
+  imports: [ProfileSectionHeader],
   styleUrl: './profile-company-tab.scss',
   templateUrl: './profile-company-tab.html',
 })
@@ -35,10 +34,6 @@ export class ProfileCompanyTab {
   protected setField(field: TextField, event: Event): void {
     const value = (event.target as HTMLInputElement).value;
     this.changed.emit({ [field]: value });
-  }
-
-  protected setBenefits(benefits: string[]): void {
-    this.changed.emit({ benefits });
   }
 
   protected setLink(

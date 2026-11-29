@@ -144,6 +144,10 @@ export class JobPostCard {
     this.draft.update((draft) => ({ ...draft, tags }));
   }
 
+  protected setBenefits(benefits: string[]): void {
+    this.draft.update((draft) => ({ ...draft, benefits }));
+  }
+
   protected submit(): void {
     if (!this.canSave()) {
       return;

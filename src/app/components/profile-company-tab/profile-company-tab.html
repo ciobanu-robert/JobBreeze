@@ -62,23 +62,6 @@
 
 <section class="profile-section">
   <app-profile-section-header
-    icon="/assets/jobs/award.svg"
-    titleKey="company.benefits"
-    [count]="profile().benefits.length"
-  >
-  </app-profile-section-header>
-
-  <app-skills-input
-    placeholderKey="company.benefitPlaceholder"
-    addLabelKey="company.addBenefit"
-    [skills]="profile().benefits"
-    (changed)="setBenefits($event)"
-  >
-  </app-skills-input>
-</section>
-
-<section class="profile-section">
-  <app-profile-section-header
     icon="/assets/ui/link.svg"
     titleKey="profile.links"
   >

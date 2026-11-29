@@ -5,7 +5,6 @@ export const DEMO_PROFILE: CandidateProfile = {
   headline: 'Frontend Developer · Angular & TypeScript',
   location: 'București',
   phone: '',
-  desiredRole: 'Senior Frontend Developer',
   yearsOfExperience: 4,
   about:
     'Construiesc interfețe rapide și accesibile. ' +

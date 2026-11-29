@@ -23,7 +23,6 @@ export const DEMO_CANDIDATES: Candidate[] = [
     status: 'pending',
     appliedAt: '2026-10-30',
     languages: ['Romanian', 'English C1'],
-    desiredRole: 'Growth Marketing Manager',
     phone: '+40 721 555 107',
     links: {
       linkedin: 'https://linkedin.com/in/ioana-georgescu',
@@ -101,7 +100,6 @@ export const DEMO_CANDIDATES: Candidate[] = [
     status: 'pending',
     appliedAt: '2026-10-29',
     languages: ['Romanian', 'English C1', 'German A2'],
-    desiredRole: 'Senior Frontend Developer',
     phone: '+40 722 555 114',
     links: {
       linkedin: 'https://linkedin.com/in/andrei-popescu',
@@ -179,7 +177,6 @@ export const DEMO_CANDIDATES: Candidate[] = [
     status: 'pending',
     appliedAt: '2026-10-29',
     languages: ['Romanian', 'English C2'],
-    desiredRole: 'Senior Full-stack Developer',
     phone: '+40 723 555 121',
     links: {
       linkedin: 'https://linkedin.com/in/vlad-munteanu',
@@ -247,7 +244,6 @@ export const DEMO_CANDIDATES: Candidate[] = [
     status: 'pending',
     appliedAt: '2026-10-28',
     languages: ['Romanian', 'English B2'],
-    desiredRole: 'QA Automation Engineer',
     phone: '+40 724 555 128',
     links: {
       linkedin: 'https://linkedin.com/in/elena-stan',
@@ -317,7 +313,6 @@ export const DEMO_CANDIDATES: Candidate[] = [
     status: 'pending',
     appliedAt: '2026-10-27',
     languages: ['Romanian', 'English B2', 'Hungarian'],
-    desiredRole: 'Frontend Developer',
     phone: '+40 725 555 135',
     links: {
       linkedin: 'https://linkedin.com/in/stefan-pop',
@@ -376,7 +371,6 @@ export const DEMO_CANDIDATES: Candidate[] = [
     status: 'pending',
     appliedAt: '2026-10-27',
     languages: ['Romanian', 'English C2', 'French B1'],
-    desiredRole: 'Lead Product Designer',
     phone: '+40 726 555 142',
     links: {
       linkedin: 'https://linkedin.com/in/maria-ionescu',
@@ -454,7 +448,6 @@ export const DEMO_CANDIDATES: Candidate[] = [
     status: 'pending',
     appliedAt: '2026-10-26',
     languages: ['Romanian', 'English C1'],
-    desiredRole: 'Senior Backend Engineer',
     phone: '+40 727 555 149',
     links: {
       linkedin: 'https://linkedin.com/in/alexandru-dumitru',
@@ -522,7 +515,6 @@ export const DEMO_CANDIDATES: Candidate[] = [
     status: 'pending',
     appliedAt: '2026-10-25',
     languages: ['Romanian', 'English B2'],
-    desiredRole: 'Product Designer',
     phone: '+40 728 555 156',
     links: {
       linkedin: 'https://linkedin.com/in/cristina-marin',
@@ -590,7 +582,6 @@ export const DEMO_CANDIDATES: Candidate[] = [
     status: 'shortlisted',
     appliedAt: '2026-10-24',
     languages: ['Romanian', 'English C1', 'German A2'],
-    desiredRole: 'Senior Frontend Developer',
     phone: '+40 729 555 163',
     links: {
       linkedin: 'https://linkedin.com/in/andrei-popescu',
@@ -668,7 +659,6 @@ export const DEMO_CANDIDATES: Candidate[] = [
     status: 'shortlisted',
     appliedAt: '2026-10-23',
     languages: ['Romanian', 'English B2'],
-    desiredRole: 'QA Automation Intern',
     phone: '+40 730 555 170',
     links: {
       linkedin: 'https://linkedin.com/in/ana-radulescu',
@@ -737,7 +727,6 @@ export const DEMO_CANDIDATES: Candidate[] = [
     status: 'shortlisted',
     appliedAt: '2026-10-22',
     languages: ['Romanian', 'English C1', 'German B2'],
-    desiredRole: 'Lead Backend Engineer',
     phone: '+40 731 555 177',
     links: {
       linkedin: 'https://linkedin.com/in/radu-enache',
@@ -805,7 +794,6 @@ export const DEMO_CANDIDATES: Candidate[] = [
     status: 'shortlisted',
     appliedAt: '2026-10-21',
     languages: ['Romanian', 'English C2'],
-    desiredRole: 'Senior Product Designer',
     phone: '+40 732 555 184',
     links: {
       linkedin: 'https://linkedin.com/in/diana-toma',
@@ -873,7 +861,6 @@ export const DEMO_CANDIDATES: Candidate[] = [
     status: 'rejected',
     appliedAt: '2026-10-20',
     languages: ['Romanian', 'English C1'],
-    desiredRole: 'Senior Mobile Developer',
     phone: '+40 733 555 191',
     links: {
       linkedin: 'https://linkedin.com/in/mihai-constantin',
@@ -950,7 +937,6 @@ export const DEMO_CANDIDATES: Candidate[] = [
     status: 'rejected',
     appliedAt: '2026-10-19',
     languages: ['Romanian', 'English B2'],
-    desiredRole: 'QA Automation Engineer',
     phone: '+40 734 555 198',
     links: {
       linkedin: 'https://linkedin.com/in/george-stoica',
