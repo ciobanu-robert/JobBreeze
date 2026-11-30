@@ -114,6 +114,23 @@
             {{ job().salary }}
           </span>
         }
+        <span class="applicants-pill">
+          <span
+            class="icon"
+            style="--icon: url(/assets/jobs/users.svg)"
+          ></span>
+          {{ language.applicants(job().applicants ?? 0) }}
+        </span>
+        @if (job().publishedAt; as publishedAt) {
+          <span class="applicants-pill">
+            <span
+              class="icon"
+              style="--icon: url(/assets/ui/calendar.svg)"
+            ></span>
+            {{ language.t('job.publishedOn') }}
+            {{ language.shortDate(publishedAt) }}
+          </span>
+        }
       </div>
       <p class="entry-subtitle">{{ meta() }}</p>
       @if (job().description) {

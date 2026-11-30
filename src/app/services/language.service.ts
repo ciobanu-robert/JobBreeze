@@ -6,6 +6,7 @@ import {
   LanguageDefinition,
   TRANSLATIONS,
 } from '../i18n/translations';
+import { formatDate } from '../utils/date-format';
 
 const LANGUAGE_STORAGE_KEY = 'jobbreeze-language';
 
@@ -30,6 +31,26 @@ export class LanguageService {
       TRANSLATIONS[DEFAULT_LANGUAGE][key] ??
       key
     );
+  }
+
+  shortDate(value: string): string {
+    return formatDate(value, this.currentLanguage(), {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    });
+  }
+
+  applicants(count: number): string {
+    const rest = count % 100;
+    const key =
+      count === 1
+        ? 'job.applicantsOne'
+        : count >= 20 && (rest === 0 || rest >= 20)
+          ? 'job.applicantsMany'
+          : 'job.applicantsFew';
+    return this.t(key).replace('{count}', String(count));
   }
 
   private loadInitialLanguage(): LanguageCode {

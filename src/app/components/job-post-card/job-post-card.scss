@@ -34,6 +34,23 @@ h4 {
   font-size: 12px;
 }
 
+.applicants-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.applicants-pill .icon {
+  width: 12px;
+  height: 12px;
+}
+
 .entry-description {
   margin: 10px 0 0;
   color: var(--foreground);

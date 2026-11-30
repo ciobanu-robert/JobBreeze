@@ -42,6 +42,7 @@ export class ProfileJobsTab {
       description: '',
       tags: [],
       benefits: [],
+      publishedAt: new Date().toISOString().slice(0, 10),
     };
     this.changed.emit([job, ...this.jobs()]);
     this.editingId.set(job.id);

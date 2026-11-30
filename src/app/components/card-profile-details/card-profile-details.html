@@ -1,152 +1,316 @@
-@if (job(); as job) {
-  @if (job.description) {
-    <section class="detail-block">
-      <h3>
+@if (simple()) {
+  @if (facts().length) {
+    <div class="detail-pills">
+      @for (fact of facts(); track fact.labelKey) {
         <span
-          class="icon"
-          style="--icon: url(/assets/jobs/briefcase.svg)"
-        ></span>
-        {{ language.t('cardProfile.aboutJob') }}
-      </h3>
-      <p class="detail-text">{{ job.description }}</p>
-    </section>
+          class="detail-pill"
+          [class.highlight]="fact.highlight"
+          [title]="language.t(fact.labelKey)"
+        >
+          <span
+            class="icon"
+            [style.--icon]="'url(' + fact.icon + ')'"
+          ></span>
+          {{ fact.value }}
+        </span>
+      }
+    </div>
   }
-
-  @if (job.tags.length) {
+  @if (job()?.description; as description) {
+    <p class="detail-text">{{ description }}</p>
+  }
+  @if (job()?.tags?.length) {
+    <div class="detail-pills">
+      @for (tag of job()!.tags; track tag) {
+        <span class="detail-pill">{{ tag }}</span>
+      }
+    </div>
+  }
+} @else {
+  @if (facts().length) {
     <section class="detail-block">
       <h3>
         <span
           class="icon"
-          style="--icon: url(/assets/jobs/wrench.svg)"
+          style="--icon: url(/assets/ui/list.svg)"
         ></span>
-        {{ language.t('company.tags') }}
+        {{ language.t('cardProfile.details') }}
       </h3>
       <div class="detail-pills">
-        @for (tag of job.tags; track tag) {
-          <span class="detail-pill">{{ tag }}</span>
+        @for (fact of facts(); track fact.labelKey) {
+          <span
+            class="detail-pill"
+            [class.highlight]="fact.highlight"
+            [title]="language.t(fact.labelKey)"
+          >
+            <span
+              class="icon"
+              [style.--icon]="'url(' + fact.icon + ')'"
+            ></span>
+            {{ fact.value }}
+          </span>
         }
       </div>
     </section>
   }
 
-  @if (job.benefits.length) {
-    <section class="detail-block">
-      <h3>
-        <span
-          class="icon"
-          style="--icon: url(/assets/jobs/award.svg)"
-        ></span>
-        {{ language.t('cardProfile.benefits') }}
-      </h3>
-      <div class="detail-pills">
-        @for (benefit of job.benefits; track benefit) {
-          <span class="detail-pill">{{ benefit }}</span>
-        }
-      </div>
-    </section>
-  }
-}
-
-@if (candidate(); as profile) {
-  @if (part() === 'front' && profile.about) {
-    <section class="detail-block">
-      <h3>
-        <span
-          class="icon"
-          style="--icon: url(/assets/jobs/user.svg)"
-        ></span>
-        {{ language.t('cardProfile.about') }}
-      </h3>
-      <p class="detail-text">{{ profile.about }}</p>
-    </section>
-  }
-
-  @for (section of sections(); track section.kind) {
-    @if (profile[section.kind].length) {
+  @if (job(); as job) {
+    @if (job.description) {
       <section class="detail-block">
         <h3>
           <span
             class="icon"
-            [style.--icon]="'url(' + section.icon + ')'"
+            style="--icon: url(/assets/jobs/briefcase.svg)"
           ></span>
-          {{ language.t(section.titleKey) }}
+          {{ language.t('cardProfile.aboutJob') }}
         </h3>
-        <div class="detail-entries">
-          @for (
-            entry of profile[section.kind];
-            track entry.id
-          ) {
-            <app-profile-entry-card
-              [entry]="entry"
-              [showActions]="false"
-              [titleLabelKey]="section.titleLabelKey"
-              [subtitleLabelKey]="section.subtitleLabelKey"
-            >
-            </app-profile-entry-card>
-          }
-        </div>
+        <p class="detail-text">{{ job.description }}</p>
       </section>
     }
-  }
 
-  @if (part() === 'back') {
-    @if (profile.skills.length) {
+    @if (job.tags.length) {
       <section class="detail-block">
         <h3>
           <span
             class="icon"
             style="--icon: url(/assets/jobs/wrench.svg)"
           ></span>
-          {{ language.t('profile.skills') }}
+          {{ language.t('company.tags') }}
         </h3>
         <div class="detail-pills">
-          @for (skill of profile.skills; track skill) {
-            <span class="detail-pill">{{ skill }}</span>
+          @for (tag of job.tags; track tag) {
+            <span class="detail-pill">{{ tag }}</span>
           }
         </div>
       </section>
     }
 
-    @if (profile.languages.length) {
+    @if (job.benefits.length) {
       <section class="detail-block">
         <h3>
           <span
             class="icon"
-            style="
-              --icon: url(/assets/navigation/globe.svg);
-            "
+            style="--icon: url(/assets/jobs/award.svg)"
           ></span>
-          {{ language.t('cardProfile.languages') }}
+          {{ language.t('cardProfile.benefits') }}
         </h3>
         <div class="detail-pills">
-          @for (item of profile.languages; track item) {
-            <span class="detail-pill">{{ item }}</span>
+          @for (benefit of job.benefits; track benefit) {
+            <span class="detail-pill">{{ benefit }}</span>
           }
         </div>
       </section>
     }
+  }
 
-    @if (profile.phone || links().length) {
+  @if (candidate(); as profile) {
+    @if (part() === 'front' && profile.about) {
       <section class="detail-block">
         <h3>
           <span
             class="icon"
-            style="--icon: url(/assets/ui/link.svg)"
+            style="--icon: url(/assets/jobs/user.svg)"
           ></span>
-          {{ language.t('cardProfile.contact') }}
+          {{ language.t('cardProfile.about') }}
+        </h3>
+        <p class="detail-text">{{ profile.about }}</p>
+      </section>
+    }
+
+    @for (section of sections(); track section.kind) {
+      @if (profile[section.kind].length) {
+        <section class="detail-block">
+          <h3>
+            <span
+              class="icon"
+              [style.--icon]="'url(' + section.icon + ')'"
+            ></span>
+            {{ language.t(section.titleKey) }}
+          </h3>
+          <div class="detail-entries">
+            @for (
+              entry of profile[section.kind];
+              track entry.id
+            ) {
+              <app-profile-entry-card
+                [entry]="entry"
+                [showActions]="false"
+                [titleLabelKey]="section.titleLabelKey"
+                [subtitleLabelKey]="
+                  section.subtitleLabelKey
+                "
+              >
+              </app-profile-entry-card>
+            }
+          </div>
+        </section>
+      }
+    }
+
+    @if (part() === 'back') {
+      @if (profile.skills.length) {
+        <section class="detail-block">
+          <h3>
+            <span
+              class="icon"
+              style="--icon: url(/assets/jobs/wrench.svg)"
+            ></span>
+            {{ language.t('profile.skills') }}
+          </h3>
+          <div class="detail-pills">
+            @for (skill of profile.skills; track skill) {
+              <span class="detail-pill">{{ skill }}</span>
+            }
+          </div>
+        </section>
+      }
+
+      @if (profile.languages.length) {
+        <section class="detail-block">
+          <h3>
+            <span
+              class="icon"
+              style="
+                --icon: url(/assets/navigation/globe.svg);
+              "
+            ></span>
+            {{ language.t('cardProfile.languages') }}
+          </h3>
+          <div class="detail-pills">
+            @for (item of profile.languages; track item) {
+              <span class="detail-pill">{{ item }}</span>
+            }
+          </div>
+        </section>
+      }
+
+      @if (profile.phone || links().length) {
+        <section class="detail-block">
+          <h3>
+            <span
+              class="icon"
+              style="--icon: url(/assets/ui/link.svg)"
+            ></span>
+            {{ language.t('cardProfile.contact') }}
+          </h3>
+          <div class="detail-pills">
+            @if (profile.phone) {
+              <a
+                class="detail-pill"
+                [href]="'tel:' + profile.phone"
+              >
+                <span
+                  class="icon"
+                  style="--icon: url(/assets/ui/phone.svg)"
+                ></span>
+                {{ profile.phone }}
+              </a>
+            }
+            @for (link of links(); track link.label) {
+              <a
+                class="detail-pill"
+                target="_blank"
+                rel="noopener"
+                [href]="link.url"
+              >
+                <span
+                  class="icon"
+                  style="--icon: url(/assets/ui/link.svg)"
+                ></span>
+                {{ link.label }}
+              </a>
+            }
+          </div>
+        </section>
+      }
+
+      @if (cv(); as file) {
+        <section class="detail-block">
+          <h3>
+            <span
+              class="icon"
+              style="--icon: url(/assets/ui/file-text.svg)"
+            ></span>
+            {{ language.t('profile.cv') }}
+          </h3>
+          <app-attachment-chip [attachment]="file">
+          </app-attachment-chip>
+        </section>
+      }
+
+      @if (profile.coverLetter) {
+        <section class="detail-block">
+          <h3>
+            <span
+              class="icon"
+              style="--icon: url(/assets/ui/pencil.svg)"
+            ></span>
+            {{ language.t('profile.coverLetter') }}
+          </h3>
+          <p class="detail-text">
+            {{ profile.coverLetter }}
+          </p>
+        </section>
+      }
+    }
+  }
+
+  @if (company(); as profile) {
+    @if (part() === 'back') {
+      @if (profile.about) {
+        <section class="detail-block">
+          <h3>
+            <span
+              class="icon"
+              style="
+                --icon: url(/assets/jobs/building-2.svg);
+              "
+            ></span>
+            {{ language.t('company.about') }}
+          </h3>
+          <p class="detail-text">{{ profile.about }}</p>
+        </section>
+      }
+
+      <section class="detail-block">
+        <h3>
+          <span
+            class="icon"
+            style="--icon: url(/assets/jobs/users.svg)"
+          ></span>
+          {{ language.t('company.info') }}
         </h3>
         <div class="detail-pills">
-          @if (profile.phone) {
-            <a
-              class="detail-pill"
-              [href]="'tel:' + profile.phone"
-            >
+          @if (showHeadquarters()) {
+            <span class="detail-pill">
               <span
                 class="icon"
-                style="--icon: url(/assets/ui/phone.svg)"
+                style="
+                  --icon: url(/assets/navigation/map-pin.svg);
+                "
               ></span>
-              {{ profile.phone }}
-            </a>
+              {{ profile.location }}
+            </span>
+          }
+          @if (profile.size) {
+            <span class="detail-pill">
+              <span
+                class="icon"
+                style="--icon: url(/assets/jobs/users.svg)"
+              ></span>
+              {{ profile.size }}
+              {{ language.t('cardProfile.employees') }}
+            </span>
+          }
+          @if (profile.founded) {
+            <span class="detail-pill">
+              <span
+                class="icon"
+                style="--icon: url(/assets/ui/calendar.svg)"
+              ></span>
+              {{ language.t('cardProfile.founded') }}
+              {{ profile.founded }}
+            </span>
           }
           @for (link of links(); track link.label) {
             <a
@@ -165,106 +329,5 @@
         </div>
       </section>
     }
-
-    @if (cv(); as file) {
-      <section class="detail-block">
-        <h3>
-          <span
-            class="icon"
-            style="--icon: url(/assets/ui/file-text.svg)"
-          ></span>
-          {{ language.t('profile.cv') }}
-        </h3>
-        <app-attachment-chip [attachment]="file">
-        </app-attachment-chip>
-      </section>
-    }
-
-    @if (profile.coverLetter) {
-      <section class="detail-block">
-        <h3>
-          <span
-            class="icon"
-            style="--icon: url(/assets/ui/pencil.svg)"
-          ></span>
-          {{ language.t('profile.coverLetter') }}
-        </h3>
-        <p class="detail-text">{{ profile.coverLetter }}</p>
-      </section>
-    }
-  }
-}
-
-@if (company(); as profile) {
-  @if (part() === 'back') {
-    @if (profile.about) {
-      <section class="detail-block">
-        <h3>
-          <span
-            class="icon"
-            style="--icon: url(/assets/jobs/building-2.svg)"
-          ></span>
-          {{ language.t('company.about') }}
-        </h3>
-        <p class="detail-text">{{ profile.about }}</p>
-      </section>
-    }
-
-    <section class="detail-block">
-      <h3>
-        <span
-          class="icon"
-          style="--icon: url(/assets/jobs/users.svg)"
-        ></span>
-        {{ language.t('company.info') }}
-      </h3>
-      <div class="detail-pills">
-        @if (showHeadquarters()) {
-          <span class="detail-pill">
-            <span
-              class="icon"
-              style="
-                --icon: url(/assets/navigation/map-pin.svg);
-              "
-            ></span>
-            {{ profile.location }}
-          </span>
-        }
-        @if (profile.size) {
-          <span class="detail-pill">
-            <span
-              class="icon"
-              style="--icon: url(/assets/jobs/users.svg)"
-            ></span>
-            {{ profile.size }}
-            {{ language.t('cardProfile.employees') }}
-          </span>
-        }
-        @if (profile.founded) {
-          <span class="detail-pill">
-            <span
-              class="icon"
-              style="--icon: url(/assets/ui/calendar.svg)"
-            ></span>
-            {{ language.t('cardProfile.founded') }}
-            {{ profile.founded }}
-          </span>
-        }
-        @for (link of links(); track link.label) {
-          <a
-            class="detail-pill"
-            target="_blank"
-            rel="noopener"
-            [href]="link.url"
-          >
-            <span
-              class="icon"
-              style="--icon: url(/assets/ui/link.svg)"
-            ></span>
-            {{ link.label }}
-          </a>
-        }
-      </div>
-    </section>
   }
 }

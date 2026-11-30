@@ -12,7 +12,10 @@ import {
 import { LanguageService } from '../../services/language.service';
 import { ThemeService } from '../../services/theme.service';
 import { Job } from '../../models/job';
-import { CardProfileDetails } from '../card-profile-details/card-profile-details';
+import {
+  CardFact,
+  CardProfileDetails,
+} from '../card-profile-details/card-profile-details';
 
 const SWIPE_THRESHOLD = 120;
 const SWIPE_UP_THRESHOLD = 100;
@@ -32,6 +35,7 @@ export type SwipeDirection = 'like' | 'reject' | 'save';
 export class JobSwipeCard implements OnInit {
   readonly job = input.required<Job>();
   readonly interactive = input(true);
+  readonly simple = input(false);
   readonly enterFrom = input<SwipeDirection | null>(null);
   readonly swiped = output<SwipeDirection>();
 
@@ -70,6 +74,79 @@ export class JobSwipeCard implements OnInit {
       };
     }
     return null;
+  });
+
+  protected readonly dateLabel = computed(() => {
+    const { appliedAt, publishedAt } = this.job();
+    if (appliedAt) {
+      return `${this.language.t('applications.appliedOn')} ${this.language.shortDate(appliedAt)}`;
+    }
+    if (publishedAt) {
+      return `${this.language.t('job.publishedOn')} ${this.language.shortDate(publishedAt)}`;
+    }
+    return null;
+  });
+
+  protected readonly facts = computed<CardFact[]>(() => {
+    const job = this.job();
+    const facts: CardFact[] = job.candidateProfile
+      ? [
+          {
+            icon: '/assets/jobs/briefcase.svg',
+            labelKey: 'cardProfile.appliedFor',
+            value: job.workType,
+          },
+          {
+            icon: '/assets/navigation/map-pin.svg',
+            labelKey: 'profile.location',
+            value: job.location,
+          },
+          {
+            icon: '/assets/jobs/award.svg',
+            labelKey: 'profile.experience',
+            value: job.salary,
+            highlight: true,
+          },
+        ]
+      : [
+          {
+            icon: '/assets/navigation/map-pin.svg',
+            labelKey: 'profile.location',
+            value: job.location,
+          },
+          {
+            icon: '/assets/jobs/briefcase.svg',
+            labelKey: 'browse.filtersRemoteModeLabel',
+            value: job.workType,
+          },
+          {
+            icon: '/assets/ui/file-text.svg',
+            labelKey: 'browse.filtersContractLabel',
+            value: job.contract,
+          },
+          {
+            icon: '/assets/ui/layers.svg',
+            labelKey: 'browse.filtersSeniorityLabel',
+            value: job.seniority,
+          },
+          {
+            icon: '/assets/jobs/award.svg',
+            labelKey: 'company.salary',
+            value: job.salary,
+            highlight: true,
+          },
+        ];
+    const essentials = [
+      'profile.location',
+      'browse.filtersRemoteModeLabel',
+      'company.salary',
+    ];
+    return facts.filter(
+      (fact) =>
+        fact.value &&
+        (!this.simple() ||
+          essentials.includes(fact.labelKey)),
+    );
   });
 
   protected readonly canFlip = computed(

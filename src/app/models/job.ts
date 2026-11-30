@@ -14,6 +14,9 @@ export interface Job {
   description: string;
   tags: string[];
   benefits: string[];
+  applicants?: number;
+  publishedAt?: string;
+  appliedAt?: string;
   candidateProfile?: CandidateProfile;
   companyProfile?: CompanyProfile;
 }

@@ -39,6 +39,8 @@ export const DEMO_COMPANY_JOBS: Job[] = [
       'Buget de training',
       'Tichete de masă',
     ],
+    applicants: 34,
+    publishedAt: '2026-11-10',
   },
   {
     id: 'novatech-2',
@@ -59,5 +61,7 @@ export const DEMO_COMPANY_JOBS: Job[] = [
       'Abonament medical',
       'Buget pentru echipament',
     ],
+    applicants: 19,
+    publishedAt: '2026-11-21',
   },
 ];

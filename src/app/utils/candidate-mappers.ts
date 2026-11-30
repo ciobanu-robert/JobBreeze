@@ -43,6 +43,7 @@ export function candidateToJob(
     description: candidate.summary,
     tags: candidate.skills,
     benefits: [],
+    appliedAt: candidate.appliedAt,
     candidateProfile: candidateToProfile(candidate),
   };
 }

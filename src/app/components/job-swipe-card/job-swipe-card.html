@@ -47,27 +47,25 @@
           }
         </div>
 
-        <div class="job-meta">
-          <span class="meta-pill">
-            <img
-              src="/assets/navigation/map-pin.svg"
-              alt=""
-            />
-            {{ job().location }}
-          </span>
-          <span class="meta-pill">
-            <img src="/assets/jobs/briefcase.svg" alt="" />
-            {{ job().workType }}
-          </span>
-          @if (job().seniority) {
-            <span class="meta-pill">
-              {{ job().seniority }}
-            </span>
-          }
-          <span class="salary-pill">
-            {{ job().salary }}
-          </span>
-        </div>
+        @if (
+          !simple() &&
+          (job().applicants !== undefined || dateLabel())
+        ) {
+          <div class="job-meta">
+            @if (job().applicants !== undefined) {
+              <span class="meta-pill">
+                <img src="/assets/jobs/users.svg" alt="" />
+                {{ language.applicants(job().applicants!) }}
+              </span>
+            }
+            @if (dateLabel(); as date) {
+              <span class="meta-pill">
+                <img src="/assets/ui/calendar.svg" alt="" />
+                {{ date }}
+              </span>
+            }
+          </div>
+        }
 
         <div
           class="swipe-card-description"
@@ -75,6 +73,8 @@
         >
           <app-card-profile-details
             part="front"
+            [facts]="facts()"
+            [simple]="simple()"
             [candidate]="job().candidateProfile"
             [job]="
               job().candidateProfile ? undefined : job()

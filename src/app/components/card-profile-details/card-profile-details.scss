@@ -72,3 +72,16 @@ a.detail-pill:hover {
 a.detail-pill:hover .icon {
   color: var(--primary);
 }
+
+.detail-pill.highlight {
+  background: color-mix(
+    in srgb,
+    var(--primary) 12%,
+    transparent
+  );
+  color: var(--primary);
+}
+
+.detail-pill.highlight .icon {
+  color: var(--primary);
+}

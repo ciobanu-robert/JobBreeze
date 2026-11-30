@@ -27,6 +27,8 @@ export const DEMO_JOBS: Job[] = [
       '30 days off',
       'Stock options',
     ],
+    applicants: 47,
+    publishedAt: '2026-11-26',
   },
   {
     id: 'demo-2',
@@ -53,6 +55,8 @@ export const DEMO_JOBS: Job[] = [
       'Gym membership',
       'Hybrid schedule',
     ],
+    applicants: 12,
+    publishedAt: '2026-11-18',
   },
   {
     id: 'demo-3',
@@ -79,5 +83,7 @@ export const DEMO_JOBS: Job[] = [
       'Team retreats',
       'Modern office',
     ],
+    applicants: 86,
+    publishedAt: '2026-11-29',
   },
 ];

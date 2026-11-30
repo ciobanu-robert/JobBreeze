@@ -23,6 +23,13 @@ interface ProfileLink {
 
 export type CardPart = 'front' | 'back';
 
+export interface CardFact {
+  icon: string;
+  labelKey: string;
+  value: string;
+  highlight?: boolean;
+}
+
 const FRONT_KINDS: ProfileEntryKind[] = [
   'experience',
   'education',
@@ -45,6 +52,8 @@ export class CardProfileDetails {
   readonly jobLocation = input('');
   readonly job = input<Job>();
   readonly part = input<CardPart>('back');
+  readonly facts = input<CardFact[]>([]);
+  readonly simple = input(false);
 
   protected readonly sections = computed(() =>
     PROFILE_ENTRY_SECTIONS.filter((section) =>
