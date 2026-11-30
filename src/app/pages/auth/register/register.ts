@@ -30,7 +30,9 @@ export class Register {
   protected createAccount(): void {
     this.session.setRole(this.role());
     this.router.navigateByUrl(
-      this.role() === 'seeker' ? '/onboarding' : '/browse',
+      this.role() === 'seeker'
+        ? '/onboarding'
+        : '/onboarding/company',
     );
   }
 }

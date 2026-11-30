@@ -18,6 +18,10 @@ export class CompanyProfileService {
   readonly profile = this.profileStore.asReadonly();
   readonly jobs = this.jobsStore.asReadonly();
 
+  set(profile: CompanyProfile): void {
+    this.profileStore.set(profile);
+  }
+
   update(changes: Partial<CompanyProfile>): void {
     this.profileStore.update((current) => ({
       ...current,

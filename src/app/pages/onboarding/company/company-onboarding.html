@@ -1,0 +1,332 @@
+<div class="onboarding-page">
+  <section class="onboarding-card">
+    <header class="onboarding-head">
+      <p class="step-label">
+        {{ language.t('onboarding.step') }} {{ step() + 1 }}
+        {{ language.t('onboarding.of') }}
+        {{ stepTitles.length }}
+      </p>
+      <h1>{{ language.t(stepTitles[step()]) }}</h1>
+
+      <div class="progress">
+        @for (
+          title of stepTitles;
+          track title;
+          let index = $index
+        ) {
+          <span
+            class="progress-bar"
+            [class.done]="index <= step()"
+          >
+          </span>
+        }
+      </div>
+    </header>
+
+    <div class="step-content">
+      @switch (step()) {
+        @case (0) {
+          <p class="step-intro">
+            {{ language.t('companyOnboarding.verifyIntro') }}
+          </p>
+
+          @if (verification(); as company) {
+            <div
+              class="verified-card"
+              [class.blocked]="!isActive()"
+            >
+              <div class="verified-head">
+                <span class="verified-icon">
+                  <span
+                    class="icon"
+                    [style.--icon]="
+                      isActive()
+                        ? 'url(/assets/ui/shield.svg)'
+                        : 'url(/assets/ui/flag.svg)'
+                    "
+                  >
+                  </span>
+                </span>
+                <div>
+                  <p class="verified-name">
+                    {{ company.legalName }}
+                  </p>
+                  <span
+                    class="status-badge"
+                    [class]="'status-' + company.status"
+                  >
+                    {{
+                      language.t(
+                        'companyOnboarding.status.' +
+                          company.status
+                      )
+                    }}
+                  </span>
+                </div>
+              </div>
+
+              <dl class="verified-details">
+                <div>
+                  <dt>CUI</dt>
+                  <dd>{{ company.cui }}</dd>
+                </div>
+                <div>
+                  <dt>
+                    {{ language.t('companyOnboarding.regNo') }}
+                  </dt>
+                  <dd>{{ company.registrationNumber || '—' }}</dd>
+                </div>
+                <div>
+                  <dt>
+                    {{
+                      language.t('companyOnboarding.registered')
+                    }}
+                  </dt>
+                  <dd>
+                    {{
+                      company.registeredAt
+                        ? language.shortDate(company.registeredAt)
+                        : '—'
+                    }}
+                  </dd>
+                </div>
+                <div>
+                  <dt>CAEN</dt>
+                  <dd>{{ company.caenCode || '—' }}</dd>
+                </div>
+                <div class="detail-full">
+                  <dt>
+                    {{ language.t('companyOnboarding.address') }}
+                  </dt>
+                  <dd>{{ company.address }}</dd>
+                </div>
+              </dl>
+
+              @if (!isActive()) {
+                <p class="verify-error">
+                  {{
+                    language.t('companyOnboarding.notActive')
+                  }}
+                </p>
+              }
+
+              <button
+                class="ghost-button change-button"
+                type="button"
+                (click)="resetVerification()"
+              >
+                {{ language.t('companyOnboarding.change') }}
+              </button>
+            </div>
+          } @else {
+            <div class="cui-row">
+              <label class="field">
+                <span>
+                  {{ language.t('companyOnboarding.cuiLabel') }}
+                </span>
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  placeholder="RO14399840"
+                  [value]="cui()"
+                  (input)="setCui($event)"
+                  (keydown.enter)="verify()"
+                />
+              </label>
+              <button
+                class="primary-button verify-button"
+                type="button"
+                [disabled]="!cui().trim() || verifying()"
+                (click)="verify()"
+              >
+                <span
+                  class="icon"
+                  [class.spinning]="verifying()"
+                  [style.--icon]="
+                    verifying()
+                      ? 'url(/assets/ui/loader-circle.svg)'
+                      : 'url(/assets/ui/search.svg)'
+                  "
+                >
+                </span>
+                {{
+                  language.t(
+                    verifying()
+                      ? 'companyOnboarding.verifying'
+                      : 'companyOnboarding.verify'
+                  )
+                }}
+              </button>
+            </div>
+            @if (verifyError(); as error) {
+              <p class="verify-error">
+                {{
+                  language.t('companyOnboarding.error.' + error)
+                }}
+              </p>
+            }
+            <p class="verify-hint">
+              {{ language.t('companyOnboarding.verifyHint') }}
+            </p>
+          }
+        }
+        @case (1) {
+          <p class="step-intro">
+            {{ language.t('companyOnboarding.profileIntro') }}
+          </p>
+          <app-profile-company-tab
+            [profile]="draft()"
+            (changed)="updateDraft($event)"
+          >
+          </app-profile-company-tab>
+        }
+        @case (2) {
+          <p class="step-intro">
+            {{ language.t('companyOnboarding.recruiterIntro') }}
+          </p>
+          <div class="form-grid">
+            <label class="field">
+              <span>{{ language.t('auth.fullNameLabel') }}</span>
+              <input
+                type="text"
+                autocomplete="name"
+                [value]="recruiter().fullName"
+                (input)="setRecruiterField('fullName', $event)"
+              />
+            </label>
+            <label class="field">
+              <span>
+                {{ language.t('companyOnboarding.jobRole') }}
+              </span>
+              <input
+                type="text"
+                autocomplete="organization-title"
+                [placeholder]="
+                  language.t('companyOnboarding.jobRoleHint')
+                "
+                [value]="recruiter().role"
+                (input)="setRecruiterField('role', $event)"
+              />
+            </label>
+            <label class="field">
+              <span>
+                {{ language.t('companyOnboarding.workEmail') }}
+              </span>
+              <input
+                type="email"
+                autocomplete="email"
+                placeholder="nume@companie.ro"
+                [value]="recruiter().email"
+                (input)="setRecruiterField('email', $event)"
+              />
+            </label>
+            <label class="field">
+              <span>{{ language.t('profile.phone') }}</span>
+              <input
+                type="tel"
+                autocomplete="tel"
+                [value]="recruiter().phone"
+                (input)="setRecruiterField('phone', $event)"
+              />
+            </label>
+          </div>
+
+          @switch (emailCheck()) {
+            @case ('match') {
+              <p class="email-note note-success">
+                {{ language.t('companyOnboarding.emailMatch') }}
+              </p>
+            }
+            @case ('free') {
+              <p class="email-note note-warning">
+                {{ language.t('companyOnboarding.emailFree') }}
+              </p>
+            }
+            @case ('other') {
+              <p class="email-note note-muted">
+                {{ language.t('companyOnboarding.emailOther') }}
+              </p>
+            }
+          }
+
+          <label class="consent">
+            <input
+              type="checkbox"
+              [checked]="authorized()"
+              (change)="setAuthorized($event)"
+            />
+            <span>
+              {{ language.t('companyOnboarding.authorized') }}
+              <strong>
+                {{ verification()?.legalName ?? draft().name }}
+              </strong>
+              {{
+                language.t('companyOnboarding.authorizedSuffix')
+              }}
+            </span>
+          </label>
+        }
+        @case (3) {
+          <p class="step-intro">
+            {{ language.t('companyOnboarding.cultureIntro') }}
+          </p>
+          <div class="field">
+            <span>
+              {{ language.t('companyOnboarding.workModel') }}
+            </span>
+            <div class="choice-row">
+              @for (model of workModels; track model) {
+                <button
+                  class="choice"
+                  type="button"
+                  [class.active]="draft().workModel === model"
+                  (click)="updateDraft({ workModel: model })"
+                >
+                  {{
+                    language.t(
+                      'companyOnboarding.workModel.' + model
+                    )
+                  }}
+                </button>
+              }
+            </div>
+          </div>
+          <div class="field perks-field">
+            <span>{{ language.t('companyOnboarding.perks') }}</span>
+            <app-skills-input
+              placeholderKey="company.benefitPlaceholder"
+              addLabelKey="company.addBenefit"
+              [skills]="draft().perks ?? []"
+              (changed)="updateDraft({ perks: $event })"
+            >
+            </app-skills-input>
+          </div>
+        }
+      }
+    </div>
+
+    <footer class="onboarding-actions">
+      <button
+        class="ghost-button"
+        type="button"
+        [disabled]="step() === 0"
+        (click)="back()"
+      >
+        {{ language.t('onboarding.back') }}
+      </button>
+      <button
+        class="primary-button"
+        type="button"
+        [disabled]="!canContinue()"
+        (click)="next()"
+      >
+        {{
+          language.t(
+            isLastStep() ? 'onboarding.finish' : 'onboarding.next'
+          )
+        }}
+      </button>
+    </footer>
+  </section>
+</div>

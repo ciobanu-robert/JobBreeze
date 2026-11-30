@@ -166,6 +166,12 @@
               (changed)="setJobs($event)"
             ></app-profile-jobs-tab>
           }
+          @case ('team') {
+            <app-profile-team-tab
+              [jobs]="companyJobs()"
+              [companyDomain]="companyDomain()"
+            ></app-profile-team-tab>
+          }
         }
       </div>
     </div>

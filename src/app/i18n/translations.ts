@@ -476,6 +476,86 @@ export const TRANSLATIONS: Record<
       'A default letter sent with your applications.',
     'profile.tabCompany': 'Company details',
     'profile.tabJobs': 'Job postings',
+    'profile.tabTeam': 'Team & access',
+    'team.title': 'Team members',
+    'team.hint':
+      'Create accounts for HR, hiring managers and ' +
+      'recruiters and choose exactly what each one can do.',
+    'team.search': 'Search by name, email or title',
+    'team.status.all': 'All',
+    'team.status.active': 'Active',
+    'team.status.invited': 'Invited',
+    'team.status.suspended': 'Suspended',
+    'team.you': '(you)',
+    'team.invitedOn': 'Invitation sent on',
+    'team.lastActive': 'Last active on',
+    'team.allJobs': 'All jobs',
+    'team.selectedJobs': 'Only selected jobs',
+    'team.noJobsAssigned': 'No jobs assigned',
+    'team.resend': 'Resend invitation',
+    'team.suspend': 'Suspend access',
+    'team.reactivate': 'Restore access',
+    'team.confirmRemove': 'Remove this member?',
+    'team.empty': 'No members match your search.',
+    'team.noticeInvited': 'Invitation sent to {value}.',
+    'team.noticeUpdated': "{value}'s access was updated.",
+    'team.noticeSuspended': "{value}'s access was suspended.",
+    'team.noticeReactivated': "{value}'s access was restored.",
+    'team.noticeResent': 'Invitation resent to {value}.',
+    'team.noticeRemoved': '{value} was removed from the team.',
+    'team.inviteTitle': 'Invite a team member',
+    'team.inviteHint':
+      "They'll get an email to set a password and join " +
+      'your company account.',
+    'team.editTitle': 'Edit access',
+    'team.editHint':
+      'Changes apply the next time they open JobBreeze.',
+    'team.jobTitle': 'Job title',
+    'team.jobTitleHint': 'e.g. Engineering Manager',
+    'team.email': 'Work email',
+    'team.emailInvalid': 'Enter a valid email address.',
+    'team.emailTaken': 'This person is already on your team.',
+    'team.externalDomain':
+      "This email isn't on your company domain. Make sure " +
+      'you trust this person before inviting them.',
+    'team.permissions': 'Permissions',
+    'team.owner': 'Owner',
+    'team.fullAccess': 'Full access',
+    'team.permissionCount': '{count} permissions',
+    'team.selectAll': 'Select all',
+    'team.clearAll': 'Clear all',
+    'team.noPermissions': 'Pick at least one permission.',
+    'team.group.jobs': 'Jobs',
+    'team.group.candidates': 'Candidates',
+    'team.group.company': 'Company',
+    'team.perm.jobs.create': 'Publish jobs',
+    'team.perm.jobs.edit': 'Edit jobs',
+    'team.perm.jobs.delete': 'Close & delete jobs',
+    'team.perm.candidates.view': 'See candidates',
+    'team.perm.candidates.message': 'Message candidates',
+    'team.perm.candidates.decide': 'Accept & reject',
+    'team.perm.company.edit': 'Edit company profile',
+    'team.perm.team.manage': 'Manage team',
+    'team.permHint.jobs.create': 'Create new job postings.',
+    'team.permHint.jobs.edit':
+      'Change title, salary, description and benefits.',
+    'team.permHint.jobs.delete':
+      'Take a job offline or remove it for good.',
+    'team.permHint.candidates.view':
+      'Open profiles, CVs and applications.',
+    'team.permHint.candidates.message':
+      'Start and reply to chats with candidates.',
+    'team.permHint.candidates.decide':
+      'Move candidates forward or reject them.',
+    'team.permHint.company.edit':
+      'Update company details, links and perks.',
+    'team.permHint.team.manage':
+      'Invite, edit, suspend and remove members.',
+    'team.jobAccess': 'Job access',
+    'team.untitledJob': 'Untitled job',
+    'team.noJobs': 'You have no job postings yet.',
+    'team.save': 'Save changes',
+    'team.sendInvite': 'Send invitation',
     'company.info': 'Company info',
     'company.name': 'Company name',
     'company.industry': 'Industry',
@@ -561,6 +641,70 @@ export const TRANSLATIONS: Record<
     'onboarding.skip': 'Skip',
     'onboarding.next': 'Next',
     'onboarding.finish': 'Finish',
+
+    'companyOnboarding.verifyTitle': 'Verify your company',
+    'companyOnboarding.profileTitle': 'Company profile',
+    'companyOnboarding.recruiterTitle': 'About you',
+    'companyOnboarding.cultureTitle': 'Culture & perks',
+    'companyOnboarding.verifyIntro':
+      'To keep JobBreeze free of fake listings, every ' +
+      'company is checked against the official ANAF ' +
+      'registry before it can post jobs.',
+    'companyOnboarding.cuiLabel': 'Tax ID (CUI / CIF)',
+    'companyOnboarding.verify': 'Verify',
+    'companyOnboarding.verifying': 'Checking…',
+    'companyOnboarding.verifyHint':
+      'You can enter it with or without the RO prefix. ' +
+      'We only read public data: legal name, address ' +
+      'and registration status.',
+    'companyOnboarding.error.invalid':
+      "This doesn't look like a valid CUI. Check the " +
+      'digits and try again.',
+    'companyOnboarding.error.notFound':
+      'No company with this CUI was found in the ANAF ' +
+      'registry.',
+    'companyOnboarding.error.unavailable':
+      "We couldn't reach the ANAF registry right now. " +
+      'Please try again in a moment.',
+    'companyOnboarding.status.active': 'Active',
+    'companyOnboarding.status.inactive': 'Inactive',
+    'companyOnboarding.status.deregistered': 'Deregistered',
+    'companyOnboarding.notActive':
+      'Only active companies can recruit on JobBreeze.',
+    'companyOnboarding.regNo': 'Trade register no.',
+    'companyOnboarding.registered': 'Registered on',
+    'companyOnboarding.address': 'Registered address',
+    'companyOnboarding.change': 'Use a different CUI',
+    'companyOnboarding.profileIntro':
+      'We pre-filled what we found in the registry. ' +
+      'Change the name to the brand candidates know you by.',
+    'companyOnboarding.recruiterIntro':
+      'Candidates will see who they are talking to. ' +
+      'Use your work email so we can link you to the company.',
+    'companyOnboarding.jobRole': 'Your role',
+    'companyOnboarding.jobRoleHint': 'e.g. HR Manager',
+    'companyOnboarding.workEmail': 'Work email',
+    'companyOnboarding.emailMatch':
+      "Your email domain matches the company's website.",
+    'companyOnboarding.emailFree':
+      'Personal email addresses (Gmail, Yahoo…) make it ' +
+      'harder for us to confirm you work here. Use your ' +
+      'company email if you can.',
+    'companyOnboarding.emailOther':
+      "Your email domain differs from the company's " +
+      'website. We may ask for extra confirmation.',
+    'companyOnboarding.authorized':
+      'I confirm that I work for',
+    'companyOnboarding.authorizedSuffix':
+      'and I am authorized to recruit on its behalf.',
+    'companyOnboarding.cultureIntro':
+      'Help candidates picture what working with you ' +
+      'looks like. You can change this later.',
+    'companyOnboarding.workModel': 'Main work model',
+    'companyOnboarding.workModel.On-site': 'On-site',
+    'companyOnboarding.workModel.Hybrid': 'Hybrid',
+    'companyOnboarding.workModel.Remote': 'Remote',
+    'companyOnboarding.perks': 'Company-wide perks',
   },
   ro: {
     'header.chooseLanguage': 'Alege limba',
@@ -1024,6 +1168,88 @@ export const TRANSLATIONS: Record<
       'O scrisoare implicită trimisă odată cu aplicările tale.',
     'profile.tabCompany': 'Detalii companie',
     'profile.tabJobs': 'Joburi publicate',
+    'profile.tabTeam': 'Echipă și acces',
+    'team.title': 'Membrii echipei',
+    'team.hint':
+      'Creează conturi pentru HR, hiring manageri și ' +
+      'recrutori și alege exact ce poate face fiecare.',
+    'team.search': 'Caută după nume, email sau funcție',
+    'team.status.all': 'Toți',
+    'team.status.active': 'Activi',
+    'team.status.invited': 'Invitați',
+    'team.status.suspended': 'Suspendați',
+    'team.you': '(tu)',
+    'team.invitedOn': 'Invitație trimisă pe',
+    'team.lastActive': 'Activ ultima dată pe',
+    'team.allJobs': 'Toate joburile',
+    'team.selectedJobs': 'Doar joburile alese',
+    'team.noJobsAssigned': 'Niciun job alocat',
+    'team.resend': 'Retrimite invitația',
+    'team.suspend': 'Suspendă accesul',
+    'team.reactivate': 'Restabilește accesul',
+    'team.confirmRemove': 'Elimini acest membru?',
+    'team.empty': 'Niciun membru nu corespunde căutării.',
+    'team.noticeInvited': 'Invitație trimisă către {value}.',
+    'team.noticeUpdated': 'Accesul lui {value} a fost actualizat.',
+    'team.noticeSuspended': 'Accesul lui {value} a fost suspendat.',
+    'team.noticeReactivated':
+      'Accesul lui {value} a fost restabilit.',
+    'team.noticeResent': 'Invitație retrimisă către {value}.',
+    'team.noticeRemoved': '{value} a fost eliminat din echipă.',
+    'team.inviteTitle': 'Invită un membru',
+    'team.inviteHint':
+      'Va primi un email ca să-și seteze parola și să ' +
+      'intre în contul companiei.',
+    'team.editTitle': 'Editează accesul',
+    'team.editHint':
+      'Modificările se aplică la următoarea deschidere ' +
+      'a JobBreeze.',
+    'team.jobTitle': 'Funcție',
+    'team.jobTitleHint': 'ex. Engineering Manager',
+    'team.email': 'Email de serviciu',
+    'team.emailInvalid': 'Introdu o adresă de email validă.',
+    'team.emailTaken': 'Această persoană face deja parte din echipă.',
+    'team.externalDomain':
+      'Emailul nu este pe domeniul companiei. Asigură-te ' +
+      'că ai încredere în persoană înainte s-o inviți.',
+    'team.permissions': 'Permisiuni',
+    'team.owner': 'Proprietar',
+    'team.fullAccess': 'Acces complet',
+    'team.permissionCount': '{count} permisiuni',
+    'team.selectAll': 'Selectează tot',
+    'team.clearAll': 'Debifează tot',
+    'team.noPermissions': 'Alege cel puțin o permisiune.',
+    'team.group.jobs': 'Joburi',
+    'team.group.candidates': 'Candidați',
+    'team.group.company': 'Companie',
+    'team.perm.jobs.create': 'Publică joburi',
+    'team.perm.jobs.edit': 'Editează joburi',
+    'team.perm.jobs.delete': 'Închide și șterge joburi',
+    'team.perm.candidates.view': 'Vede candidații',
+    'team.perm.candidates.message': 'Scrie candidaților',
+    'team.perm.candidates.decide': 'Acceptă și respinge',
+    'team.perm.company.edit': 'Editează profilul companiei',
+    'team.perm.team.manage': 'Gestionează echipa',
+    'team.permHint.jobs.create': 'Creează anunțuri noi.',
+    'team.permHint.jobs.edit':
+      'Modifică titlul, salariul, descrierea și beneficiile.',
+    'team.permHint.jobs.delete':
+      'Scoate un job offline sau îl șterge definitiv.',
+    'team.permHint.candidates.view':
+      'Deschide profiluri, CV-uri și aplicări.',
+    'team.permHint.candidates.message':
+      'Inițiază și răspunde la conversații cu candidații.',
+    'team.permHint.candidates.decide':
+      'Avansează sau respinge candidați.',
+    'team.permHint.company.edit':
+      'Actualizează detaliile, linkurile și beneficiile.',
+    'team.permHint.team.manage':
+      'Invită, editează, suspendă și elimină membri.',
+    'team.jobAccess': 'Acces la joburi',
+    'team.untitledJob': 'Job fără titlu',
+    'team.noJobs': 'Nu ai încă joburi publicate.',
+    'team.save': 'Salvează modificările',
+    'team.sendInvite': 'Trimite invitația',
     'company.info': 'Informații companie',
     'company.name': 'Numele companiei',
     'company.industry': 'Domeniu de activitate',
@@ -1110,5 +1336,68 @@ export const TRANSLATIONS: Record<
     'onboarding.skip': 'Sari peste',
     'onboarding.next': 'Continuă',
     'onboarding.finish': 'Finalizează',
+
+    'companyOnboarding.verifyTitle': 'Verifică-ți compania',
+    'companyOnboarding.profileTitle': 'Profilul companiei',
+    'companyOnboarding.recruiterTitle': 'Despre tine',
+    'companyOnboarding.cultureTitle': 'Cultură și beneficii',
+    'companyOnboarding.verifyIntro':
+      'Ca să ținem JobBreeze curat de anunțuri false, ' +
+      'fiecare companie este verificată în registrul ' +
+      'oficial ANAF înainte de a putea publica joburi.',
+    'companyOnboarding.cuiLabel': 'Cod fiscal (CUI / CIF)',
+    'companyOnboarding.verify': 'Verifică',
+    'companyOnboarding.verifying': 'Se verifică…',
+    'companyOnboarding.verifyHint':
+      'Îl poți introduce cu sau fără prefixul RO. ' +
+      'Citim doar date publice: denumire, adresă ' +
+      'și starea înregistrării.',
+    'companyOnboarding.error.invalid':
+      'Acesta nu pare un CUI valid. Verifică cifrele ' +
+      'și încearcă din nou.',
+    'companyOnboarding.error.notFound':
+      'Nu am găsit nicio companie cu acest CUI în ' +
+      'registrul ANAF.',
+    'companyOnboarding.error.unavailable':
+      'Registrul ANAF nu răspunde momentan. ' +
+      'Încearcă din nou în câteva clipe.',
+    'companyOnboarding.status.active': 'Activă',
+    'companyOnboarding.status.inactive': 'Inactivă',
+    'companyOnboarding.status.deregistered': 'Radiată',
+    'companyOnboarding.notActive':
+      'Doar companiile active pot recruta pe JobBreeze.',
+    'companyOnboarding.regNo': 'Nr. Registrul Comerțului',
+    'companyOnboarding.registered': 'Înregistrată la',
+    'companyOnboarding.address': 'Sediul social',
+    'companyOnboarding.change': 'Folosește alt CUI',
+    'companyOnboarding.profileIntro':
+      'Am precompletat ce am găsit în registru. ' +
+      'Schimbă numele în cel sub care te știu candidații.',
+    'companyOnboarding.recruiterIntro':
+      'Candidații vor vedea cu cine vorbesc. Folosește ' +
+      'emailul de serviciu ca să te putem asocia companiei.',
+    'companyOnboarding.jobRole': 'Funcția ta',
+    'companyOnboarding.jobRoleHint': 'ex. HR Manager',
+    'companyOnboarding.workEmail': 'Email de serviciu',
+    'companyOnboarding.emailMatch':
+      'Domeniul emailului corespunde site-ului companiei.',
+    'companyOnboarding.emailFree':
+      'Adresele personale (Gmail, Yahoo…) ne îngreunează ' +
+      'confirmarea că lucrezi aici. Folosește emailul ' +
+      'companiei dacă poți.',
+    'companyOnboarding.emailOther':
+      'Domeniul emailului diferă de site-ul companiei. ' +
+      'Este posibil să-ți cerem o confirmare suplimentară.',
+    'companyOnboarding.authorized': 'Confirm că lucrez la',
+    'companyOnboarding.authorizedSuffix':
+      'și am dreptul să recrutez în numele ei.',
+    'companyOnboarding.cultureIntro':
+      'Ajută candidații să-și imagineze cum e să lucreze ' +
+      'cu voi. Poți modifica oricând.',
+    'companyOnboarding.workModel': 'Modelul principal de lucru',
+    'companyOnboarding.workModel.On-site': 'La birou',
+    'companyOnboarding.workModel.Hybrid': 'Hibrid',
+    'companyOnboarding.workModel.Remote': 'Remote',
+    'companyOnboarding.perks': 'Beneficii pentru toți angajații',
   },
 };

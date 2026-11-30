@@ -14,12 +14,17 @@ import { Contact } from './pages/contact/contact';
 import { Profile } from './pages/profile/profile';
 import { Settings } from './pages/settings/settings';
 import { Onboarding } from './pages/onboarding/onboarding';
+import { CompanyOnboarding } from './pages/onboarding/company/company-onboarding';
 
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'login', component: Login },
   { path: 'register', component: Register },
   { path: 'onboarding', component: Onboarding },
+  {
+    path: 'onboarding/company',
+    component: CompanyOnboarding,
+  },
   { path: 'forgot-password', component: ForgotPassword },
   { path: 'reset-password', component: ResetPassword },
   { path: 'browse', component: Browse },

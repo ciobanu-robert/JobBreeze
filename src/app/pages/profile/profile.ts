@@ -21,6 +21,7 @@ import { CompanyProfile } from '../../models/company';
 import { Job } from '../../models/job';
 import { ProfileCompanyTab } from '../../components/profile-company-tab/profile-company-tab';
 import { ProfileJobsTab } from '../../components/profile-jobs-tab/profile-jobs-tab';
+import { ProfileTeamTab } from '../../components/profile-team-tab/profile-team-tab';
 
 interface TabOption {
   key: ProfileTab;
@@ -57,6 +58,11 @@ const COMPANY_TABS: TabOption[] = [
     icon: '/assets/jobs/briefcase.svg',
     labelKey: 'profile.tabJobs',
   },
+  {
+    key: 'team',
+    icon: '/assets/jobs/users.svg',
+    labelKey: 'profile.tabTeam',
+  },
 ];
 
 @Component({
@@ -69,6 +75,7 @@ const COMPANY_TABS: TabOption[] = [
     ProfileDocumentsTab,
     ProfileCompanyTab,
     ProfileJobsTab,
+    ProfileTeamTab,
   ],
   styleUrl: './profile.scss',
   templateUrl: './profile.html',
@@ -85,6 +92,20 @@ export class Profile {
   protected readonly profile = this.profileService.profile;
   protected readonly company = this.companyService.profile;
   protected readonly companyJobs = this.companyService.jobs;
+  protected readonly companyDomain = computed(() => {
+    const website = this.company().links.website.trim();
+    if (!website) {
+      return '';
+    }
+    try {
+      const url = website.includes('://')
+        ? website
+        : `https://${website}`;
+      return new URL(url).hostname.replace(/^www\./, '');
+    } catch {
+      return '';
+    }
+  });
 
   protected readonly tabs = computed(() =>
     this.session.isCompany() ? COMPANY_TABS : TABS,

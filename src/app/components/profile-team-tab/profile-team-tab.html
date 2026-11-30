@@ -1,0 +1,217 @@
+<section class="profile-section">
+  <app-profile-section-header
+    icon="/assets/jobs/users.svg"
+    titleKey="team.title"
+    hintKey="team.hint"
+    [addable]="team.canManage()"
+    (add)="openInvite()"
+  >
+  </app-profile-section-header>
+
+  @if (notice(); as message) {
+    <p class="notice" role="status">
+      <span class="icon" style="--icon: url(/assets/ui/check.svg)">
+      </span>
+      {{ message }}
+    </p>
+  }
+
+  <div class="toolbar">
+    <label class="search">
+      <span
+        class="icon"
+        style="--icon: url(/assets/ui/search.svg)"
+      >
+      </span>
+      <input
+        type="search"
+        [placeholder]="language.t('team.search')"
+        [value]="query()"
+        (input)="query.set($any($event.target).value)"
+      />
+    </label>
+    <div class="filters" role="tablist">
+      @for (filter of statusFilters; track filter) {
+        <button
+          class="filter"
+          type="button"
+          [class.active]="statusFilter() === filter"
+          (click)="statusFilter.set(filter)"
+        >
+          {{ language.t('team.status.' + filter) }}
+          <span class="filter-count">
+            {{ statusCounts()[filter] }}
+          </span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <ul class="member-list">
+    @for (member of filteredMembers(); track member.id) {
+      <li
+        class="member"
+        [class.suspended]="member.status === 'suspended'"
+      >
+        <span class="avatar">{{ initials(member.fullName) }}</span>
+
+        <div class="member-info">
+          <p class="member-name">
+            {{ member.fullName }}
+            @if (member.id === team.currentMemberId) {
+              <span class="you">{{ language.t('team.you') }}</span>
+            }
+          </p>
+          <p class="member-meta">
+            {{ member.title || '—' }} · {{ member.email }}
+          </p>
+          <div class="badges">
+            @if (member.isOwner) {
+              <span class="badge owner-badge">
+                {{ language.t('team.owner') }}
+              </span>
+            }
+            <span
+              class="badge permission-badge"
+              [title]="permissionList(member)"
+            >
+              <span
+                class="icon"
+                style="--icon: url(/assets/ui/shield.svg)"
+              >
+              </span>
+              {{ permissionSummary(member) }}
+            </span>
+            <span class="badge" [class]="'status-' + member.status">
+              {{ language.t('team.status.' + member.status) }}
+            </span>
+            <span class="badge scope-badge">
+              <span
+                class="icon"
+                style="--icon: url(/assets/jobs/briefcase.svg)"
+              >
+              </span>
+              {{ jobAccess(member) }}
+            </span>
+          </div>
+          <p class="member-date">
+            @if (member.status === 'invited') {
+              {{ language.t('team.invitedOn') }}
+              {{ language.shortDate(member.invitedAt) }}
+            } @else if (member.lastActiveAt) {
+              {{ language.t('team.lastActive') }}
+              {{ language.shortDate(member.lastActiveAt) }}
+            }
+          </p>
+        </div>
+
+        @if (canEdit(member)) {
+          @if (confirmRemoveId() === member.id) {
+            <div class="confirm">
+              <span>{{ language.t('team.confirmRemove') }}</span>
+              <button
+                class="danger-button"
+                type="button"
+                (click)="remove(member)"
+              >
+                {{ language.t('profile.delete') }}
+              </button>
+              <button
+                class="text-button"
+                type="button"
+                (click)="confirmRemoveId.set(null)"
+              >
+                {{ language.t('profile.cancel') }}
+              </button>
+            </div>
+          } @else {
+            <div class="actions">
+              @if (member.status === 'invited') {
+                <button
+                  class="icon-button"
+                  type="button"
+                  [title]="language.t('team.resend')"
+                  [attr.aria-label]="language.t('team.resend')"
+                  (click)="resend(member)"
+                >
+                  <span
+                    class="icon"
+                    style="--icon: url(/assets/ui/mail.svg)"
+                  >
+                  </span>
+                </button>
+              }
+              <button
+                class="icon-button"
+                type="button"
+                [title]="language.t('profile.edit')"
+                [attr.aria-label]="language.t('profile.edit')"
+                (click)="openEdit(member)"
+              >
+                <span
+                  class="icon"
+                  style="--icon: url(/assets/ui/pencil.svg)"
+                >
+                </span>
+              </button>
+              <button
+                class="icon-button"
+                type="button"
+                [title]="
+                  language.t(
+                    member.status === 'suspended'
+                      ? 'team.reactivate'
+                      : 'team.suspend'
+                  )
+                "
+                [attr.aria-label]="
+                  language.t(
+                    member.status === 'suspended'
+                      ? 'team.reactivate'
+                      : 'team.suspend'
+                  )
+                "
+                (click)="toggleSuspended(member)"
+              >
+                <span
+                  class="icon"
+                  [style.--icon]="
+                    member.status === 'suspended'
+                      ? 'url(/assets/ui/refresh-cw.svg)'
+                      : 'url(/assets/ui/lock.svg)'
+                  "
+                >
+                </span>
+              </button>
+              <button
+                class="icon-button danger"
+                type="button"
+                [title]="language.t('profile.delete')"
+                [attr.aria-label]="language.t('profile.delete')"
+                (click)="confirmRemoveId.set(member.id)"
+              >
+                <span
+                  class="icon"
+                  style="--icon: url(/assets/ui/trash-2.svg)"
+                >
+                </span>
+              </button>
+            </div>
+          }
+        }
+      </li>
+    } @empty {
+      <li class="empty">{{ language.t('team.empty') }}</li>
+    }
+  </ul>
+</section>
+
+<app-team-member-dialog
+  [open]="dialogOpen()"
+  [member]="editing()"
+  [jobs]="jobs()"
+  [companyDomain]="companyDomain()"
+  (closed)="closeDialog()"
+  (saved)="save($event)"
+>
+</app-team-member-dialog>

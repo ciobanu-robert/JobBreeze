@@ -1,5 +1,10 @@
 export type ProfileTab =
-  'personal' | 'career' | 'documents' | 'company' | 'jobs';
+  | 'personal'
+  | 'career'
+  | 'documents'
+  | 'company'
+  | 'jobs'
+  | 'team';
 
 export type ProfileEntryKind =
   | 'experience'
