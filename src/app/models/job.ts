@@ -1,6 +1,11 @@
 import { CompanyProfile } from './company';
 import { CandidateProfile } from './profile';
 
+export type JobModerationStatus =
+  | 'pending'
+  | 'approved'
+  | 'rejected';
+
 export interface Job {
   id: string;
   avatarInitial: string;
@@ -19,4 +24,6 @@ export interface Job {
   appliedAt?: string;
   candidateProfile?: CandidateProfile;
   companyProfile?: CompanyProfile;
+  moderation?: JobModerationStatus;
+  moderationNote?: string;
 }

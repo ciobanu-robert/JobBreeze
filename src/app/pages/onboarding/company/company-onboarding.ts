@@ -271,6 +271,11 @@ export class CompanyOnboarding {
   }
 
   private finish(): void {
+    // Only companies confirmed as active by ANAF can join.
+    if (!this.isActive()) {
+      this.step.set(VERIFY_STEP);
+      return;
+    }
     this.companyService.set(this.draft());
     this.teamService.startTeam(this.recruiter());
     this.session.setRole('company');

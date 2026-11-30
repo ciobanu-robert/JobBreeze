@@ -118,8 +118,9 @@
 
 <app-report-job-dialog
   [open]="isReportOpen()"
-  [job]="currentJob()"
+  [kind]="session.isCompany() ? 'candidate' : 'job'"
+  [target]="reportTarget()"
   (closed)="onReportClosed()"
-  (submitted)="onReportSubmitted()"
+  (submitted)="onReportSubmitted($event)"
 >
 </app-report-job-dialog>

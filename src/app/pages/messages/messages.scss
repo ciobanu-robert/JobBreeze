@@ -118,6 +118,47 @@
   border-bottom: 1px solid var(--border);
 }
 
+.report-button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.report-button:hover {
+  border-color: var(--destructive);
+  background: color-mix(in srgb, var(--destructive) 8%, transparent);
+}
+
+.report-button img {
+  width: 15px;
+  height: 15px;
+  opacity: 0.7;
+}
+
+.dark-theme .report-button img {
+  filter: brightness(0) invert(1);
+}
+
+.reported-badge {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--destructive) 10%, transparent);
+  color: var(--destructive);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .chat-header h2 {
   margin: 0;
   color: var(--foreground);

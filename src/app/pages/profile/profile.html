@@ -164,6 +164,7 @@
               [jobs]="companyJobs()"
               [companyName]="company().name"
               (changed)="setJobs($event)"
+              (submitted)="submitJob($event)"
             ></app-profile-jobs-tab>
           }
           @case ('team') {

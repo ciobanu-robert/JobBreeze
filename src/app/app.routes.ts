@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './guards/admin.guard';
 import { Home } from './pages/auth/home/home';
 import { ForgotPassword } from './pages/auth/forgot-password/forgot-password';
 import { Login } from './pages/auth/login/login';
@@ -8,8 +9,6 @@ import { Browse } from './pages/browse/browse';
 import { Applications } from './pages/applications/applications';
 import { Messages } from './pages/messages/messages';
 import { Jobby } from './pages/jobby/jobby';
-import { Terms } from './pages/legal/terms/terms';
-import { Privacy } from './pages/legal/privacy/privacy';
 import { Contact } from './pages/contact/contact';
 import { Profile } from './pages/profile/profile';
 import { Settings } from './pages/settings/settings';
@@ -33,8 +32,47 @@ export const routes: Routes = [
   { path: 'jobby', component: Jobby },
   { path: 'profile', component: Profile },
   { path: 'settings', component: Settings },
-  { path: 'terms', component: Terms },
-  { path: 'privacy', component: Privacy },
   { path: 'contact', component: Contact },
+  {
+    path: 'admin',
+    canActivate: [adminGuard],
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./pages/admin/dashboard/admin-dashboard').then(
+            (m) => m.AdminDashboard,
+          ),
+      },
+      {
+        path: 'moderation',
+        loadComponent: () =>
+          import('./pages/admin/moderation/admin-moderation').then(
+            (m) => m.AdminModeration,
+          ),
+      },
+      {
+        path: 'reports',
+        loadComponent: () =>
+          import('./pages/admin/reports/admin-reports').then(
+            (m) => m.AdminReports,
+          ),
+      },
+      {
+        path: 'users',
+        loadComponent: () =>
+          import('./pages/admin/users/admin-users').then(
+            (m) => m.AdminUsers,
+          ),
+      },
+      {
+        path: 'settings',
+        loadComponent: () =>
+          import('./pages/admin/settings/admin-settings').then(
+            (m) => m.AdminSettings,
+          ),
+      },
+    ],
+  },
   { path: '**', redirectTo: '' },
 ];

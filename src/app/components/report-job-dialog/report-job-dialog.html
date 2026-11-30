@@ -26,13 +26,7 @@
             {{ language.t('report.successTitle') }}
           </h2>
           <p>
-            {{
-              language.t(
-                session.isCompany()
-                  ? 'report.successTextCandidate'
-                  : 'report.successText'
-              )
-            }}
+            {{ language.t('report.successText' + textSuffix()) }}
           </p>
           <button
             class="submit-button"
@@ -44,19 +38,13 @@
         </div>
       } @else {
         <h2 id="report-title">
-          {{
-            language.t(
-              session.isCompany()
-                ? 'report.titleCandidate'
-                : 'report.title'
-            )
-          }}
+          {{ language.t('report.title' + textSuffix()) }}
         </h2>
 
-        @if (job(); as currentJob) {
+        @if (target(); as current) {
           <p class="report-job">
-            {{ currentJob.title }} ·
-            {{ currentJob.company }}
+            {{ current.title }} ·
+            {{ current.subtitle }}
           </p>
         }
 
@@ -96,11 +84,7 @@
             rows="4"
             [attr.maxlength]="detailsMaxLength"
             [placeholder]="
-              language.t(
-                session.isCompany()
-                  ? 'report.detailsPlaceholderCandidate'
-                  : 'report.detailsPlaceholder'
-              )
+              language.t('report.detailsPlaceholder' + textSuffix())
             "
             [value]="details()"
             (input)="details.set($any($event.target).value)"

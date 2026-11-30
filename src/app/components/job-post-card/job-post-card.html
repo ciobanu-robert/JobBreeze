@@ -109,6 +109,18 @@
     <div class="entry-body">
       <div class="entry-heading">
         <h4>{{ job().title }}</h4>
+        @if (job().moderation === 'pending') {
+          <span class="moderation-pill pending">
+            {{ language.t('job.moderationPending') }}
+          </span>
+        } @else if (job().moderation === 'rejected') {
+          <span
+            class="moderation-pill rejected"
+            [title]="job().moderationNote ?? ''"
+          >
+            {{ language.t('job.moderationRejected') }}
+          </span>
+        }
         @if (job().salary) {
           <span class="salary-pill">
             {{ job().salary }}

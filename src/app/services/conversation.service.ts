@@ -46,6 +46,16 @@ export class ConversationService {
     return conversation.id;
   }
 
+  markReported(conversationId: string): void {
+    this.store.update((list) =>
+      list.map((conversation) =>
+        conversation.id === conversationId
+          ? { ...conversation, reportedAt: new Date().toISOString() }
+          : conversation,
+      ),
+    );
+  }
+
   send(
     conversationId: string,
     text: string,

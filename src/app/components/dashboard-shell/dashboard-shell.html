@@ -17,6 +17,9 @@
             <span>
               {{ language.t(item.labelKey) }}
             </span>
+            @if (item.badge) {
+              <span class="nav-badge">{{ item.badge }}</span>
+            }
           </a>
         } @else {
           <span
@@ -87,6 +90,9 @@
             "
           ></span>
           <span>{{ language.t(item.labelKey) }}</span>
+          @if (item.badge) {
+            <span class="mobile-nav-badge">{{ item.badge }}</span>
+          }
         </a>
       } @else {
         <span

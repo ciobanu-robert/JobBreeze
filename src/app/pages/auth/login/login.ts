@@ -39,8 +39,20 @@ export class Login {
     this.session.role(),
   );
 
+  protected selectRole(role: UserRole): void {
+    // Demo shortcut: the admin area needs no credentials.
+    if (role === 'admin') {
+      this.session.setRole('admin');
+      this.router.navigateByUrl('/admin');
+      return;
+    }
+    this.role.set(role);
+  }
+
   protected signIn(): void {
     this.session.setRole(this.role());
-    this.router.navigateByUrl('/browse');
+    this.router.navigateByUrl(
+      this.role() === 'admin' ? '/admin' : '/browse',
+    );
   }
 }

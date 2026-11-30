@@ -63,7 +63,10 @@
             }
           </p>
           <p class="member-meta">
-            {{ member.title || '—' }} · {{ member.email }}
+            @if (member.title) {
+              {{ member.title }} ·
+            }
+            {{ member.email }}
           </p>
           <div class="badges">
             @if (member.isOwner) {

@@ -16,6 +16,9 @@ import { ReportJobDialog } from '../report-job-dialog/report-job-dialog';
 import { LanguageService } from '../../services/language.service';
 import { ThemeService } from '../../services/theme.service';
 import { Job } from '../../models/job';
+import { ReportDraft } from '../../models/job-report';
+import { AdminService } from '../../services/admin.service';
+import { SessionService } from '../../services/session.service';
 import { DEMO_JOBS } from './demo-jobs';
 
 export interface SwipeEvent {
@@ -72,6 +75,12 @@ export class JobSwipeDeck {
     () => this.visibleJobs()[0] ?? null,
   );
   protected readonly isReportOpen = signal(false);
+  protected readonly reportTarget = computed(() => {
+    const job = this.currentJob();
+    return job ? { title: job.title, subtitle: job.company } : null;
+  });
+  private readonly admin = inject(AdminService);
+  protected readonly session = inject(SessionService);
   private reportSent = false;
 
   constructor() {
@@ -126,7 +135,27 @@ export class JobSwipeDeck {
     }
   }
 
-  protected onReportSubmitted(): void {
+  protected onReportSubmitted(report: ReportDraft): void {
+    const job = this.currentJob();
+    if (job) {
+      const company = this.session.isCompany();
+      this.admin.addReport({
+        targetType: company ? 'candidate' : 'job',
+        targetId: job.id,
+        targetTitle: job.title,
+        targetSubtitle: job.company,
+        // Candidates own their profile, companies own their jobs.
+        ownerId: this.admin.userIdByName(
+          company ? job.title : job.company,
+        ),
+        reason: report.reason,
+        details: report.details,
+        reporterName: company
+          ? this.session.companyName
+          : this.session.userName(),
+        evidence: { kind: 'listing', job },
+      });
+    }
     this.reportSent = true;
   }
 

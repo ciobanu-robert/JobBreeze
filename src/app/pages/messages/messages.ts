@@ -10,6 +10,10 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Conversation } from '../../models/conversation';
+import { ReportDraft } from '../../models/job-report';
+import { ReportJobDialog } from '../../components/report-job-dialog/report-job-dialog';
+import { AdminService } from '../../services/admin.service';
+import { SessionService } from '../../services/session.service';
 import { DashboardShell } from '../../components/dashboard-shell/dashboard-shell';
 import { ConversationItem } from '../../components/conversation-item/conversation-item';
 import { MessageBubble } from '../../components/message-bubble/message-bubble';
@@ -36,6 +40,7 @@ function lastSentAt(conversation: Conversation): string {
     ConversationItem,
     MessageBubble,
     ChatComposer,
+    ReportJobDialog,
   ],
   styleUrl: './messages.scss',
   templateUrl: './messages.html',
@@ -46,6 +51,10 @@ export class Messages {
   private readonly chats = inject(ConversationService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly admin = inject(AdminService);
+  private readonly session = inject(SessionService);
+
+  protected readonly isReportOpen = signal(false);
 
   protected readonly conversations =
     this.chats.conversations;
@@ -124,6 +133,61 @@ export class Messages {
       return;
     }
     this.chats.send(id, message.text, message.attachments);
+  }
+
+  protected readonly reportTarget = computed(() => {
+    const conversation = this.selectedConversation();
+    return conversation
+      ? { title: conversation.company, subtitle: conversation.jobTitle }
+      : null;
+  });
+
+  protected onReportSubmitted(report: ReportDraft): void {
+    const conversation = this.selectedConversation();
+    if (!conversation) {
+      return;
+    }
+    const reporter = this.session.isCompany()
+      ? this.session.companyName
+      : this.session.userName();
+    // The admin sees the chat exactly as it was when it was reported.
+    const messages = conversation.messages.map((message) => ({
+      author:
+        message.sender === 'me'
+          ? reporter
+          : message.sender === 'jobby'
+            ? 'Jobby'
+            : conversation.company,
+      fromReported: message.sender === 'company',
+      text: message.text,
+      sentAt: message.sentAt,
+      ...(message.attachments?.length
+        ? {
+            attachments: message.attachments.map(
+              (attachment) => attachment.name,
+            ),
+          }
+        : {}),
+    }));
+
+    this.admin.addReport({
+      targetType: 'conversation',
+      targetId: conversation.id,
+      targetTitle: conversation.company,
+      targetSubtitle: conversation.jobTitle,
+      ownerId: this.admin.userIdByName(conversation.company),
+      reason: report.reason,
+      details: report.details,
+      reporterName: reporter,
+      evidence: {
+        kind: 'conversation',
+        reporter,
+        reported: conversation.company,
+        jobTitle: conversation.jobTitle,
+        messages,
+      },
+    });
+    this.chats.markReported(conversation.id);
   }
 
   private syncUrl(chat: string | null): void {

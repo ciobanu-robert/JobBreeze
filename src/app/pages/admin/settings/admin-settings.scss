@@ -1,0 +1,17 @@
+.row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.row-hint {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.setting-row.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}

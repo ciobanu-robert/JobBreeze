@@ -9,13 +9,17 @@ import {
   signal,
 } from '@angular/core';
 import {
-  JobReport,
+  ReportDraft,
   ReportReason,
 } from '../../models/job-report';
+import { ReportTargetType } from '../../models/admin';
 import { LanguageService } from '../../services/language.service';
-import { SessionService } from '../../services/session.service';
 import { ThemeService } from '../../services/theme.service';
-import { Job } from '../../models/job';
+
+export interface ReportTarget {
+  title: string;
+  subtitle: string;
+}
 
 interface ReasonOption {
   value: ReportReason;
@@ -33,6 +37,10 @@ const REASON_OPTIONS: ReasonOption[] = [
     value: 'offensive',
     labelKey: 'report.reasonOffensive',
   },
+  {
+    value: 'harassment',
+    labelKey: 'report.reasonHarassment',
+  },
   { value: 'other', labelKey: 'report.reasonOther' },
 ];
 
@@ -46,11 +54,10 @@ const DETAILS_MAX_LENGTH = 500;
 })
 export class ReportJobDialog {
   readonly open = input(false);
-  readonly job = input<Job | null>(null);
+  readonly kind = input<ReportTargetType>('job');
+  readonly target = input<ReportTarget | null>(null);
   readonly closed = output<void>();
-  readonly submitted = output<JobReport>();
-
-  protected readonly session = inject(SessionService);
+  readonly submitted = output<ReportDraft>();
 
   protected readonly language = inject(LanguageService);
   protected readonly theme = inject(ThemeService);
@@ -65,6 +72,18 @@ export class ReportJobDialog {
     () => this.reason() !== '',
   );
 
+  /** Suffix for the texts that change with what is being reported. */
+  protected readonly textSuffix = computed(() => {
+    switch (this.kind()) {
+      case 'candidate':
+        return 'Candidate';
+      case 'conversation':
+        return 'Conversation';
+      default:
+        return '';
+    }
+  });
+
   constructor() {
     effect(() => {
       if (!this.open()) {
@@ -77,14 +96,12 @@ export class ReportJobDialog {
   }
 
   protected submit(): void {
-    const job = this.job();
     const reason = this.reason();
 
-    if (!job || reason === '') {
+    if (!this.target() || reason === '') {
       return;
     }
     this.submitted.emit({
-      jobId: job.id,
       reason,
       details: this.details().trim(),
     });

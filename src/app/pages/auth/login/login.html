@@ -18,7 +18,7 @@
               class="role-option"
               type="button"
               [class.active]="role() === option.value"
-              (click)="role.set(option.value)"
+              (click)="selectRole(option.value)"
             >
               {{ language.t(option.labelKey) }}
             </button>

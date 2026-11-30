@@ -74,6 +74,21 @@
               {{ conversation.jobTitle }}
             </p>
           </div>
+          @if (conversation.reportedAt) {
+            <span class="reported-badge">
+              {{ language.t('messages.reported') }}
+            </span>
+          } @else {
+            <button
+              class="report-button"
+              type="button"
+              [attr.aria-label]="language.t('messages.reportAria')"
+              [title]="language.t('messages.reportAria')"
+              (click)="isReportOpen.set(true)"
+            >
+              <img src="/assets/ui/flag.svg" alt="" />
+            </button>
+          }
         </header>
 
         <div class="chat-thread" #thread>
@@ -106,4 +121,13 @@
       }
     </section>
   </div>
+
+  <app-report-job-dialog
+    kind="conversation"
+    [open]="isReportOpen()"
+    [target]="reportTarget()"
+    (closed)="isReportOpen.set(false)"
+    (submitted)="onReportSubmitted($event)"
+  >
+  </app-report-job-dialog>
 </app-dashboard-shell>

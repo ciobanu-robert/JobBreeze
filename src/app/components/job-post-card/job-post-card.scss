@@ -153,6 +153,22 @@ h4 {
   margin: 0;
 }
 
+.moderation-pill {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.moderation-pill.pending {
+  background: color-mix(in srgb, var(--warning) 22%, transparent);
+}
+
+.moderation-pill.rejected {
+  background: color-mix(in srgb, var(--destructive) 14%, transparent);
+}
+
 .salary-pill {
   padding: 4px 10px;
   border-radius: var(--radius-full);

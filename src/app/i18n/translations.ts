@@ -186,6 +186,135 @@ export const TRANSLATIONS: Record<
     'nav.expandSidebar': 'Expand sidebar',
     'nav.candidates': 'Candidates',
     'nav.shortlisted': 'Shortlisted',
+    'nav.adminDashboard': 'Dashboard',
+    'nav.adminModeration': 'Moderation',
+    'nav.adminReports': 'Reports',
+    'nav.adminUsers': 'Users',
+    'nav.adminSettings': 'Settings',
+    'job.moderationPending': 'Awaiting approval',
+    'job.moderationRejected': 'Rejected',
+    'admin.dashboardTitle': 'Dashboard',
+    'admin.dashboardSubtitle': 'How JobBreeze is doing and what needs your attention.',
+    'admin.days': 'days',
+    'admin.kpiNewUsers': 'New users',
+    'admin.kpiApplications': 'Applications',
+    'admin.kpiPendingJobs': 'Jobs to review',
+    'admin.kpiOpenReports': 'Open reports',
+    'admin.viewQueue': 'Open queue',
+    'admin.vsPrevious': 'vs previous period',
+    'admin.chartSignups': 'New sign-ups',
+    'admin.chartApplicationsDaily': 'Applications per day',
+    'admin.chartApplicationsWeekly': 'Applications per week',
+    'admin.seriesSeekers': 'Candidates',
+    'admin.seriesCompanies': 'Companies',
+    'admin.seriesApplications': 'Applications',
+    'admin.attentionJobs': 'Waiting for approval',
+    'admin.attentionReports': 'Latest reports',
+    'admin.viewAll': 'View all',
+    'admin.flags': 'flags',
+    'admin.queueEmpty': 'All caught up, no jobs waiting for review.',
+    'admin.reportsEmpty': 'No open reports. Nice!',
+    'admin.nothingHere': 'Nothing here yet.',
+    'admin.reason.spam': 'Spam',
+    'admin.reason.fraud': 'Fraud',
+    'admin.reason.inaccurate': 'Inaccurate',
+    'admin.reason.offensive': 'Offensive',
+    'admin.reason.other': 'Other',
+    'admin.reason.harassment': 'Harassment',
+    'admin.moderationTitle': 'Job moderation',
+    'admin.moderationSubtitle': 'New and edited jobs go live only after you approve them.',
+    'admin.moderation.pending': 'Pending',
+    'admin.moderation.approved': 'Approved',
+    'admin.moderation.rejected': 'Rejected',
+    'admin.searchJobs': 'Search by title or company',
+    'admin.submittedBy': 'Submitted by',
+    'admin.flag.noSalary': 'No salary range, so candidates are less likely to apply.',
+    'admin.flag.shortDescription': 'Very short description.',
+    'admin.flag.externalContact': 'Asks candidates to get in touch outside JobBreeze.',
+    'admin.flag.bannedKeyword': 'Contains a banned keyword.',
+    'admin.rejectReasonPlaceholder': 'Why is it rejected?',
+    'admin.rejection.misleading': 'Misleading information',
+    'admin.rejection.scam': 'Scam or upfront payment',
+    'admin.rejection.discriminatory': 'Discriminatory requirements',
+    'admin.rejection.incomplete': 'Incomplete posting',
+    'admin.rejection.duplicate': 'Duplicate posting',
+    'admin.rejection.other': 'Other',
+    'admin.notePlaceholder': 'Note for the company (optional)',
+    'admin.confirmReject': 'Reject job',
+    'admin.approve': 'Approve',
+    'admin.reject': 'Reject',
+    'admin.reopen': 'Back to queue',
+    'admin.reportsTitle': 'Reports',
+    'admin.reportsSubtitle': 'Reports from candidates and companies, grouped by the reported content.',
+    'admin.reportStatus.open': 'Open',
+    'admin.reportStatus.resolved': 'Resolved',
+    'admin.reportStatus.dismissed': 'Dismissed',
+    'admin.searchReports': 'Search content or reporter',
+    'admin.targetFilter.all': 'All',
+    'admin.targetFilter.job': 'Jobs',
+    'admin.targetFilter.candidate': 'Candidates',
+    'admin.target.job': 'Job',
+    'admin.target.candidate': 'Candidate',
+    'admin.targetFilter.conversation': 'Conversations',
+    'admin.target.conversation': 'Conversation',
+    'admin.view.job': 'View job',
+    'admin.view.candidate': 'View profile',
+    'admin.view.conversation': 'View conversation',
+    'admin.evidenceSnapshot': 'Copy of the conversation from the moment it was reported. Messages from the reported account are highlighted.',
+    'admin.evidenceEmpty': 'No messages.',
+    'admin.evidenceExperience': 'Experience',
+    'admin.evidenceEducation': 'Education',
+    'admin.evidenceSkills': 'Skills',
+    'admin.evidenceBenefits': 'Benefits',
+    'admin.reportsCount': 'reports',
+    'admin.decision.dismissed': 'Dismiss',
+    'admin.decision.removed': 'Remove content',
+    'admin.decision.warned': 'Warn owner',
+    'admin.decision.suspended': 'Suspend owner',
+    'admin.decisionHint.dismissed': 'Closes the reports without action. The content stays up.',
+    'admin.decisionHint.removed': 'Takes the content offline and closes every open report about it.',
+    'admin.decisionHint.warned': 'Sends a warning to the account owner and closes the reports.',
+    'admin.decisionHint.suspended': 'Suspends the owner for 7 days and closes the reports.',
+    'admin.confirm': 'Confirm',
+    'admin.viewUser': 'View in users',
+    'admin.usersTitle': 'Users',
+    'admin.usersSubtitle': 'Every candidate and company account on JobBreeze.',
+    'admin.roleFilter.all': 'All',
+    'admin.roleFilter.seeker': 'Candidates',
+    'admin.roleFilter.company': 'Companies',
+    'admin.searchUsers': 'Search by name or email',
+    'admin.userStatus.all': 'Any status',
+    'admin.userStatus.active': 'Active',
+    'admin.userStatus.warned': 'Warned',
+    'admin.userStatus.suspended': 'Suspended',
+    'admin.userStatus.banned': 'Banned',
+    'admin.role.seeker': 'Candidate',
+    'admin.role.company': 'Company',
+    'admin.joined': 'Joined',
+    'admin.lastActive': 'Last active',
+    'admin.jobsPublished': 'Jobs published',
+    'admin.applicationsSent': 'Applications sent',
+    'admin.suspendedUntil': 'Suspended until',
+    'admin.history': 'Account history',
+    'admin.historyAction.joined': 'Joined JobBreeze',
+    'admin.historyAction.warned': 'Warned',
+    'admin.historyAction.suspended': 'Suspended',
+    'admin.historyAction.banned': 'Banned',
+    'admin.historyAction.reactivated': 'Reactivated',
+    'admin.historyAction.contentRemoved': 'Content removed',
+    'admin.userAction.warn': 'Warn',
+    'admin.userAction.suspend7': 'Suspend 7 days',
+    'admin.userAction.suspend30': 'Suspend 30 days',
+    'admin.userAction.ban': 'Ban permanently',
+    'admin.reasonPlaceholder': 'Reason (visible in the account history)',
+    'admin.reactivate': 'Reactivate account',
+    'admin.noUsers': 'No users match these filters.',
+    'admin.settingsTitle': 'Settings',
+    'admin.settingsHint.account': 'How you appear to the team and where you get emails.',
+    'admin.settingsHint.notifications': 'Choose what JobBreeze emails you about.',
+    'admin.accountName': 'Display name',
+    'admin.saveChanges': 'Save changes',
+    'admin.setting.notifyNewReports': 'Email me about new reports',
 
     'browse.title': 'Browse jobs',
     'browse.filters': 'Filters',
@@ -287,6 +416,10 @@ export const TRANSLATIONS: Record<
     'report.reasonInaccurate': 'Misleading information',
     'report.reasonOffensive': 'Offensive or discriminatory',
     'report.reasonOther': 'Other',
+    'report.reasonHarassment': 'Harassment or abusive behavior',
+    'report.titleConversation': 'Report conversation',
+    'report.detailsPlaceholderConversation': 'Tell us what happened in this conversation',
+    'report.successTextConversation': 'Our team will review this conversation. Thanks for helping keep JobBreeze safe.',
     'report.detailsLabel': 'Details (optional)',
     'report.detailsPlaceholder':
       "Tell us what's wrong with this job",
@@ -302,6 +435,8 @@ export const TRANSLATIONS: Record<
       'Our team will review this profile. We apologize for the inconvenience.',
 
     'messages.title': 'Messages',
+    'messages.reportAria': 'Report conversation',
+    'messages.reported': 'Reported',
     'messages.subtitle': 'Your opportunity conversations',
     'messages.searchPlaceholder': 'Search companies...',
     'messages.noResults': 'No conversations found',
@@ -336,8 +471,6 @@ export const TRANSLATIONS: Record<
     'jobby.suggestionJobs': 'Which jobs fit me best?',
 
     'footer.contact': 'Contact',
-    'footer.legalTerms': 'Terms of service',
-    'footer.legalPrivacy': 'Privacy policy',
     'footer.rightsReserved': 'All rights reserved.',
 
     'legal.backHome': 'Back to home',
@@ -351,61 +484,7 @@ export const TRANSLATIONS: Record<
       'Email us at hello@jobbreeze.app and we will ' +
       'get back to you within one business day.',
 
-    'legal.terms.title': 'Terms of Service',
-    'legal.terms.intro':
-      'These terms explain what you can expect from ' +
-      'JobBreeze and what we expect from you as you ' +
-      'use the platform.',
-    'legal.terms.s1Heading': 'Using JobBreeze',
-    'legal.terms.s1Body':
-      'You agree to use JobBreeze only for lawful ' +
-      'purposes, to provide accurate information, ' +
-      'and to keep your account credentials secure.',
-    'legal.terms.s2Heading': 'Accounts',
-    'legal.terms.s2Body':
-      'You are responsible for the activity on your ' +
-      'account. Let us know right away if you think ' +
-      'someone else has access to it.',
-    'legal.terms.s3Heading':
-      'Job postings and applications',
-    'legal.terms.s3Body':
-      'Companies are responsible for the accuracy ' +
-      'of the roles they publish. Job seekers are ' +
-      'responsible for the accuracy of their ' +
-      'applications.',
-    'legal.terms.s4Heading': 'Limitation of liability',
-    'legal.terms.s4Body':
-      'JobBreeze connects job seekers and companies ' +
-      'but is not a party to any employment ' +
-      'agreement reached between them.',
 
-    'legal.privacy.title': 'Privacy Policy',
-    'legal.privacy.intro':
-      'This policy describes what information ' +
-      "JobBreeze collects and how it's used to help " +
-      'you find or fill a role.',
-    'legal.privacy.s1Heading': 'Information we collect',
-    'legal.privacy.s1Body':
-      'We collect the information you provide ' +
-      'directly, such as your profile details, job ' +
-      'preferences, and messages sent through the ' +
-      'platform.',
-    'legal.privacy.s2Heading':
-      'How we use your information',
-    'legal.privacy.s2Body':
-      'We use your information to match you with ' +
-      'relevant jobs or candidates, and to keep the ' +
-      'platform secure and working smoothly.',
-    'legal.privacy.s3Heading': 'Data sharing',
-    'legal.privacy.s3Body':
-      'We only share your profile with companies or ' +
-      'candidates you choose to interact with, ' +
-      'and it is never sold to third parties.',
-    'legal.privacy.s4Heading': 'Your choices',
-    'legal.privacy.s4Body':
-      'You can update or delete your profile ' +
-      'information at any time from your account ' +
-      'settings.',
 
     'profile.title': 'Profile',
     'profile.save': 'Save profile',
@@ -872,6 +951,135 @@ export const TRANSLATIONS: Record<
     'nav.expandSidebar': 'Extinde meniul',
     'nav.candidates': 'Candidați',
     'nav.shortlisted': 'Preselectați',
+    'nav.adminDashboard': 'Dashboard',
+    'nav.adminModeration': 'Moderare',
+    'nav.adminReports': 'Rapoarte',
+    'nav.adminUsers': 'Utilizatori',
+    'nav.adminSettings': 'Setări',
+    'job.moderationPending': 'În așteptarea aprobării',
+    'job.moderationRejected': 'Respins',
+    'admin.dashboardTitle': 'Dashboard',
+    'admin.dashboardSubtitle': 'Cum merge JobBreeze și ce are nevoie de atenția ta.',
+    'admin.days': 'zile',
+    'admin.kpiNewUsers': 'Utilizatori noi',
+    'admin.kpiApplications': 'Aplicări',
+    'admin.kpiPendingJobs': 'Joburi de verificat',
+    'admin.kpiOpenReports': 'Rapoarte deschise',
+    'admin.viewQueue': 'Deschide coada',
+    'admin.vsPrevious': 'față de perioada anterioară',
+    'admin.chartSignups': 'Înregistrări noi',
+    'admin.chartApplicationsDaily': 'Aplicări pe zi',
+    'admin.chartApplicationsWeekly': 'Aplicări pe săptămână',
+    'admin.seriesSeekers': 'Candidați',
+    'admin.seriesCompanies': 'Companii',
+    'admin.seriesApplications': 'Aplicări',
+    'admin.attentionJobs': 'Așteaptă aprobare',
+    'admin.attentionReports': 'Ultimele rapoarte',
+    'admin.viewAll': 'Vezi tot',
+    'admin.flags': 'semnale',
+    'admin.queueEmpty': 'Totul e la zi, niciun job nu așteaptă verificare.',
+    'admin.reportsEmpty': 'Niciun raport deschis. Super!',
+    'admin.nothingHere': 'Nimic aici încă.',
+    'admin.reason.spam': 'Spam',
+    'admin.reason.fraud': 'Fraudă',
+    'admin.reason.inaccurate': 'Informații false',
+    'admin.reason.offensive': 'Ofensator',
+    'admin.reason.other': 'Altceva',
+    'admin.reason.harassment': 'Hărțuire',
+    'admin.moderationTitle': 'Moderare joburi',
+    'admin.moderationSubtitle': 'Joburile noi și cele editate apar public doar după ce le aprobi.',
+    'admin.moderation.pending': 'În așteptare',
+    'admin.moderation.approved': 'Aprobate',
+    'admin.moderation.rejected': 'Respinse',
+    'admin.searchJobs': 'Caută după titlu sau companie',
+    'admin.submittedBy': 'Trimis de',
+    'admin.flag.noSalary': 'Fără interval salarial, așa că candidații aplică mai rar.',
+    'admin.flag.shortDescription': 'Descriere foarte scurtă.',
+    'admin.flag.externalContact': 'Cere candidaților să ia legătura în afara JobBreeze.',
+    'admin.flag.bannedKeyword': 'Conține un cuvânt interzis.',
+    'admin.rejectReasonPlaceholder': 'De ce îl respingi?',
+    'admin.rejection.misleading': 'Informații înșelătoare',
+    'admin.rejection.scam': 'Țeapă sau plată în avans',
+    'admin.rejection.discriminatory': 'Cerințe discriminatorii',
+    'admin.rejection.incomplete': 'Anunț incomplet',
+    'admin.rejection.duplicate': 'Anunț duplicat',
+    'admin.rejection.other': 'Altceva',
+    'admin.notePlaceholder': 'Notă pentru companie (opțional)',
+    'admin.confirmReject': 'Respinge jobul',
+    'admin.approve': 'Aprobă',
+    'admin.reject': 'Respinge',
+    'admin.reopen': 'Înapoi în coadă',
+    'admin.reportsTitle': 'Rapoarte',
+    'admin.reportsSubtitle': 'Rapoartele candidaților și companiilor, grupate după conținutul raportat.',
+    'admin.reportStatus.open': 'Deschise',
+    'admin.reportStatus.resolved': 'Rezolvate',
+    'admin.reportStatus.dismissed': 'Respinse',
+    'admin.searchReports': 'Caută conținut sau autor',
+    'admin.targetFilter.all': 'Toate',
+    'admin.targetFilter.job': 'Joburi',
+    'admin.targetFilter.candidate': 'Candidați',
+    'admin.target.job': 'Job',
+    'admin.target.candidate': 'Candidat',
+    'admin.targetFilter.conversation': 'Conversații',
+    'admin.target.conversation': 'Conversație',
+    'admin.view.job': 'Vezi jobul',
+    'admin.view.candidate': 'Vezi profilul',
+    'admin.view.conversation': 'Vezi conversația',
+    'admin.evidenceSnapshot': 'Copie a conversației din momentul raportării. Mesajele contului raportat sunt evidențiate.',
+    'admin.evidenceEmpty': 'Niciun mesaj.',
+    'admin.evidenceExperience': 'Experiență',
+    'admin.evidenceEducation': 'Educație',
+    'admin.evidenceSkills': 'Competențe',
+    'admin.evidenceBenefits': 'Beneficii',
+    'admin.reportsCount': 'rapoarte',
+    'admin.decision.dismissed': 'Respinge raportul',
+    'admin.decision.removed': 'Elimină conținutul',
+    'admin.decision.warned': 'Avertizează autorul',
+    'admin.decision.suspended': 'Suspendă autorul',
+    'admin.decisionHint.dismissed': 'Închide rapoartele fără acțiune. Conținutul rămâne publicat.',
+    'admin.decisionHint.removed': 'Scoate conținutul offline și închide toate rapoartele despre el.',
+    'admin.decisionHint.warned': 'Trimite un avertisment contului și închide rapoartele.',
+    'admin.decisionHint.suspended': 'Suspendă contul pentru 7 zile și închide rapoartele.',
+    'admin.confirm': 'Confirmă',
+    'admin.viewUser': 'Vezi la utilizatori',
+    'admin.usersTitle': 'Utilizatori',
+    'admin.usersSubtitle': 'Toate conturile de candidați și companii de pe JobBreeze.',
+    'admin.roleFilter.all': 'Toți',
+    'admin.roleFilter.seeker': 'Candidați',
+    'admin.roleFilter.company': 'Companii',
+    'admin.searchUsers': 'Caută după nume sau email',
+    'admin.userStatus.all': 'Orice status',
+    'admin.userStatus.active': 'Activ',
+    'admin.userStatus.warned': 'Avertizat',
+    'admin.userStatus.suspended': 'Suspendat',
+    'admin.userStatus.banned': 'Blocat',
+    'admin.role.seeker': 'Candidat',
+    'admin.role.company': 'Companie',
+    'admin.joined': 'Înscris pe',
+    'admin.lastActive': 'Activ ultima dată',
+    'admin.jobsPublished': 'Joburi publicate',
+    'admin.applicationsSent': 'Aplicări trimise',
+    'admin.suspendedUntil': 'Suspendat până pe',
+    'admin.history': 'Istoricul contului',
+    'admin.historyAction.joined': 'S-a înscris pe JobBreeze',
+    'admin.historyAction.warned': 'Avertizat',
+    'admin.historyAction.suspended': 'Suspendat',
+    'admin.historyAction.banned': 'Blocat',
+    'admin.historyAction.reactivated': 'Reactivat',
+    'admin.historyAction.contentRemoved': 'Conținut eliminat',
+    'admin.userAction.warn': 'Avertizează',
+    'admin.userAction.suspend7': 'Suspendă 7 zile',
+    'admin.userAction.suspend30': 'Suspendă 30 de zile',
+    'admin.userAction.ban': 'Blochează definitiv',
+    'admin.reasonPlaceholder': 'Motiv (apare în istoricul contului)',
+    'admin.reactivate': 'Reactivează contul',
+    'admin.noUsers': 'Niciun utilizator nu corespunde filtrelor.',
+    'admin.settingsTitle': 'Setări',
+    'admin.settingsHint.account': 'Cum apari în echipă și unde primești emailuri.',
+    'admin.settingsHint.notifications': 'Alege despre ce te anunță JobBreeze pe email.',
+    'admin.accountName': 'Nume afișat',
+    'admin.saveChanges': 'Salvează modificările',
+    'admin.setting.notifyNewReports': 'Trimite-mi email la rapoarte noi',
 
     'browse.title': 'Explorează joburi',
     'browse.filters': 'Filtre',
@@ -974,6 +1182,10 @@ export const TRANSLATIONS: Record<
     'report.reasonOffensive':
       'Conținut ofensator sau discriminatoriu',
     'report.reasonOther': 'Altceva',
+    'report.reasonHarassment': 'Hărțuire sau comportament abuziv',
+    'report.titleConversation': 'Raportează conversația',
+    'report.detailsPlaceholderConversation': 'Spune-ne ce s-a întâmplat în această conversație',
+    'report.successTextConversation': 'Echipa noastră va analiza această conversație. Mulțumim că ne ajuți să păstrăm JobBreeze sigur.',
     'report.detailsLabel': 'Detalii (opțional)',
     'report.detailsPlaceholder':
       'Spune-ne ce nu e în regulă cu acest job',
@@ -990,6 +1202,8 @@ export const TRANSLATIONS: Record<
       'Echipa noastră va analiza acest profil. Ne cerem scuze pentru neplăcere.',
 
     'messages.title': 'Mesaje',
+    'messages.reportAria': 'Raportează conversația',
+    'messages.reported': 'Raportată',
     'messages.subtitle':
       'Conversațiile tale despre oportunități',
     'messages.searchPlaceholder': 'Caută companii...',
@@ -1026,8 +1240,6 @@ export const TRANSLATIONS: Record<
     'jobby.suggestionJobs': 'Ce joburi mi se potrivesc?',
 
     'footer.contact': 'Contact',
-    'footer.legalTerms': 'Termeni și condiții',
-    'footer.legalPrivacy': 'Politica de confidențialitate',
     'footer.rightsReserved': 'Toate drepturile rezervate.',
 
     'legal.backHome': 'Înapoi acasă',
@@ -1041,63 +1253,7 @@ export const TRANSLATIONS: Record<
       'Scrie-ne la hello@jobbreeze.app și îți vom ' +
       'răspunde în cel mult o zi lucrătoare.',
 
-    'legal.terms.title': 'Termeni și condiții',
-    'legal.terms.intro':
-      'Acești termeni explică la ce te poți aștepta ' +
-      'din partea JobBreeze și ce așteptăm noi de la ' +
-      'tine atunci când folosești platforma.',
-    'legal.terms.s1Heading': 'Folosirea JobBreeze',
-    'legal.terms.s1Body':
-      'Ești de acord să folosești JobBreeze doar în ' +
-      'scopuri legale, să oferi informații corecte ' +
-      'și să îți păstrezi datele de autentificare în ' +
-      'siguranță.',
-    'legal.terms.s2Heading': 'Conturi',
-    'legal.terms.s2Body':
-      'Ești responsabil pentru activitatea din ' +
-      'contul tău. Anunță-ne imediat dacă bănuiești ' +
-      'că altcineva are acces la el.',
-    'legal.terms.s3Heading':
-      'Anunțuri de job și candidaturi',
-    'legal.terms.s3Body':
-      'Companiile răspund de corectitudinea ' +
-      'rolurilor publicate. Candidații răspund de ' +
-      'corectitudinea candidaturilor lor.',
-    'legal.terms.s4Heading': 'Limitarea răspunderii',
-    'legal.terms.s4Body':
-      'JobBreeze conectează candidați și companii, ' +
-      'dar nu este parte în niciun contract de ' +
-      'muncă încheiat între aceștia.',
 
-    'legal.privacy.title': 'Politica de confidențialitate',
-    'legal.privacy.intro':
-      'Această politică descrie ce informații ' +
-      'colectează JobBreeze și cum sunt folosite ' +
-      'pentru a te ajuta să găsești sau să ocupi un ' +
-      'rol.',
-    'legal.privacy.s1Heading':
-      'Informațiile pe care le colectăm',
-    'legal.privacy.s1Body':
-      'Colectăm informațiile pe care ni le oferi ' +
-      'direct, precum detaliile profilului, ' +
-      'preferințele de job și mesajele trimise prin ' +
-      'platformă.',
-    'legal.privacy.s2Heading':
-      'Cum folosim informațiile tale',
-    'legal.privacy.s2Body':
-      'Folosim informațiile tale pentru a te ' +
-      'potrivi cu joburi sau candidați relevanți și ' +
-      'pentru a menține platforma sigură și ' +
-      'funcțională.',
-    'legal.privacy.s3Heading': 'Partajarea datelor',
-    'legal.privacy.s3Body':
-      'Îți partajăm profilul doar cu companiile sau ' +
-      'candidații cu care alegi să interacționezi, ' +
-      'și nu îl vindem niciodată către terți.',
-    'legal.privacy.s4Heading': 'Alegerile tale',
-    'legal.privacy.s4Body':
-      'Poți actualiza sau șterge informațiile din ' +
-      'profil oricând, din setările contului.',
 
     'profile.title': 'Profil',
     'profile.save': 'Salvează profilul',

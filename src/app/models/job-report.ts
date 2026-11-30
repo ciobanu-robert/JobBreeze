@@ -1,8 +1,13 @@
 export type ReportReason =
-  'spam' | 'fraud' | 'inaccurate' | 'offensive' | 'other';
+  | 'spam'
+  | 'fraud'
+  | 'inaccurate'
+  | 'offensive'
+  | 'harassment'
+  | 'other';
 
-export interface JobReport {
-  jobId: string;
+/** What the reporter fills in, before it becomes an admin report. */
+export interface ReportDraft {
   reason: ReportReason;
   details: string;
 }

@@ -23,5 +23,7 @@ export interface Conversation {
   avatarInitials: string;
   jobTitle: string;
   startedAt?: string;
+  /** Set once the user has reported this conversation. */
+  reportedAt?: string;
   messages: ChatMessage[];
 }

@@ -76,6 +76,34 @@
   opacity: 1;
 }
 
+.nav-badge {
+  min-width: 20px;
+  margin-left: auto;
+  padding: 1px 6px;
+  box-sizing: border-box;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mobile-nav-badge {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 6px);
+  min-width: 16px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+}
+
 .nav-item-inert {
   cursor: default;
   opacity: 0.45;
@@ -238,6 +266,7 @@
   }
 
   .mobile-nav-item {
+    position: relative;
     display: flex;
     flex: 1;
     flex-direction: column;

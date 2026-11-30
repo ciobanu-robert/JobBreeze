@@ -22,6 +22,7 @@ import { Job } from '../../models/job';
 import { ProfileCompanyTab } from '../../components/profile-company-tab/profile-company-tab';
 import { ProfileJobsTab } from '../../components/profile-jobs-tab/profile-jobs-tab';
 import { ProfileTeamTab } from '../../components/profile-team-tab/profile-team-tab';
+import { AdminService } from '../../services/admin.service';
 
 interface TabOption {
   key: ProfileTab;
@@ -88,6 +89,7 @@ export class Profile {
   private readonly companyService = inject(
     CompanyProfileService,
   );
+  private readonly admin = inject(AdminService);
 
   protected readonly profile = this.profileService.profile;
   protected readonly company = this.companyService.profile;
@@ -140,6 +142,13 @@ export class Profile {
 
   protected setJobs(jobs: Job[]): void {
     this.companyService.setJobs(jobs);
+  }
+
+  protected submitJob(job: Job): void {
+    const status = this.admin.submitJob(job, {
+      submittedBy: this.session.userName(),
+    });
+    this.companyService.setJobModeration(job.id, status);
   }
 
   protected save(): void {}

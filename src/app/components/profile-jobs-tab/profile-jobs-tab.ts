@@ -22,6 +22,8 @@ export class ProfileJobsTab {
   readonly jobs = input.required<Job[]>();
   readonly companyName = input.required<string>();
   readonly changed = output<Job[]>();
+  /** A created or edited job that has to go through moderation. */
+  readonly submitted = output<Job>();
 
   protected readonly editingId = signal<string | null>(
     null,
@@ -49,6 +51,7 @@ export class ProfileJobsTab {
   }
 
   protected saveJob(updated: Job): void {
+    this.submitted.emit(updated);
     this.changed.emit(
       this.jobs().map((job) =>
         job.id === updated.id ? updated : job,

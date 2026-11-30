@@ -74,7 +74,7 @@
                   <dt>
                     {{ language.t('companyOnboarding.regNo') }}
                   </dt>
-                  <dd>{{ company.registrationNumber || '—' }}</dd>
+                  <dd>{{ company.registrationNumber || '-' }}</dd>
                 </div>
                 <div>
                   <dt>
@@ -86,13 +86,13 @@
                     {{
                       company.registeredAt
                         ? language.shortDate(company.registeredAt)
-                        : '—'
+                        : '-'
                     }}
                   </dd>
                 </div>
                 <div>
                   <dt>CAEN</dt>
-                  <dd>{{ company.caenCode || '—' }}</dd>
+                  <dd>{{ company.caenCode || '-' }}</dd>
                 </div>
                 <div class="detail-full">
                   <dt>

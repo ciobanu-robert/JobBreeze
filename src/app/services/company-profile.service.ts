@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { CompanyProfile } from '../models/company';
-import { Job } from '../models/job';
+import { Job, JobModerationStatus } from '../models/job';
 import {
   DEMO_COMPANY_JOBS,
   DEMO_COMPANY_PROFILE,
@@ -31,5 +31,19 @@ export class CompanyProfileService {
 
   setJobs(jobs: Job[]): void {
     this.jobsStore.set(jobs);
+  }
+
+  setJobModeration(
+    id: string,
+    moderation: JobModerationStatus,
+    note?: string,
+  ): void {
+    this.jobsStore.update((jobs) =>
+      jobs.map((job) =>
+        job.id === id
+          ? { ...job, moderation, moderationNote: note }
+          : job,
+      ),
+    );
   }
 }

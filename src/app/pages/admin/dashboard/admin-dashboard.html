@@ -1,0 +1,157 @@
+<app-dashboard-shell activeKey="adminDashboard" [fullBleed]="true">
+  <div class="admin-page">
+    <header class="admin-header">
+      <div class="admin-inner admin-topbar">
+        <div>
+          <h1>{{ language.t('admin.dashboardTitle') }}</h1>
+          <p class="subtitle">
+            {{ language.t('admin.dashboardSubtitle') }}
+          </p>
+        </div>
+        <div class="tabs" role="group">
+          @for (option of ranges; track option) {
+            <button
+              class="chip"
+              type="button"
+              [class.active]="range() === option"
+              (click)="range.set(option)"
+            >
+              {{ option }} {{ language.t('admin.days') }}
+            </button>
+          }
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-scroll">
+      <div class="admin-inner">
+        <div class="kpi-grid">
+          @for (kpi of kpis(); track kpi.labelKey) {
+            @if (kpi.link) {
+              <a class="kpi" [routerLink]="kpi.link">
+                <span class="kpi-label">
+                  {{ language.t(kpi.labelKey) }}
+                </span>
+                <span class="kpi-value">
+                  {{ formatNumber(kpi.value) }}
+                </span>
+                <span class="kpi-foot">
+                  {{ language.t('admin.viewQueue') }} →
+                </span>
+              </a>
+            } @else {
+              <div class="kpi">
+                <span class="kpi-label">
+                  {{ language.t(kpi.labelKey) }}
+                </span>
+                <span class="kpi-value">
+                  {{ formatNumber(kpi.value) }}
+                </span>
+                @if (kpi.delta !== null) {
+                  <span
+                    class="kpi-foot"
+                    [class.up]="kpi.delta >= 0"
+                    [class.down]="kpi.delta < 0"
+                  >
+                    {{ kpi.delta >= 0 ? '▲' : '▼' }}
+                    {{ kpi.delta >= 0 ? '+' : '' }}{{ kpi.delta }}%
+                    <span class="kpi-muted">
+                      {{ language.t('admin.vsPrevious') }}
+                    </span>
+                  </span>
+                }
+              </div>
+            }
+          }
+        </div>
+
+        <div class="chart-grid">
+          <section class="card">
+            <h2>{{ language.t('admin.chartSignups') }}</h2>
+            <app-line-chart
+              [series]="signupSeries()"
+              [labels]="signupLabels()"
+              [ariaLabel]="language.t('admin.chartSignups')"
+            >
+            </app-line-chart>
+          </section>
+          <section class="card">
+            <h2>
+              {{
+                language.t(
+                  range() < 90
+                    ? 'admin.chartApplicationsDaily'
+                    : 'admin.chartApplicationsWeekly'
+                )
+              }}
+            </h2>
+            <app-bar-chart
+              [values]="applicationBars().values"
+              [labels]="applicationBars().labels"
+              [seriesLabel]="language.t('admin.seriesApplications')"
+              [ariaLabel]="language.t('admin.seriesApplications')"
+            >
+            </app-bar-chart>
+          </section>
+        </div>
+
+        <div class="attention-grid">
+          <section class="card">
+            <header class="panel-head">
+              <h2>{{ language.t('admin.attentionJobs') }}</h2>
+              <a class="panel-link" routerLink="/admin/moderation">
+                {{ language.t('admin.viewAll') }}
+              </a>
+            </header>
+            <ul class="attention-list">
+              @for (item of pendingPreview(); track item.id) {
+                <li>
+                  <div>
+                    <p class="item-title">{{ item.job.title }}</p>
+                    <p class="meta">{{ item.job.company }}</p>
+                  </div>
+                  @if (item.flags.length) {
+                    <span class="badge tone-warning">
+                      {{ item.flags.length }}
+                      {{ language.t('admin.flags') }}
+                    </span>
+                  }
+                </li>
+              } @empty {
+                <li class="all-clear">
+                  {{ language.t('admin.queueEmpty') }}
+                </li>
+              }
+            </ul>
+          </section>
+
+          <section class="card">
+            <header class="panel-head">
+              <h2>{{ language.t('admin.attentionReports') }}</h2>
+              <a class="panel-link" routerLink="/admin/reports">
+                {{ language.t('admin.viewAll') }}
+              </a>
+            </header>
+            <ul class="attention-list">
+              @for (report of reportPreview(); track report.id) {
+                <li>
+                  <div>
+                    <p class="item-title">{{ report.targetTitle }}</p>
+                    <p class="meta">{{ report.targetSubtitle }}</p>
+                  </div>
+                  <span class="badge tone-danger">
+                    {{ language.t('admin.reason.' + report.reason) }}
+                  </span>
+                </li>
+              } @empty {
+                <li class="all-clear">
+                  {{ language.t('admin.reportsEmpty') }}
+                </li>
+              }
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-dashboard-shell>

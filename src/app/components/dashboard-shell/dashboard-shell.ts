@@ -12,19 +12,26 @@ import { BrandLogo } from '../brand-logo/brand-logo';
 import { LanguageService } from '../../services/language.service';
 import { ThemeService } from '../../services/theme.service';
 import { SessionService } from '../../services/session.service';
+import { AdminService } from '../../services/admin.service';
 
 export type DashboardNavKey =
   | 'browse'
   | 'applications'
   | 'messages'
   | 'jobbyAi'
-  | 'profile';
+  | 'profile'
+  | 'adminDashboard'
+  | 'adminModeration'
+  | 'adminReports'
+  | 'adminUsers'
+  | 'adminSettings';
 
 interface DashboardNavItem {
   key: DashboardNavKey;
   icon: string;
   labelKey: string;
   route: string | null;
+  badge?: number;
   company?: Partial<
     Pick<DashboardNavItem, 'icon' | 'labelKey' | 'route'>
   >;
@@ -68,6 +75,39 @@ const NAV_ITEMS: DashboardNavItem[] = [
   },
 ];
 
+const ADMIN_NAV_ITEMS: DashboardNavItem[] = [
+  {
+    key: 'adminDashboard',
+    icon: '/assets/navigation/layout-dashboard.svg',
+    labelKey: 'nav.adminDashboard',
+    route: '/admin',
+  },
+  {
+    key: 'adminModeration',
+    icon: '/assets/ui/shield.svg',
+    labelKey: 'nav.adminModeration',
+    route: '/admin/moderation',
+  },
+  {
+    key: 'adminReports',
+    icon: '/assets/ui/flag.svg',
+    labelKey: 'nav.adminReports',
+    route: '/admin/reports',
+  },
+  {
+    key: 'adminUsers',
+    icon: '/assets/jobs/users.svg',
+    labelKey: 'nav.adminUsers',
+    route: '/admin/users',
+  },
+  {
+    key: 'adminSettings',
+    icon: '/assets/ui/settings.svg',
+    labelKey: 'nav.adminSettings',
+    route: '/admin/settings',
+  },
+];
+
 @Component({
   imports: [RouterLink, BrandLogo],
   selector: 'app-dashboard-shell',
@@ -81,8 +121,19 @@ export class DashboardShell implements OnDestroy {
   protected readonly language = inject(LanguageService);
   protected readonly theme = inject(ThemeService);
   protected readonly session = inject(SessionService);
+  private readonly admin = inject(AdminService);
   protected readonly navItems = computed(() =>
-    this.session.isCompany()
+    this.session.isAdmin()
+      ? ADMIN_NAV_ITEMS.map((item) => ({
+          ...item,
+          badge:
+            item.key === 'adminModeration'
+              ? this.admin.pendingJobs().length
+              : item.key === 'adminReports'
+                ? this.admin.openReports().length
+                : undefined,
+        }))
+      : this.session.isCompany()
       ? NAV_ITEMS.map((item) => ({
           ...item,
           ...item.company,
