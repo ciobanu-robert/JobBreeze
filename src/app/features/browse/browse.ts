@@ -83,10 +83,16 @@ export class Browse {
   });
 
   protected onCardSwiped(event: SwipeEvent): void {
-    if (
-      this.session.isCompany() &&
-      event.direction !== 'save'
-    ) {
+    const isCompany = this.session.isCompany();
+    if (event.direction === 'save') {
+      if (isCompany) {
+        this.candidateService.save(event.id);
+      } else {
+        this.jobService.save(event.id);
+      }
+      return;
+    }
+    if (isCompany) {
       this.setCandidateStatus(
         event.id,
         event.direction === 'like'
@@ -96,9 +102,18 @@ export class Browse {
     }
   }
 
-  protected onCardUndone(id: string): void {
-    if (this.session.isCompany()) {
-      this.setCandidateStatus(id, 'pending');
+  protected onCardUndone(event: SwipeEvent): void {
+    const isCompany = this.session.isCompany();
+    if (event.direction === 'save') {
+      if (isCompany) {
+        this.candidateService.unsave(event.id);
+      } else {
+        this.jobService.unsave(event.id);
+      }
+      return;
+    }
+    if (isCompany) {
+      this.setCandidateStatus(event.id, 'pending');
     }
   }
 

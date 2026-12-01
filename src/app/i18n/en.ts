@@ -325,6 +325,18 @@ export const en = {
   'shortlisted.emptyTitle':
     'No shortlisted candidates yet. Swipe right on the candidates you like.',
 
+  'saved.view': 'View details',
+  'saved.tab': 'Saved',
+  'saved.tabApplications': 'Applications',
+  'saved.tabShortlisted': 'Shortlisted',
+  'saved.savedOn': 'Saved on',
+  'saved.apply': 'Apply',
+  'saved.shortlist': 'Shortlist',
+  'saved.remove': 'Remove',
+  'saved.emptyJobs':
+    'No saved jobs yet. Use the save button in Browse to keep a job for later.',
+  'saved.emptyCandidates':
+    'No saved candidates yet. Use the save button in Candidates to review someone later.',
   'swipeCard.like': 'Like',
   'swipeCard.nope': 'Nope',
   'swipeCard.save': 'Saved',

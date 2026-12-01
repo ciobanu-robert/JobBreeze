@@ -331,6 +331,18 @@ export const ro: Translations = {
   'shortlisted.emptyTitle':
     'Niciun candidat preselectat încă. Dă swipe la dreapta pe candidații care îți plac.',
 
+  'saved.view': 'Vezi detalii',
+  'saved.tab': 'Salvate',
+  'saved.tabApplications': 'Candidaturi',
+  'saved.tabShortlisted': 'Preselectați',
+  'saved.savedOn': 'Salvat pe',
+  'saved.apply': 'Aplică',
+  'saved.shortlist': 'Preselectează',
+  'saved.remove': 'Elimină',
+  'saved.emptyJobs':
+    'Nu ai joburi salvate. Folosește butonul de salvare din Explorează ca să păstrezi un job pentru mai târziu.',
+  'saved.emptyCandidates':
+    'Nu ai candidați salvați. Folosește butonul de salvare din Candidați ca să revii mai târziu la cineva.',
   'swipeCard.like': 'Îmi place',
   'swipeCard.nope': 'Respins',
   'swipeCard.save': 'Salvat',

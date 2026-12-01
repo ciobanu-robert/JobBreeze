@@ -36,8 +36,15 @@
   font-size: 12px;
 }
 
-.open-chat {
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
   margin: 10px 0 0 -8px;
+
+  &:empty {
+    display: none;
+  }
 }
 
 .status-badge {

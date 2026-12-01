@@ -11,21 +11,36 @@
       {{ language.t('applications.appliedOn') }}
       {{ appliedDate() }}
     </p>
-    @if (application().status === 'shortlisted') {
-      <button
-        class="ghost-button small open-chat"
-        type="button"
-        (click)="openChat.emit()"
-      >
-        <span
-          class="icon"
-          style="
-            --icon: url(/assets/communication/message-circle.svg);
-          "
-        ></span>
-        {{ language.t('applications.openChat') }}
-      </button>
-    }
+    <div class="card-links">
+      @if (canView()) {
+        <button
+          class="ghost-button small"
+          type="button"
+          (click)="view.emit()"
+        >
+          <span
+            class="icon"
+            style="--icon: url(/assets/ui/eye.svg)"
+          ></span>
+          {{ language.t('saved.view') }}
+        </button>
+      }
+      @if (application().status === 'shortlisted') {
+        <button
+          class="ghost-button small"
+          type="button"
+          (click)="openChat.emit()"
+        >
+          <span
+            class="icon"
+            style="
+              --icon: url(/assets/communication/message-circle.svg);
+            "
+          ></span>
+          {{ language.t('applications.openChat') }}
+        </button>
+      }
+    </div>
   </div>
 
   <span

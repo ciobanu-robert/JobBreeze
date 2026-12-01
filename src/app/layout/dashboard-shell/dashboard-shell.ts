@@ -14,6 +14,8 @@ import {
 } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { AdminService } from '../../core/services/admin.service';
+import { CandidateService } from '../../core/services/candidate.service';
+import { JobService } from '../../core/services/job.service';
 import { LanguageService } from '../../core/services/language.service';
 import { SessionService } from '../../core/services/session.service';
 import { BrandLogo } from '../../shared/components/brand-logo/brand-logo';
@@ -77,6 +79,10 @@ export class DashboardShell {
   protected readonly language = inject(LanguageService);
   protected readonly session = inject(SessionService);
   private readonly admin = inject(AdminService);
+  private readonly jobService = inject(JobService);
+  private readonly candidateService = inject(
+    CandidateService,
+  );
   private readonly router = inject(Router);
 
   private readonly adminNav: NavItem[] = [
@@ -117,10 +123,24 @@ export class DashboardShell {
   protected readonly navItems = computed(() =>
     this.session.isAdmin()
       ? this.adminNav
-      : this.session.isCompany()
-        ? COMPANY_NAV
-        : SEEKER_NAV,
+      : this.withSavedBadge(
+          this.session.isCompany() ? COMPANY_NAV : SEEKER_NAV,
+        ),
   );
+
+  private withSavedBadge(items: NavItem[]): NavItem[] {
+    return items.map((item) =>
+      item.route === '/applications'
+        ? {
+            ...item,
+            badge: () =>
+              this.session.isCompany()
+                ? this.candidateService.saved().length
+                : this.jobService.savedJobs().length,
+          }
+        : item,
+    );
+  }
 
   private readonly url = toSignal(
     this.router.events.pipe(

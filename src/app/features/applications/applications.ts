@@ -9,14 +9,33 @@ import {
   Application,
   ApplicationStatus,
 } from '../../core/models/application';
+import {
+  FilterOption,
+  FilterTabs,
+} from '../../shared/components/filter-tabs/filter-tabs';
 import { PageLayout } from '../../shared/components/page-layout/page-layout';
 import { ApplicationCard } from './application-card/application-card';
+import { SavedCard } from './saved-card/saved-card';
 import { ConversationService } from '../../core/services/conversation.service';
 import { LanguageService } from '../../core/services/language.service';
 import { SessionService } from '../../core/services/session.service';
 import { CandidateService } from '../../core/services/candidate.service';
-import { candidateToApplication } from '../../shared/utils/candidate-mappers';
-import { DEMO_APPLICATIONS } from '../../data/demo-applications';
+import { JobService } from '../../core/services/job.service';
+import { Job } from '../../core/models/job';
+import { JobDetailsDialog } from '../../shared/components/job-details-dialog/job-details-dialog';
+import {
+  candidateToApplication,
+  candidateToJob,
+} from '../../shared/utils/candidate-mappers';
+
+type View = 'list' | 'saved';
+
+interface SavedItem {
+  id: string;
+  title: string;
+  meta: string;
+  savedAt: string;
+}
 
 interface Stat {
   labelKey: string;
@@ -25,7 +44,13 @@ interface Stat {
 
 @Component({
   selector: 'app-applications',
-  imports: [PageLayout, ApplicationCard],
+  imports: [
+    PageLayout,
+    FilterTabs,
+    ApplicationCard,
+    SavedCard,
+    JobDetailsDialog,
+  ],
   styleUrl: './applications.scss',
   templateUrl: './applications.html',
 })
@@ -35,12 +60,66 @@ export class Applications {
   private readonly candidateService = inject(
     CandidateService,
   );
+  private readonly jobService = inject(JobService);
   private readonly chats = inject(ConversationService);
   private readonly router = inject(Router);
 
-  private readonly seekerApplications = signal<
-    Application[]
-  >(DEMO_APPLICATIONS);
+  private readonly seekerApplications =
+    this.jobService.applications;
+
+  protected readonly view = signal<View>('list');
+  protected readonly details = signal<{
+    job: Job;
+    saved: SavedItem | null;
+  } | null>(null);
+
+  protected readonly savedItems = computed<SavedItem[]>(
+    () =>
+      this.session.isCompany()
+        ? this.candidateService
+            .saved()
+            .map(({ candidate, savedAt }) => ({
+              id: candidate.id,
+              title: candidate.name,
+              meta: `${candidate.jobTitle} · ${candidate.location}`,
+              savedAt,
+            }))
+        : this.jobService
+            .savedJobs()
+            .map(({ job, savedAt }) => ({
+              id: job.id,
+              title: job.title,
+              meta: `${job.company} · ${job.location}`,
+              savedAt,
+            })),
+  );
+
+  protected readonly viewOptions = computed<
+    FilterOption<View>[]
+  >(() => [
+    {
+      value: 'list',
+      label: this.language.t(
+        this.session.isCompany()
+          ? 'saved.tabShortlisted'
+          : 'saved.tabApplications',
+      ),
+      count: this.applications().length,
+    },
+    {
+      value: 'saved',
+      label: this.language.t('saved.tab'),
+      count: this.savedItems().length,
+    },
+  ]);
+
+  protected readonly actionLabel = computed(() =>
+    this.language.t(
+      this.session.isCompany()
+        ? 'saved.shortlist'
+        : 'saved.apply',
+    ),
+  );
 
   protected readonly applications = computed(() =>
     this.session.isCompany()
@@ -62,11 +141,71 @@ export class Applications {
       : 'applications.emptyTitle',
   );
 
+  protected readonly savedEmptyKey = computed(() =>
+    this.session.isCompany()
+      ? 'saved.emptyCandidates'
+      : 'saved.emptyJobs',
+  );
+
   protected readonly stats = computed<Stat[]>(() =>
     this.session.isCompany()
       ? this.companyStats()
       : this.seekerStats(),
   );
+
+  protected detailsFor(id: string): Job | null {
+    if (this.session.isCompany()) {
+      const candidate = this.candidateService
+        .candidates()
+        .find((item) => item.id === id);
+      return candidate
+        ? candidateToJob(
+            candidate,
+            this.language.t('candidates.yearsExperience'),
+          )
+        : null;
+    }
+    return (
+      this.jobService.find(id.replace(/^app-/, '')) ?? null
+    );
+  }
+
+  protected showDetails(
+    id: string,
+    saved: SavedItem | null = null,
+  ): void {
+    const job = this.detailsFor(id);
+    if (job) {
+      this.details.set({ job, saved });
+    }
+  }
+
+  protected actFromDetails(): void {
+    const saved = this.details()?.saved;
+    if (saved) {
+      this.act(saved);
+    }
+    this.details.set(null);
+  }
+
+  protected act(item: SavedItem): void {
+    if (this.session.isCompany()) {
+      this.candidateService.shortlist(item.id);
+      return;
+    }
+    const job = this.jobService.find(item.id);
+    if (job) {
+      this.jobService.apply(job);
+    }
+  }
+
+  protected removeSaved(item: SavedItem): void {
+    if (this.session.isCompany()) {
+      this.candidateService.unsave(item.id);
+    } else {
+      this.jobService.unsave(item.id);
+    }
+  }
 
   protected openChat(application: Application): void {
     const partner = this.session.isCompany()

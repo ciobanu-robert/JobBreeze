@@ -40,7 +40,7 @@ export class JobSwipeDeck {
   readonly jobs = input.required<Job[]>();
   readonly emptyTitleKey = input('browse.emptyTitle');
   readonly swiped = output<SwipeEvent>();
-  readonly undone = output<string>();
+  readonly undone = output<SwipeEvent>();
 
   protected readonly language = inject(LanguageService);
   protected readonly session = inject(SessionService);
@@ -124,7 +124,7 @@ export class JobSwipeDeck {
     }
     const index = this.deckIndex() - 1;
     const id = this.jobs()[index].id;
-    this.undone.emit(id);
+    this.undone.emit({ id, direction });
     this.lastSwipe.set(null);
     this.restored.set({ id, direction });
     this.deckIndex.set(index);

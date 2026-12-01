@@ -10,20 +10,72 @@
     }
   </div>
 
+  <app-filter-tabs
+    class="view-tabs"
+    [options]="viewOptions()"
+    [(value)]="view"
+  >
+  </app-filter-tabs>
+
   <div class="applications-list">
-    @for (
-      application of applications();
-      track application.id
-    ) {
-      <app-application-card
-        [application]="application"
-        (openChat)="openChat(application)"
-      >
-      </app-application-card>
-    } @empty {
-      <p class="empty-state">
-        {{ language.t(emptyKey()) }}
-      </p>
+    @if (view() === 'saved') {
+      @for (item of savedItems(); track item.id) {
+        <app-saved-card
+          [title]="item.title"
+          [meta]="item.meta"
+          [savedAt]="item.savedAt"
+          [actionLabel]="actionLabel()"
+          (action)="act(item)"
+          (remove)="removeSaved(item)"
+          (view)="showDetails(item.id, item)"
+        >
+        </app-saved-card>
+      } @empty {
+        <p class="empty-state">
+          {{ language.t(savedEmptyKey()) }}
+        </p>
+      }
+    } @else {
+      @for (
+        application of applications();
+        track application.id
+      ) {
+        <app-application-card
+          [application]="application"
+          [canView]="!!detailsFor(application.id)"
+          (openChat)="openChat(application)"
+          (view)="showDetails(application.id)"
+        >
+        </app-application-card>
+      } @empty {
+        <p class="empty-state">
+          {{ language.t(emptyKey()) }}
+        </p>
+      }
     }
   </div>
 </app-page-layout>
+
+<app-job-details-dialog
+  [job]="details()?.job ?? null"
+  (closed)="details.set(null)"
+>
+  @if (details()?.saved) {
+    <div dialogFooter class="button-row end">
+      <button
+        class="ghost-button"
+        type="button"
+        (click)="details.set(null)"
+      >
+        {{ language.t('common.close') }}
+      </button>
+      <button
+        class="primary-button"
+        type="button"
+        (click)="actFromDetails()"
+      >
+        {{ actionLabel() }}
+      </button>
+    </div>
+  }
+</app-job-details-dialog>

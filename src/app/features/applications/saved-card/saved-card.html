@@ -1,0 +1,41 @@
+<article class="application-card">
+  <div class="application-info">
+    <h2 class="application-title">{{ title() }}</h2>
+    <p class="application-meta">{{ meta() }}</p>
+    <p class="application-date">
+      {{ language.t('saved.savedOn') }} {{ savedDate() }}
+    </p>
+  </div>
+
+  <div class="saved-actions">
+    <button
+      class="outline-button small"
+      type="button"
+      (click)="view.emit()"
+    >
+      <span
+        class="icon"
+        style="--icon: url(/assets/ui/eye.svg)"
+      ></span>
+      {{ language.t('saved.view') }}
+    </button>
+    <button
+      class="ghost-button small"
+      type="button"
+      (click)="remove.emit()"
+    >
+      <span
+        class="icon"
+        style="--icon: url(/assets/ui/trash-2.svg)"
+      ></span>
+      {{ language.t('saved.remove') }}
+    </button>
+    <button
+      class="primary-button small"
+      type="button"
+      (click)="action.emit()"
+    >
+      {{ actionLabel() }}
+    </button>
+  </div>
+</article>
