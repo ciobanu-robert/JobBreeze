@@ -1,0 +1,91 @@
+<app-chat-layout
+  [heading]="language.t('messages.title')"
+  [subheading]="language.t('messages.subtitle')"
+  [searchPlaceholder]="
+    language.t('messages.searchPlaceholder')
+  "
+  [(search)]="search"
+  [hasChat]="!!selected()"
+  [showChat]="!!selected()"
+  [chatTitle]="selected()?.company ?? ''"
+  [chatSubtitle]="selected()?.jobTitle ?? ''"
+  [emptyText]="language.t('messages.emptyThread')"
+  [backLabel]="language.t('messages.backAria')"
+  [scrollKey]="selected()?.messages"
+  (back)="select(null)"
+>
+  <ng-container chatList>
+    @for (
+      conversation of conversations();
+      track conversation.id
+    ) {
+      <app-conversation-item
+        [heading]="conversation.company"
+        [preview]="preview(conversation)"
+        [date]="date(conversation)"
+        [initials]="conversation.avatarInitials"
+        [active]="conversation.id === selectedId()"
+        (click)="select(conversation.id)"
+      >
+      </app-conversation-item>
+    } @empty {
+      <p class="empty-state">
+        {{ language.t('messages.noResults') }}
+      </p>
+    }
+  </ng-container>
+
+  @if (selected(); as conversation) {
+    <span chatAvatar class="avatar">{{
+      conversation.avatarInitials
+    }}</span>
+  }
+  <ng-container chatActions>
+    @if (selected()?.reportedAt) {
+      <span class="badge tone-danger">{{
+        language.t('messages.reported')
+      }}</span>
+    } @else {
+      <button
+        class="icon-button bordered"
+        type="button"
+        [attr.aria-label]="
+          language.t('messages.reportAria')
+        "
+        [title]="language.t('messages.reportAria')"
+        (click)="isReportOpen.set(true)"
+      >
+        <span
+          class="icon"
+          style="--icon: url(/assets/ui/flag.svg)"
+        ></span>
+      </button>
+    }
+  </ng-container>
+  <ng-container chatThread>
+    @for (
+      message of selected()?.messages;
+      track message.id
+    ) {
+      <app-message-bubble
+        [message]="message"
+      ></app-message-bubble>
+    }
+  </ng-container>
+
+  <app-chat-composer
+    chatComposer
+    [placeholder]="language.t('messages.inputPlaceholder')"
+    (sent)="send($event)"
+  >
+  </app-chat-composer>
+</app-chat-layout>
+
+<app-report-dialog
+  kind="conversation"
+  [open]="isReportOpen()"
+  [target]="reportTarget()"
+  (closed)="isReportOpen.set(false)"
+  (submitted)="onReportSubmitted($event)"
+>
+</app-report-dialog>

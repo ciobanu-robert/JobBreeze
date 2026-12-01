@@ -1,0 +1,65 @@
+@for (section of sections; track section.kind) {
+  <section class="profile-section">
+    <app-section-header
+      [icon]="section.icon"
+      [titleKey]="section.titleKey"
+      [count]="profile()[section.kind].length"
+      [addable]="true"
+      (add)="addEntry(section.kind)"
+    >
+    </app-section-header>
+
+    @for (
+      entry of profile()[section.kind];
+      track entry.id
+    ) {
+      <app-entry-card
+        [entry]="entry"
+        [editing]="editingId() === entry.id"
+        [titleLabelKey]="section.titleLabelKey"
+        [subtitleLabelKey]="section.subtitleLabelKey"
+        (editRequested)="editingId.set(entry.id)"
+        (removed)="removeEntry(section.kind, entry.id)"
+        (saved)="saveEntry(section.kind, $event)"
+        (cancelled)="cancelEdit(section.kind, entry)"
+      >
+      </app-entry-card>
+    } @empty {
+      <p class="section-hint">
+        {{ language.t(section.hintKey) }}
+      </p>
+    }
+  </section>
+}
+
+<section class="profile-section">
+  <app-section-header
+    icon="/assets/jobs/wrench.svg"
+    titleKey="profile.skills"
+    [count]="profile().skills.length"
+  >
+  </app-section-header>
+
+  <app-tag-input
+    [tags]="profile().skills"
+    (changed)="setSkills($event)"
+  >
+  </app-tag-input>
+</section>
+
+<section class="profile-section">
+  <app-section-header
+    icon="/assets/navigation/globe.svg"
+    titleKey="profile.languages"
+    [count]="profile().languages.length"
+  >
+  </app-section-header>
+
+  <app-tag-input
+    placeholderKey="profile.languagePlaceholder"
+    addLabelKey="profile.addLanguage"
+    [tags]="profile().languages"
+    (changed)="setLanguages($event)"
+  >
+  </app-tag-input>
+</section>

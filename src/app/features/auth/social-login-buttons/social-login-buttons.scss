@@ -1,0 +1,43 @@
+:host {
+  display: block;
+  margin-top: 8px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+
+  &::before,
+  &::after {
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+    content: '';
+  }
+}
+
+.social-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+
+  button {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+
+  img {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .social-buttons {
+    grid-template-columns: 1fr;
+  }
+}

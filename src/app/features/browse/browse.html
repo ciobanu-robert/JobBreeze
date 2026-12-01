@@ -1,0 +1,57 @@
+<div class="browse-page" [class.wide]="session.isCompany()">
+  <header class="browse-header">
+    <div class="browse-inner browse-topbar">
+      @if (session.isCompany()) {
+        <div>
+          <h1>{{ language.t('candidates.title') }}</h1>
+          <p class="subtitle">
+            {{ session.displayName() }} ·
+            {{ matchingCandidates().length }}
+            {{ language.t('candidates.applications') }}
+          </p>
+        </div>
+      } @else {
+        <h1>{{ language.t('browse.title') }}</h1>
+      }
+      <button
+        class="outline-button small"
+        type="button"
+        (click)="isFiltersOpen.set(true)"
+      >
+        <span
+          class="icon"
+          style="--icon: url(/assets/ui/filter.svg)"
+        ></span>
+        {{ language.t('browse.filters') }}
+      </button>
+    </div>
+  </header>
+
+  <div class="browse-body">
+    <div class="browse-inner browse-deck">
+      <app-job-swipe-deck
+        [jobs]="
+          session.isCompany() ? candidateCards() : jobs()
+        "
+        [emptyTitleKey]="
+          session.isCompany()
+            ? 'candidates.emptySwipe'
+            : 'browse.emptyTitle'
+        "
+        (swiped)="onCardSwiped($event)"
+        (undone)="onCardUndone($event)"
+      >
+      </app-job-swipe-deck>
+    </div>
+  </div>
+</div>
+
+<app-filters-panel
+  [open]="isFiltersOpen()"
+  [filters]="filters()"
+  [candidateFilters]="candidateFilters()"
+  [jobTitles]="jobTitles()"
+  (closed)="isFiltersOpen.set(false)"
+  (applied)="filters.set($event)"
+  (candidatesApplied)="candidateFilters.set($event)"
+></app-filters-panel>

@@ -1,0 +1,74 @@
+h3 {
+  margin: 26px 0 12px;
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.permissions-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+
+  h3 {
+    margin-right: auto;
+  }
+}
+
+.permission-group + .permission-group {
+  margin-top: 14px;
+}
+
+.group-label {
+  margin-bottom: 4px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.permission-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.permission-name {
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.permission-hint {
+  margin-top: 2px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.job-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  list-style: none;
+}
+
+.job-option {
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  input {
+    margin-top: 0;
+  }
+
+  small {
+    display: block;
+    color: var(--muted-foreground);
+    font-size: 12px;
+  }
+}

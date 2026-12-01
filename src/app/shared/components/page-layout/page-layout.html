@@ -1,0 +1,20 @@
+<header class="page-header">
+  <div class="page-inner" [class.wide]="width() === 'wide'">
+    <div class="page-topbar">
+      <div>
+        <h1>{{ heading() }}</h1>
+        @if (subheading()) {
+          <p class="subtitle">{{ subheading() }}</p>
+        }
+      </div>
+      <ng-content select="[pageActions]"></ng-content>
+    </div>
+    <ng-content select="[pageToolbar]"></ng-content>
+  </div>
+</header>
+
+<div class="page-scroll">
+  <div class="page-inner" [class.wide]="width() === 'wide'">
+    <ng-content></ng-content>
+  </div>
+</div>

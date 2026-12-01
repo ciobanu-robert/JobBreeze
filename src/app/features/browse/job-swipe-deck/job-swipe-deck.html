@@ -1,0 +1,68 @@
+<div class="swipe-deck">
+  @if (!isEmpty()) {
+    <div class="card-stack">
+      @for (
+        job of visibleJobs();
+        track job.id;
+        let i = $index
+      ) {
+        <app-job-swipe-card
+          #card
+          class="stack-item"
+          [style.zIndex]="10 - i"
+          [style.--depth]="i"
+          [job]="job"
+          [interactive]="i === 0"
+          [enterFrom]="enterFrom(job)"
+          (swiped)="onSwiped($event)"
+        >
+          <app-swipe-actions
+            [direction]="card.activeDirection()"
+            [canUndo]="canUndo()"
+            [undoActive]="card.entering()"
+            [flagActive]="i === 0 && isReportOpen()"
+            (action)="onAction($event, card)"
+          >
+          </app-swipe-actions>
+        </app-job-swipe-card>
+      }
+    </div>
+  } @else {
+    <div class="swipe-empty">
+      <p>{{ language.t(emptyTitleKey()) }}</p>
+      <div class="button-row">
+        @if (canUndo()) {
+          <button
+            class="icon-button bordered"
+            type="button"
+            [attr.aria-label]="
+              language.t('swipeCard.undoAria')
+            "
+            (click)="undo()"
+          >
+            <span
+              class="icon"
+              style="--icon: url(/assets/ui/undo-2.svg)"
+            ></span>
+          </button>
+        }
+        <button
+          class="outline-button"
+          type="button"
+          (click)="reset()"
+        >
+          {{ language.t('browse.refresh') }}
+        </button>
+      </div>
+    </div>
+  }
+</div>
+
+<app-report-dialog
+  [open]="isReportOpen()"
+  [kind]="session.isCompany() ? 'candidate' : 'job'"
+  [target]="reportTarget()"
+  (closed)="onReportClosed()"
+  (submitted)="onReportSubmitted($event)"
+>
+</app-report-dialog>

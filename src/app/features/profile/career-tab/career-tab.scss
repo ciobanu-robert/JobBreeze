@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+app-entry-card + app-entry-card {
+  display: block;
+  margin-top: 24px;
+}

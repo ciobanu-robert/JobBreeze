@@ -1,0 +1,38 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--foreground);
+  font: 600 13px var(--font-sans);
+  cursor: pointer;
+
+  &.chip {
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+
+  &.active {
+    border-color: var(--primary);
+    background: color-mix(
+      in srgb,
+      var(--primary) 10%,
+      transparent
+    );
+    color: var(--primary);
+  }
+}
+
+.count {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}

@@ -1,0 +1,43 @@
+<div class="tag-row">
+  <input
+    type="text"
+    [placeholder]="language.t(placeholderKey())"
+    [value]="draft()"
+    (input)="draft.set($any($event.target).value)"
+    (keydown.enter)="$event.preventDefault(); add()"
+  />
+  <button
+    class="add-button"
+    type="button"
+    [attr.aria-label]="language.t(addLabelKey())"
+    [disabled]="!draft().trim()"
+    (click)="add()"
+  >
+    <span
+      class="icon"
+      style="--icon: url(/assets/ui/plus.svg)"
+    ></span>
+  </button>
+</div>
+
+@if (tags().length) {
+  <ul class="tag-list">
+    @for (tag of tags(); track tag) {
+      <li class="tag">
+        {{ tag }}
+        <button
+          type="button"
+          [attr.aria-label]="
+            language.t('profile.removeSkill') + ' ' + tag
+          "
+          (click)="remove(tag)"
+        >
+          <span
+            class="icon"
+            style="--icon: url(/assets/ui/x.svg)"
+          ></span>
+        </button>
+      </li>
+    }
+  </ul>
+}

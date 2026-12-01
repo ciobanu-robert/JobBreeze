@@ -1,75 +1,109 @@
 import { Routes } from '@angular/router';
-import { adminGuard } from './guards/admin.guard';
-import { Home } from './pages/auth/home/home';
-import { ForgotPassword } from './pages/auth/forgot-password/forgot-password';
-import { Login } from './pages/auth/login/login';
-import { Register } from './pages/auth/register/register';
-import { ResetPassword } from './pages/auth/reset-password/reset-password';
-import { Browse } from './pages/browse/browse';
-import { Applications } from './pages/applications/applications';
-import { Messages } from './pages/messages/messages';
-import { Jobby } from './pages/jobby/jobby';
-import { Contact } from './pages/contact/contact';
-import { Profile } from './pages/profile/profile';
-import { Settings } from './pages/settings/settings';
-import { Onboarding } from './pages/onboarding/onboarding';
-import { CompanyOnboarding } from './pages/onboarding/company/company-onboarding';
+import { adminGuard } from './core/guards/admin.guard';
+import { DashboardShell } from './layout/dashboard-shell/dashboard-shell';
 
 export const routes: Routes = [
-  { path: '', component: Home },
-  { path: 'login', component: Login },
-  { path: 'register', component: Register },
-  { path: 'onboarding', component: Onboarding },
+  {
+    path: '',
+    pathMatch: 'full',
+    loadComponent: () =>
+      import('./features/home/home').then((m) => m.Home),
+  },
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./features/auth/login/login').then(
+        (m) => m.Login,
+      ),
+  },
+  {
+    path: 'register',
+    loadComponent: () =>
+      import('./features/auth/register/register').then(
+        (m) => m.Register,
+      ),
+  },
+  {
+    path: 'forgot-password',
+    loadComponent: () =>
+      import('./features/auth/forgot-password/forgot-password').then(
+        (m) => m.ForgotPassword,
+      ),
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () =>
+      import('./features/auth/reset-password/reset-password').then(
+        (m) => m.ResetPassword,
+      ),
+  },
+  {
+    path: 'onboarding',
+    loadComponent: () =>
+      import('./features/onboarding/seeker/seeker-onboarding').then(
+        (m) => m.SeekerOnboarding,
+      ),
+  },
   {
     path: 'onboarding/company',
-    component: CompanyOnboarding,
+    loadComponent: () =>
+      import('./features/onboarding/company/company-onboarding').then(
+        (m) => m.CompanyOnboarding,
+      ),
   },
-  { path: 'forgot-password', component: ForgotPassword },
-  { path: 'reset-password', component: ResetPassword },
-  { path: 'browse', component: Browse },
-  { path: 'applications', component: Applications },
-  { path: 'messages', component: Messages },
-  { path: 'jobby', component: Jobby },
-  { path: 'profile', component: Profile },
-  { path: 'settings', component: Settings },
-  { path: 'contact', component: Contact },
+
   {
-    path: 'admin',
-    canActivate: [adminGuard],
+    path: '',
+    component: DashboardShell,
     children: [
       {
-        path: '',
+        path: 'browse',
         loadComponent: () =>
-          import('./pages/admin/dashboard/admin-dashboard').then(
-            (m) => m.AdminDashboard,
+          import('./features/browse/browse').then(
+            (m) => m.Browse,
           ),
       },
       {
-        path: 'moderation',
+        path: 'applications',
         loadComponent: () =>
-          import('./pages/admin/moderation/admin-moderation').then(
-            (m) => m.AdminModeration,
+          import('./features/applications/applications').then(
+            (m) => m.Applications,
           ),
       },
       {
-        path: 'reports',
+        path: 'messages',
         loadComponent: () =>
-          import('./pages/admin/reports/admin-reports').then(
-            (m) => m.AdminReports,
+          import('./features/messages/messages').then(
+            (m) => m.Messages,
           ),
       },
       {
-        path: 'users',
+        path: 'jobby',
         loadComponent: () =>
-          import('./pages/admin/users/admin-users').then(
-            (m) => m.AdminUsers,
+          import('./features/jobby/jobby').then(
+            (m) => m.Jobby,
+          ),
+      },
+      {
+        path: 'profile',
+        loadComponent: () =>
+          import('./features/profile/profile').then(
+            (m) => m.Profile,
           ),
       },
       {
         path: 'settings',
         loadComponent: () =>
-          import('./pages/admin/settings/admin-settings').then(
-            (m) => m.AdminSettings,
+          import('./features/settings/settings').then(
+            (m) => m.Settings,
+          ),
+      },
+      {
+        path: 'admin',
+        canActivate: [adminGuard],
+        loadChildren: () =>
+          import('./features/admin/admin.routes').then(
+            (m) => m.ADMIN_ROUTES,
           ),
       },
     ],

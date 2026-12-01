@@ -1,0 +1,45 @@
+<div class="language-picker">
+  <button
+    class="icon-button"
+    type="button"
+    [attr.aria-label]="language.t('header.chooseLanguage')"
+    aria-haspopup="listbox"
+    [attr.aria-expanded]="isOpen()"
+    (click)="toggle()"
+  >
+    <span
+      class="icon"
+      style="--icon: url(/assets/navigation/globe.svg)"
+    ></span>
+  </button>
+</div>
+
+<ng-template #menuTemplate>
+  <ul class="language-menu" role="listbox">
+    @for (lang of language.languages; track lang.code) {
+      <li>
+        <button
+          class="language-option"
+          type="button"
+          role="option"
+          [class.active]="
+            lang.code === language.currentLanguage()
+          "
+          [attr.aria-selected]="
+            lang.code === language.currentLanguage()
+          "
+          (click)="select(lang.code)"
+        >
+          <img
+            class="language-flag"
+            [src]="lang.flag"
+            alt=""
+          />
+          <span class="language-label">{{
+            lang.label
+          }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+</ng-template>

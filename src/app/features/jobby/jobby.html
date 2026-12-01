@@ -1,0 +1,93 @@
+<app-chat-layout
+  chatTitle="Jobby"
+  [heading]="language.t('jobby.title')"
+  [subheading]="language.t('jobby.subtitle')"
+  [searchPlaceholder]="
+    language.t('jobby.searchPlaceholder')
+  "
+  [(search)]="search"
+  [hasChat]="true"
+  [showChat]="showChat()"
+  [chatSubtitle]="language.t('jobby.subtitle')"
+  [backLabel]="language.t('jobby.backAria')"
+  [scrollKey]="[messages(), isTyping()]"
+  (back)="showChat.set(false)"
+>
+  <ng-container chatList>
+    <button
+      class="primary-button new-chat"
+      type="button"
+      (click)="newChat()"
+    >
+      <span
+        class="icon"
+        style="--icon: url(/assets/ui/plus.svg)"
+      ></span>
+      {{ language.t('jobby.newChat') }}
+    </button>
+    @for (chat of chats(); track chat.id) {
+      <app-conversation-item
+        [heading]="title(chat)"
+        [preview]="preview(chat)"
+        [date]="date(chat)"
+        [active]="chat.id === selectedId()"
+        (click)="select(chat.id)"
+      >
+      </app-conversation-item>
+    } @empty {
+      <p class="empty-state">
+        {{
+          language.t(
+            search()
+              ? 'messages.noResults'
+              : 'jobby.emptyList'
+          )
+        }}
+      </p>
+    }
+  </ng-container>
+
+  <span chatAvatar class="avatar">
+    <span
+      class="icon"
+      style="--icon: url(/assets/communication/bot.svg)"
+    ></span>
+  </span>
+
+  <ng-container chatThread>
+    @for (message of messages(); track message.id) {
+      <app-message-bubble
+        [message]="message"
+      ></app-message-bubble>
+    }
+    @if (isTyping()) {
+      <div
+        class="typing"
+        role="status"
+        [attr.aria-label]="language.t('jobby.typing')"
+      >
+        <span></span><span></span><span></span>
+      </div>
+    }
+    @if (!selected()) {
+      <div class="suggestions">
+        @for (key of suggestions; track key) {
+          <button
+            class="outline-button small"
+            type="button"
+            (click)="ask(key)"
+          >
+            {{ language.t(key) }}
+          </button>
+        }
+      </div>
+    }
+  </ng-container>
+
+  <app-chat-composer
+    chatComposer
+    [placeholder]="language.t('jobby.inputPlaceholder')"
+    (sent)="send($event)"
+  >
+  </app-chat-composer>
+</app-chat-layout>

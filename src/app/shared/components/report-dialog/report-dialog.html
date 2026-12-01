@@ -1,0 +1,84 @@
+<app-dialog
+  size="sm"
+  [open]="open()"
+  [heading]="
+    language.t(
+      sent()
+        ? 'report.successTitle'
+        : 'report.title' + suffix()
+    )
+  "
+  [subheading]="subheading()"
+  (closed)="closed.emit()"
+>
+  @if (sent()) {
+    <p class="success-text">
+      {{ language.t('report.successText' + suffix()) }}
+    </p>
+  } @else {
+    <div class="report-form">
+      <label class="field">
+        <span>{{ language.t('report.reasonLabel') }}</span>
+        <select
+          [value]="reason()"
+          (change)="reason.set($any($event.target).value)"
+        >
+          <option value="" disabled>
+            {{ language.t('report.reasonPlaceholder') }}
+          </option>
+          @for (option of reasons; track option) {
+            <option [value]="option">
+              {{ language.t('report.reason.' + option) }}
+            </option>
+          }
+        </select>
+      </label>
+
+      <label class="field">
+        <span>{{ language.t('report.detailsLabel') }}</span>
+        <textarea
+          rows="4"
+          [attr.maxlength]="detailsMaxLength"
+          [placeholder]="
+            language.t(
+              'report.detailsPlaceholder' + suffix()
+            )
+          "
+          [value]="details()"
+          (input)="details.set($any($event.target).value)"
+        ></textarea>
+        <small class="char-count">
+          {{ details().length }} / {{ detailsMaxLength }}
+        </small>
+      </label>
+    </div>
+  }
+
+  <div dialogFooter class="button-row end">
+    @if (sent()) {
+      <button
+        class="primary-button"
+        type="button"
+        (click)="closed.emit()"
+      >
+        {{ language.t('common.done') }}
+      </button>
+    } @else {
+      <button
+        class="ghost-button"
+        type="button"
+        (click)="closed.emit()"
+      >
+        {{ language.t('common.cancel') }}
+      </button>
+      <button
+        class="primary-button"
+        type="button"
+        [disabled]="!reason()"
+        (click)="submit()"
+      >
+        {{ language.t('report.submit') }}
+      </button>
+    }
+  </div>
+</app-dialog>

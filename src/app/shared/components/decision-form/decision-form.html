@@ -1,0 +1,34 @@
+@if (heading()) {
+  <p class="heading">{{ heading() }}</p>
+}
+@if (hint()) {
+  <p class="meta">{{ hint() }}</p>
+}
+<ng-content></ng-content>
+<textarea
+  class="input"
+  rows="2"
+  [placeholder]="
+    notePlaceholder() || language.t('admin.notePlaceholder')
+  "
+  [value]="note()"
+  (input)="note.set($any($event.target).value)"
+></textarea>
+<div class="button-row">
+  <button
+    class="small"
+    [class]="danger() ? 'danger-button' : 'primary-button'"
+    type="button"
+    [disabled]="disabled()"
+    (click)="confirmed.emit(note().trim())"
+  >
+    {{ confirmLabel() || language.t('common.confirm') }}
+  </button>
+  <button
+    class="ghost-button small"
+    type="button"
+    (click)="cancelled.emit()"
+  >
+    {{ language.t('common.cancel') }}
+  </button>
+</div>

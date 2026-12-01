@@ -1,0 +1,130 @@
+.primary-button,
+.outline-button,
+.ghost-button,
+.danger-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font: 600 14px var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+
+  &.small {
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.primary-button {
+  background: var(--gradient-primary);
+  color: var(--primary-foreground);
+
+  &.glow {
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+.outline-button {
+  border-color: var(--border);
+  background: transparent;
+  color: var(--foreground);
+
+  &:hover:not(:disabled) {
+    border-color: var(--primary);
+  }
+}
+
+.ghost-button {
+  background: transparent;
+  color: var(--foreground);
+
+  &:hover:not(:disabled) {
+    background: var(--muted);
+  }
+
+  &.danger {
+    color: var(--destructive);
+  }
+}
+
+.danger-button {
+  background: var(--destructive);
+  color: var(--destructive-foreground);
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font: 600 13px var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.icon-button,
+.close-button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--muted);
+    color: var(--foreground);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+}
+
+.icon-button.danger:hover:not(:disabled) {
+  color: var(--destructive);
+}
+
+.icon-button.bordered {
+  border: 1px solid var(--border);
+}
+
+.close-button {
+  color: var(--foreground);
+
+  .icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  &.end {
+    justify-content: flex-end;
+  }
+}

@@ -1,0 +1,40 @@
+<app-page-shell>
+  <main class="hero">
+    <div class="hero-copy">
+      <h1>
+        {{ language.t('home.heroTitlePlain') }}
+        <strong>{{
+          language.t('home.heroTitleHighlight')
+        }}</strong>
+      </h1>
+      <p class="hero-description">
+        {{ language.t('home.heroDescription') }}
+      </p>
+
+      <div class="hero-actions">
+        <a
+          class="primary-button glow hero-button"
+          routerLink="/login"
+        >
+          <span
+            class="icon"
+            style="--icon: url(/assets/jobs/heart.svg)"
+          ></span>
+          {{ language.t('cta.login') }}
+        </a>
+        <a
+          class="outline-button hero-button secondary"
+          routerLink="/register"
+        >
+          <span
+            class="icon"
+            style="--icon: url(/assets/jobs/user.svg)"
+          ></span>
+          {{ language.t('cta.register') }}
+        </a>
+      </div>
+    </div>
+
+    <app-job-card-stack></app-job-card-stack>
+  </main>
+</app-page-shell>

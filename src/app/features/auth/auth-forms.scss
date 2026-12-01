@@ -1,0 +1,33 @@
+.auth-form {
+  display: grid;
+  gap: 16px;
+}
+
+.password-label {
+  display: flex;
+  justify-content: space-between;
+}
+
+.auth-link {
+  font-size: 12px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.auth-submit {
+  margin-top: 2px;
+}
+
+.auth-switch {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .choices {
+    grid-auto-flow: row;
+  }
+}

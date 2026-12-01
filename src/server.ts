@@ -6,6 +6,10 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import {
+  isValidCui,
+  normalizeCui,
+} from './app/shared/utils/cui';
 
 const browserDistFolder = join(
   import.meta.dirname,
@@ -67,8 +71,8 @@ function companyCity(company: AnafCompany): string {
 }
 
 app.get('/api/company/verify/:cui', async (req, res) => {
-  const cui = req.params.cui.replace(/\D/g, '');
-  if (cui.length < 2 || cui.length > 10) {
+  const cui = normalizeCui(req.params.cui);
+  if (!isValidCui(cui)) {
     res.status(400).json({ error: 'invalid' });
     return;
   }
@@ -85,7 +89,6 @@ app.get('/api/company/verify/:cui', async (req, res) => {
       ]),
       signal: AbortSignal.timeout(ANAF_TIMEOUT_MS),
     });
-    // ANAF answers 404 (with an empty `found`) for unknown CUIs.
     if (!response.ok && response.status !== 404) {
       res.status(502).json({ error: 'unavailable' });
       return;

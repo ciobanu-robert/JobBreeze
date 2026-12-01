@@ -1,0 +1,41 @@
+<article class="application-card">
+  <div class="application-info">
+    <h2 class="application-title">
+      {{ application().title }}
+    </h2>
+    <p class="application-meta">
+      {{ application().company }} ·
+      {{ application().location }}
+    </p>
+    <p class="application-date">
+      {{ language.t('applications.appliedOn') }}
+      {{ appliedDate() }}
+    </p>
+    @if (application().status === 'shortlisted') {
+      <button
+        class="ghost-button small open-chat"
+        type="button"
+        (click)="openChat.emit()"
+      >
+        <span
+          class="icon"
+          style="
+            --icon: url(/assets/communication/message-circle.svg);
+          "
+        ></span>
+        {{ language.t('applications.openChat') }}
+      </button>
+    }
+  </div>
+
+  <span
+    class="status-badge"
+    [class]="'status-' + application().status"
+  >
+    {{
+      language.t(
+        'applications.status.' + application().status
+      )
+    }}
+  </span>
+</article>

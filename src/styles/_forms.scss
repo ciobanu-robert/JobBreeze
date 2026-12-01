@@ -1,0 +1,158 @@
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 12px;
+}
+
+.form-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  > span {
+    color: var(--muted-foreground);
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+
+.field input,
+.field select,
+.field textarea,
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  outline: none;
+  background: var(--card);
+  color: var(--foreground);
+  font: 400 15px var(--font-sans);
+
+  &:focus {
+    border-color: var(--ring);
+    box-shadow: var(--focus-ring);
+  }
+
+  &:read-only:not(select) {
+    color: var(--muted-foreground);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.field textarea,
+textarea.input {
+  resize: vertical;
+}
+
+.field select,
+select.input {
+  padding-right: 38px;
+  appearance: none;
+  background: var(--card)
+    url('/assets/ui/select-chevron.svg') right 14px center /
+    12px no-repeat;
+  cursor: pointer;
+}
+
+:root.dark-theme .field select,
+:root.dark-theme select.input {
+  background-image: url('/assets/ui/select-chevron-dark.svg');
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--foreground);
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+
+  input {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: var(--primary);
+  }
+}
+
+.char-count {
+  align-self: flex-end;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.note {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.45;
+
+  &.error {
+    color: var(--destructive);
+  }
+
+  &.warning {
+    color: var(--warning);
+  }
+
+  &.success {
+    color: var(--success);
+  }
+}
+
+.choices {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 8px;
+}
+
+.choice {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--foreground);
+  font: 600 13px var(--font-sans);
+  cursor: pointer;
+
+  &.active {
+    border-color: var(--primary);
+    background: color-mix(
+      in srgb,
+      var(--primary) 10%,
+      transparent
+    );
+    color: var(--primary);
+  }
+}
+
+@media (max-width: 700px) {
+  .form-grid,
+  .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .field input,
+  .field select,
+  .field textarea,
+  .input {
+    font-size: 16px;
+  }
+}

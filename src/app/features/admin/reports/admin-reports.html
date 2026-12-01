@@ -1,0 +1,194 @@
+<app-page-layout
+  width="wide"
+  [heading]="language.t('admin.reportsTitle')"
+  [subheading]="language.t('admin.reportsSubtitle')"
+>
+  <div pageToolbar>
+    <div class="toolbar">
+      <app-filter-tabs
+        [options]="statusOptions()"
+        [value]="status()"
+        (valueChange)="status.set($event); cancel()"
+      >
+      </app-filter-tabs>
+      <app-search-input
+        [placeholder]="language.t('admin.searchReports')"
+        [(value)]="query"
+      >
+      </app-search-input>
+    </div>
+    <app-filter-tabs
+      class="sub-filters"
+      variant="chip"
+      [options]="typeOptions()"
+      [(value)]="typeFilter"
+    >
+    </app-filter-tabs>
+  </div>
+
+  <div class="card-list">
+    @for (group of groups(); track group.targetId) {
+      <article class="card">
+        <header class="report-head">
+          <div>
+            <span class="badge">
+              {{
+                language.t(
+                  'admin.target.' + group.targetType
+                )
+              }}
+            </span>
+            <h2>{{ group.targetTitle }}</h2>
+            <p class="meta">{{ group.targetSubtitle }}</p>
+          </div>
+          <div class="button-row">
+            @if (group.reports.length > 1) {
+              <span class="badge tone-danger">
+                {{
+                  language.plural(
+                    'admin.reportsCount',
+                    group.reports.length
+                  )
+                }}
+              </span>
+            }
+            @if (group.evidence) {
+              <button
+                class="outline-button small"
+                type="button"
+                (click)="viewing.set(group)"
+              >
+                <span
+                  class="icon"
+                  style="--icon: url(/assets/ui/eye.svg)"
+                ></span>
+                {{
+                  language.t(
+                    'admin.view.' + group.targetType
+                  )
+                }}
+              </button>
+            }
+          </div>
+        </header>
+
+        <ul class="report-list">
+          @for (report of group.reports; track report.id) {
+            <li>
+              <div class="button-row">
+                <span class="badge tone-warning">
+                  {{
+                    language.t(
+                      'admin.reason.' + report.reason
+                    )
+                  }}
+                </span>
+                <span class="meta">
+                  {{ report.reporterName }} ·
+                  {{ language.dateTime(report.createdAt) }}
+                </span>
+              </div>
+              @if (report.details) {
+                <p class="report-details">
+                  “{{ report.details }}”
+                </p>
+              }
+            </li>
+          }
+        </ul>
+
+        @if (status() === 'open') {
+          @if (
+            decidingId() === group.targetId && decision();
+            as chosen
+          ) {
+            <app-decision-form
+              [heading]="
+                language.t('admin.decision.' + chosen)
+              "
+              [hint]="
+                language.t('admin.decisionHint.' + chosen)
+              "
+              [danger]="chosen !== 'dismissed'"
+              (confirmed)="confirm(group, $event)"
+              (cancelled)="cancel()"
+            >
+            </app-decision-form>
+          } @else {
+            <footer class="button-row card-actions">
+              @for (
+                option of decisionsFor(group);
+                track option
+              ) {
+                <button
+                  class="small"
+                  [class]="
+                    option === 'dismissed'
+                      ? 'outline-button'
+                      : 'ghost-button'
+                  "
+                  type="button"
+                  (click)="choose(group, option)"
+                >
+                  {{
+                    language.t('admin.decision.' + option)
+                  }}
+                </button>
+              }
+            </footer>
+          }
+        } @else {
+          @let first = group.reports[0];
+          <footer class="outcome">
+            <span
+              class="badge"
+              [class.tone-success]="
+                first.status === 'resolved'
+              "
+            >
+              {{
+                language.t(
+                  'admin.decision.' +
+                    (first.action ?? 'dismissed')
+                )
+              }}
+            </span>
+            @if (first.resolvedAt) {
+              <span class="meta">{{
+                language.dateTime(first.resolvedAt)
+              }}</span>
+            }
+            @if (first.ownerId && first.action) {
+              <a
+                class="link-button push"
+                routerLink="/admin/users"
+              >
+                {{ language.t('admin.viewUser') }}
+              </a>
+            }
+            @if (first.note) {
+              <p class="quote">“{{ first.note }}”</p>
+            }
+          </footer>
+        }
+      </article>
+    } @empty {
+      <p class="empty-state">
+        {{
+          language.t(
+            status() === 'open'
+              ? 'admin.reportsEmpty'
+              : 'admin.nothingHere'
+          )
+        }}
+      </p>
+    }
+  </div>
+</app-page-layout>
+
+<app-report-evidence-dialog
+  [evidence]="viewing()?.evidence ?? null"
+  [heading]="viewing()?.targetTitle ?? ''"
+  (closed)="viewing.set(null)"
+>
+</app-report-evidence-dialog>

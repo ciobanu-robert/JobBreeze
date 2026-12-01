@@ -1,0 +1,83 @@
+<div class="dashboard-shell">
+  <aside class="sidebar">
+    <app-brand-logo class="sidebar-brand"></app-brand-logo>
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      @for (item of navItems(); track item.route) {
+        <a
+          class="nav-item"
+          [class.active]="isActive(item)"
+          [attr.aria-current]="
+            isActive(item) ? 'page' : null
+          "
+          [routerLink]="item.route"
+        >
+          <span
+            class="icon"
+            [style.--icon]="'url(' + item.icon + ')'"
+          ></span>
+          <span>{{ language.t(item.labelKey) }}</span>
+          @if (item.badge?.(); as count) {
+            <span class="nav-badge">{{ count }}</span>
+          }
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <p class="sidebar-user">{{ session.userName() }}</p>
+      <button
+        class="sign-out"
+        type="button"
+        (click)="signOut()"
+      >
+        <span
+          class="icon"
+          style="--icon: url(/assets/ui/log-out.svg)"
+        ></span>
+        {{ language.t('nav.signOut') }}
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-topbar">
+    <app-brand-logo></app-brand-logo>
+    <button
+      class="icon-button"
+      type="button"
+      [attr.aria-label]="language.t('nav.signOut')"
+      (click)="signOut()"
+    >
+      <span
+        class="icon"
+        style="--icon: url(/assets/ui/log-out.svg)"
+      ></span>
+    </button>
+  </header>
+
+  <main class="dashboard-main">
+    <router-outlet></router-outlet>
+  </main>
+
+  <nav
+    class="mobile-bottom-nav"
+    aria-label="Main navigation"
+  >
+    @for (item of navItems(); track item.route) {
+      <a
+        class="mobile-nav-item"
+        [class.active]="isActive(item)"
+        [routerLink]="item.route"
+      >
+        <span
+          class="icon"
+          [style.--icon]="'url(' + item.icon + ')'"
+        ></span>
+        <span>{{ language.t(item.labelKey) }}</span>
+        @if (item.badge?.(); as count) {
+          <span class="mobile-nav-badge">{{ count }}</span>
+        }
+      </a>
+    }
+  </nav>
+  <div class="ios-toolbar-anchor" aria-hidden="true"></div>
+</div>

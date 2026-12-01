@@ -1,0 +1,17 @@
+<div
+  class="job-stack"
+  [attr.aria-label]="language.t('jobCard.ariaLabel')"
+>
+  <div class="job-card-back back-one"></div>
+  <div class="job-card-back back-two"></div>
+  <app-job-swipe-card
+    class="job-card"
+    [job]="previewJob()"
+    [interactive]="false"
+    [simple]="true"
+  >
+    <app-swipe-actions
+      [interactive]="false"
+    ></app-swipe-actions>
+  </app-job-swipe-card>
+</div>

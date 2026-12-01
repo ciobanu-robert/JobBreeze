@@ -1,0 +1,61 @@
+<app-auth-layout
+  titleKey="auth.register.title"
+  subtitleKey="auth.register.subtitle"
+>
+  <form
+    class="auth-form"
+    (submit)="$event.preventDefault(); createAccount()"
+  >
+    <label class="field">
+      <span>{{ language.t('auth.fullNameLabel') }}</span>
+      <input type="text" autocomplete="name" />
+    </label>
+    <div class="field">
+      <span>{{ language.t('auth.roleLabel') }}</span>
+      <div class="choices">
+        @for (type of types; track type) {
+          <button
+            class="choice"
+            type="button"
+            [class.active]="role() === type"
+            (click)="role.set(type)"
+          >
+            {{
+              language.t(
+                type === 'seeker'
+                  ? 'auth.roleSeeker'
+                  : 'auth.roleCompany'
+              )
+            }}
+          </button>
+        }
+      </div>
+    </div>
+    <label class="field">
+      <span>{{ language.t('auth.emailLabel') }}</span>
+      <input type="email" autocomplete="email" />
+    </label>
+    <div class="field">
+      <label for="register-password">{{
+        language.t('auth.passwordLabel')
+      }}</label>
+      <app-password-field
+        fieldId="register-password"
+        autocomplete="new-password"
+      ></app-password-field>
+    </div>
+    <button
+      class="primary-button auth-submit"
+      type="submit"
+    >
+      {{ language.t('auth.createAccount') }}
+    </button>
+    <p class="auth-switch">
+      {{ language.t('auth.haveAccount') }}
+      <a class="link-button" routerLink="/login">
+        {{ language.t('auth.signIn') }}
+      </a>
+    </p>
+    <app-social-login-buttons></app-social-login-buttons>
+  </form>
+</app-auth-layout>

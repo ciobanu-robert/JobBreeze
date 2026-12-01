@@ -1,0 +1,42 @@
+<ng-template #panel>
+  <div
+    class="overlay"
+    [class.side]="position() === 'side'"
+    (click)="close()"
+  >
+    <section
+      class="dialog"
+      [class]="'size-' + size()"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-labelledby]="titleId"
+      (click)="$event.stopPropagation()"
+    >
+      <header class="dialog-head">
+        <div>
+          <h2 [id]="titleId">{{ heading() }}</h2>
+          @if (subheading()) {
+            <p>{{ subheading() }}</p>
+          }
+        </div>
+        <button
+          class="close-button"
+          type="button"
+          [attr.aria-label]="language.t('common.close')"
+          (click)="close()"
+        >
+          <span
+            class="icon"
+            style="--icon: url(/assets/ui/x.svg)"
+          ></span>
+        </button>
+      </header>
+
+      <div class="dialog-body">
+        <ng-content></ng-content>
+      </div>
+
+      <ng-content select="[dialogFooter]"></ng-content>
+    </section>
+  </div>
+</ng-template>

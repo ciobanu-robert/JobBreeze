@@ -1,0 +1,110 @@
+:host {
+  display: block;
+}
+
+.notice {
+  margin-bottom: 16px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+
+  app-search-input {
+    flex: 1 1 220px;
+  }
+}
+
+.member-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.member {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  &.suspended {
+    opacity: 0.65;
+  }
+}
+
+.member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.member-name {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.you {
+  margin-left: 6px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.member-meta,
+.member-date {
+  margin-top: 2px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.member-date {
+  font-size: 12px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.scope-badge {
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.confirm {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .member {
+    flex-wrap: wrap;
+  }
+
+  .actions,
+  .confirm {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

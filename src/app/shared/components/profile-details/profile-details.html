@@ -1,0 +1,240 @@
+@if (simple()) {
+  <ng-container
+    *ngTemplateOutlet="factPills"
+  ></ng-container>
+  @if (job()?.description; as description) {
+    <p class="detail-text">{{ description }}</p>
+  }
+  @if (job()?.tags?.length) {
+    <div class="pill-list">
+      @for (tag of job()!.tags; track tag) {
+        <span class="pill">{{ tag }}</span>
+      }
+    </div>
+  }
+} @else {
+  @if (facts().length) {
+    <app-detail-block
+      icon="/assets/ui/list.svg"
+      [heading]="language.t('cardProfile.details')"
+    >
+      <ng-container
+        *ngTemplateOutlet="factPills"
+      ></ng-container>
+    </app-detail-block>
+  }
+
+  @if (job(); as job) {
+    @if (job.description) {
+      <app-detail-block
+        icon="/assets/jobs/briefcase.svg"
+        [heading]="language.t('cardProfile.aboutJob')"
+        [text]="job.description"
+      >
+      </app-detail-block>
+    }
+    @if (job.tags.length) {
+      <app-detail-block
+        icon="/assets/jobs/wrench.svg"
+        [heading]="language.t('company.tags')"
+        [pills]="job.tags"
+      >
+      </app-detail-block>
+    }
+    @if (job.benefits.length) {
+      <app-detail-block
+        icon="/assets/jobs/award.svg"
+        [heading]="language.t('cardProfile.benefits')"
+        [pills]="job.benefits"
+      >
+      </app-detail-block>
+    }
+  }
+
+  @if (candidate(); as profile) {
+    @if (part() === 'front' && profile.about) {
+      <app-detail-block
+        icon="/assets/jobs/user.svg"
+        [heading]="language.t('cardProfile.about')"
+        [text]="profile.about"
+      >
+      </app-detail-block>
+    }
+    @for (section of sections(); track section.kind) {
+      @if (profile[section.kind].length) {
+        <app-detail-block
+          [icon]="section.icon"
+          [heading]="language.t(section.titleKey)"
+        >
+          <div class="detail-entries">
+            @for (
+              entry of profile[section.kind];
+              track entry.id
+            ) {
+              <app-entry-card
+                [entry]="entry"
+                [showActions]="false"
+                [titleLabelKey]="section.titleLabelKey"
+                [subtitleLabelKey]="
+                  section.subtitleLabelKey
+                "
+              >
+              </app-entry-card>
+            }
+          </div>
+        </app-detail-block>
+      }
+    }
+    @if (part() === 'back') {
+      @if (profile.skills.length) {
+        <app-detail-block
+          icon="/assets/jobs/wrench.svg"
+          [heading]="language.t('profile.skills')"
+          [pills]="profile.skills"
+        >
+        </app-detail-block>
+      }
+      @if (profile.languages.length) {
+        <app-detail-block
+          icon="/assets/navigation/globe.svg"
+          [heading]="language.t('cardProfile.languages')"
+          [pills]="profile.languages"
+        >
+        </app-detail-block>
+      }
+      @if (profile.phone || links().length) {
+        <app-detail-block
+          icon="/assets/ui/link.svg"
+          [heading]="language.t('cardProfile.contact')"
+        >
+          <div class="pill-list">
+            @if (profile.phone) {
+              <a
+                class="pill"
+                [href]="'tel:' + profile.phone"
+              >
+                <span
+                  class="icon"
+                  style="--icon: url(/assets/ui/phone.svg)"
+                ></span>
+                {{ profile.phone }}
+              </a>
+            }
+            <ng-container
+              *ngTemplateOutlet="linkPills"
+            ></ng-container>
+          </div>
+        </app-detail-block>
+      }
+      @if (cv(); as file) {
+        <app-detail-block
+          icon="/assets/ui/file-text.svg"
+          [heading]="language.t('profile.cv')"
+        >
+          <app-attachment-chip
+            [attachment]="file"
+          ></app-attachment-chip>
+        </app-detail-block>
+      }
+      @if (profile.coverLetter) {
+        <app-detail-block
+          icon="/assets/ui/pencil.svg"
+          [heading]="language.t('profile.coverLetter')"
+          [text]="profile.coverLetter"
+        >
+        </app-detail-block>
+      }
+    }
+  }
+
+  @if (company(); as profile) {
+    @if (part() === 'back') {
+      @if (profile.about) {
+        <app-detail-block
+          icon="/assets/jobs/building-2.svg"
+          [heading]="language.t('company.about')"
+          [text]="profile.about"
+        >
+        </app-detail-block>
+      }
+      <app-detail-block
+        icon="/assets/jobs/users.svg"
+        [heading]="language.t('company.info')"
+      >
+        <div class="pill-list">
+          @if (showHeadquarters()) {
+            <span class="pill">
+              <span
+                class="icon"
+                style="
+                  --icon: url(/assets/navigation/map-pin.svg);
+                "
+              ></span>
+              {{ profile.location }}
+            </span>
+          }
+          @if (profile.size) {
+            <span class="pill">
+              <span
+                class="icon"
+                style="--icon: url(/assets/jobs/users.svg)"
+              ></span>
+              {{ profile.size }}
+              {{ language.t('cardProfile.employees') }}
+            </span>
+          }
+          @if (profile.founded) {
+            <span class="pill">
+              <span
+                class="icon"
+                style="--icon: url(/assets/ui/calendar.svg)"
+              ></span>
+              {{ language.t('cardProfile.founded') }}
+              {{ profile.founded }}
+            </span>
+          }
+          <ng-container
+            *ngTemplateOutlet="linkPills"
+          ></ng-container>
+        </div>
+      </app-detail-block>
+    }
+  }
+}
+
+<ng-template #factPills>
+  @if (facts().length) {
+    <div class="pill-list">
+      @for (fact of facts(); track fact.labelKey) {
+        <span
+          class="pill"
+          [class.highlight]="fact.highlight"
+          [title]="language.t(fact.labelKey)"
+        >
+          <span
+            class="icon"
+            [style.--icon]="'url(' + fact.icon + ')'"
+          ></span>
+          {{ fact.value }}
+        </span>
+      }
+    </div>
+  }
+</ng-template>
+
+<ng-template #linkPills>
+  @for (link of links(); track link.label) {
+    <a
+      class="pill"
+      target="_blank"
+      rel="noopener"
+      [href]="link.url"
+    >
+      <span
+        class="icon"
+        style="--icon: url(/assets/ui/link.svg)"
+      ></span>
+      {{ link.label }}
+    </a>
+  }
+</ng-template>

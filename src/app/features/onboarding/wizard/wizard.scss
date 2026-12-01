@@ -1,0 +1,114 @@
+:host {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 48px 16px;
+  background:
+    radial-gradient(
+      circle at 18% 12%,
+      var(--mesh-a),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 82% 88%,
+      var(--mesh-b),
+      transparent 45%
+    ),
+    var(--background);
+}
+
+.wizard-card {
+  box-sizing: border-box;
+  width: min(100%, 680px);
+  padding: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+.step-label {
+  margin-bottom: 6px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+h1 {
+  color: var(--foreground);
+  font: 700 28px var(--font-sans);
+  letter-spacing: -0.02em;
+}
+
+.progress {
+  display: grid;
+  grid-template-columns: repeat(var(--steps), 1fr);
+  gap: 6px;
+  margin: 16px 0 28px;
+}
+
+.progress-bar {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  transition: background 0.3s;
+
+  &.done {
+    background: var(--gradient-primary);
+  }
+}
+
+.wizard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+@media (max-width: 600px) {
+  :host {
+    display: block;
+    min-height: 100dvh;
+    padding: 0;
+  }
+
+  .wizard-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100dvh;
+    padding: 0 20px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 -20px 8px;
+    padding: 20px 20px 0;
+    background: var(--card);
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .progress {
+    margin: 12px 0 0;
+    padding-bottom: 16px;
+  }
+
+  .wizard-actions {
+    position: sticky;
+    bottom: 0;
+    margin: auto -20px 0;
+    padding: 12px 20px
+      calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: var(--card);
+  }
+}

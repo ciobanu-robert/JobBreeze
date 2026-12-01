@@ -1,0 +1,283 @@
+<app-page-layout [heading]="language.t('settings.title')">
+  @if (!session.isAdmin()) {
+    <a
+      pageActions
+      class="outline-button"
+      routerLink="/profile"
+    >
+      <span
+        class="icon"
+        style="
+          --icon: url(/assets/navigation/arrow-left.svg);
+        "
+      ></span>
+      {{ language.t('settings.backToProfile') }}
+    </a>
+  }
+
+  <div class="settings-layout">
+    <nav class="settings-nav">
+      @for (section of sections(); track section.key) {
+        <button
+          class="nav-button"
+          type="button"
+          [class.active]="activeSection() === section.key"
+          (click)="activeSection.set(section.key)"
+        >
+          <span
+            class="icon"
+            [style.--icon]="'url(' + section.icon + ')'"
+          ></span>
+          {{ language.t('settings.nav.' + section.key) }}
+        </button>
+      }
+    </nav>
+
+    <div class="settings-content">
+      @switch (activeSection()) {
+        @case ('account') {
+          <section class="settings-block">
+            <app-section-header
+              icon="/assets/ui/mail.svg"
+              titleKey="settings.nav.account"
+              hintKey="settings.accountHint"
+            >
+            </app-section-header>
+            @if (session.isAdmin()) {
+              <label class="field">
+                <span>{{
+                  language.t('settings.displayName')
+                }}</span>
+                <input
+                  type="text"
+                  [value]="session.userName()"
+                />
+              </label>
+            }
+            <label class="field">
+              <span>{{
+                language.t('settings.email')
+              }}</span>
+              <input
+                type="email"
+                [value]="session.email()"
+              />
+            </label>
+            <button class="primary-button" type="button">
+              {{
+                language.t(
+                  session.isAdmin()
+                    ? 'common.saveChanges'
+                    : 'settings.changeEmail'
+                )
+              }}
+            </button>
+          </section>
+        }
+
+        @case ('appearance') {
+          <section class="settings-block">
+            <app-section-header
+              icon="/assets/ui/palette.svg"
+              titleKey="settings.nav.appearance"
+              hintKey="settings.appearanceHint"
+            >
+            </app-section-header>
+            <div class="setting-row">
+              <span class="row-label">{{
+                language.t('settings.theme')
+              }}</span>
+              <div class="button-row">
+                <button
+                  class="choice"
+                  type="button"
+                  [class.active]="!theme.isDarkTheme()"
+                  (click)="theme.setDark(false)"
+                >
+                  <span
+                    class="icon"
+                    style="
+                      --icon: url(/assets/theme/sun.svg);
+                    "
+                  ></span>
+                  {{ language.t('settings.light') }}
+                </button>
+                <button
+                  class="choice"
+                  type="button"
+                  [class.active]="theme.isDarkTheme()"
+                  (click)="theme.setDark(true)"
+                >
+                  <span
+                    class="icon"
+                    style="
+                      --icon: url(/assets/theme/moon.svg);
+                    "
+                  ></span>
+                  {{ language.t('settings.dark') }}
+                </button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <span class="row-label">
+                <span
+                  class="icon"
+                  style="
+                    --icon: url(/assets/navigation/globe.svg);
+                  "
+                ></span>
+                {{ language.t('settings.language') }}
+              </span>
+              <div class="button-row">
+                @for (
+                  lang of language.languages;
+                  track lang.code
+                ) {
+                  <button
+                    class="choice"
+                    type="button"
+                    [class.active]="
+                      language.currentLanguage() ===
+                      lang.code
+                    "
+                    (click)="
+                      language.setLanguage(lang.code)
+                    "
+                  >
+                    <img
+                      class="flag"
+                      [src]="lang.flag"
+                      alt=""
+                    />
+                    {{ lang.label }}
+                  </button>
+                }
+              </div>
+            </div>
+          </section>
+        }
+
+        @case ('security') {
+          <section class="settings-block">
+            <app-section-header
+              icon="/assets/ui/key-round.svg"
+              titleKey="settings.passwordTitle"
+              hintKey="settings.passwordHint"
+            >
+            </app-section-header>
+            <label class="field">
+              <span>{{
+                language.t('settings.newPassword')
+              }}</span>
+              <app-password-field
+                fieldId="new-password"
+                autocomplete="new-password"
+              >
+              </app-password-field>
+            </label>
+            <button class="primary-button" type="button">
+              {{ language.t('settings.changePassword') }}
+            </button>
+          </section>
+          <section class="settings-block">
+            <app-section-header
+              icon="/assets/ui/shield.svg"
+              titleKey="settings.nav.security"
+              hintKey="settings.sessionsHint"
+            >
+            </app-section-header>
+            <button class="outline-button" type="button">
+              <span
+                class="icon"
+                style="--icon: url(/assets/ui/log-out.svg)"
+              ></span>
+              {{ language.t('settings.signOutAll') }}
+            </button>
+          </section>
+        }
+
+        @case ('notifications') {
+          <section class="settings-block">
+            <app-section-header
+              icon="/assets/ui/bell.svg"
+              titleKey="settings.nav.notifications"
+              hintKey="settings.notificationsHint"
+            >
+            </app-section-header>
+            @for (option of toggles(); track option.key) {
+              <div class="setting-row">
+                <span class="row-label">{{
+                  language.t(option.labelKey)
+                }}</span>
+                <app-toggle-switch
+                  [checked]="preferences()[option.key]"
+                  [label]="language.t(option.labelKey)"
+                  (toggled)="toggle(option.key)"
+                >
+                </app-toggle-switch>
+              </div>
+            }
+          </section>
+        }
+
+        @case ('privacy') {
+          <section class="settings-block">
+            <app-section-header
+              icon="/assets/ui/lock.svg"
+              titleKey="settings.nav.privacy"
+              hintKey="settings.privacyHint"
+            >
+            </app-section-header>
+            @for (option of toggles(); track option.key) {
+              <div class="setting-row">
+                <span class="row-label">{{
+                  language.t(option.labelKey)
+                }}</span>
+                <app-toggle-switch
+                  [checked]="preferences()[option.key]"
+                  [label]="language.t(option.labelKey)"
+                  (toggled)="toggle(option.key)"
+                >
+                </app-toggle-switch>
+              </div>
+            }
+          </section>
+        }
+
+        @case ('data') {
+          <section class="settings-block">
+            <app-section-header
+              icon="/assets/ui/download.svg"
+              titleKey="settings.nav.data"
+              hintKey="settings.dataHint"
+            >
+            </app-section-header>
+            <button class="outline-button" type="button">
+              <span
+                class="icon"
+                style="--icon: url(/assets/ui/download.svg)"
+              ></span>
+              {{ language.t('settings.downloadData') }}
+            </button>
+          </section>
+          <section class="settings-block">
+            <app-section-header
+              icon="/assets/ui/trash-2.svg"
+              titleKey="settings.deleteTitle"
+              hintKey="settings.deleteHint"
+              [danger]="true"
+            >
+            </app-section-header>
+            <button class="danger-button" type="button">
+              <span
+                class="icon"
+                style="--icon: url(/assets/ui/trash-2.svg)"
+              ></span>
+              {{ language.t('settings.deleteAccount') }}
+            </button>
+          </section>
+        }
+      }
+    </div>
+  </div>
+</app-page-layout>

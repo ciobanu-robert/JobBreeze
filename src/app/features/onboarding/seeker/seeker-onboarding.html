@@ -1,0 +1,77 @@
+<app-wizard
+  [steps]="steps"
+  [step]="step()"
+  [canContinue]="canContinue()"
+  [canSkip]="step() === backgroundStep"
+  (back)="back()"
+  (next)="next()"
+  (skip)="step.set(step() + 1)"
+>
+  @switch (step()) {
+    @case (0) {
+      <app-cv-upload
+        [fileName]="draft().cvFileName"
+        (selected)="updateDraft({ cvFileName: $event })"
+        (removed)="updateDraft({ cvFileName: null })"
+      >
+      </app-cv-upload>
+      <button
+        class="primary-button extract-button"
+        type="button"
+        [disabled]="!draft().cvFileName || extracting()"
+        (click)="extractWithJobby()"
+      >
+        <span
+          class="icon"
+          [class.spinning]="extracting()"
+          [style.--icon]="
+            extracting()
+              ? 'url(/assets/ui/loader-circle.svg)'
+              : 'url(/assets/communication/sparkles.svg)'
+          "
+        ></span>
+        {{
+          language.t(
+            extracting()
+              ? 'onboarding.extracting'
+              : 'onboarding.extract'
+          )
+        }}
+      </button>
+      @if (extracted()) {
+        <p class="note success extract-note">
+          {{ language.t('onboarding.extracted') }}
+        </p>
+      }
+    }
+    @case (1) {
+      <app-personal-tab
+        [profile]="draft()"
+        (changed)="updateDraft($event)"
+      ></app-personal-tab>
+    }
+    @case (2) {
+      <app-career-tab
+        [profile]="draft()"
+        (changed)="updateDraft($event)"
+      ></app-career-tab>
+    }
+    @case (3) {
+      <label class="field">
+        <span>{{ language.t('profile.coverLetter') }}</span>
+        <textarea
+          rows="10"
+          [placeholder]="
+            language.t('onboarding.coverPlaceholder')
+          "
+          [value]="draft().coverLetter"
+          (input)="
+            updateDraft({
+              coverLetter: $any($event.target).value,
+            })
+          "
+        ></textarea>
+      </label>
+    }
+  }
+</app-wizard>

@@ -1,0 +1,237 @@
+<app-page-layout
+  width="wide"
+  [heading]="language.t('admin.usersTitle')"
+  [subheading]="language.t('admin.usersSubtitle')"
+>
+  <div pageToolbar>
+    <div class="toolbar">
+      <app-filter-tabs
+        [options]="roleOptions()"
+        [(value)]="roleFilter"
+      >
+      </app-filter-tabs>
+      <app-search-input
+        [placeholder]="language.t('admin.searchUsers')"
+        [(value)]="query"
+      >
+      </app-search-input>
+    </div>
+    <app-filter-tabs
+      class="sub-filters"
+      variant="chip"
+      [options]="statusOptions()"
+      [(value)]="statusFilter"
+    >
+    </app-filter-tabs>
+  </div>
+
+  <ul class="card-list user-list">
+    @for (user of users(); track user.id) {
+      <li
+        class="user"
+        [class.open]="expandedId() === user.id"
+      >
+        <button
+          class="user-row"
+          type="button"
+          [attr.aria-expanded]="expandedId() === user.id"
+          (click)="toggle(user)"
+        >
+          <span
+            class="avatar"
+            [class.company]="user.role === 'company'"
+          >
+            {{ initials(user.name) }}
+          </span>
+          <span class="user-main">
+            <span class="user-name">{{ user.name }}</span>
+            <span class="meta">{{ user.email }}</span>
+          </span>
+          <span class="user-badges">
+            <span class="badge">{{
+              language.t('admin.role.' + user.role)
+            }}</span>
+            <span
+              class="badge"
+              [class]="statusTones[user.status]"
+            >
+              {{
+                language.t(
+                  'admin.userStatus.' + user.status
+                )
+              }}
+            </span>
+            @if (user.reportsCount) {
+              <span class="badge tone-danger">
+                <span
+                  class="icon"
+                  style="--icon: url(/assets/ui/flag.svg)"
+                ></span>
+                {{ user.reportsCount }}
+              </span>
+            }
+          </span>
+          <span
+            class="icon chevron"
+            style="
+              --icon: url(/assets/navigation/chevron-down.svg);
+            "
+          ></span>
+        </button>
+
+        @if (expandedId() === user.id) {
+          <div class="user-details">
+            <dl class="facts">
+              <div>
+                <dt>{{ language.t('admin.joined') }}</dt>
+                <dd>
+                  {{ language.shortDate(user.joinedAt) }}
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  {{ language.t('admin.lastActive') }}
+                </dt>
+                <dd>
+                  {{
+                    language.shortDate(user.lastActiveAt)
+                  }}
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  {{
+                    language.t(
+                      user.role === 'company'
+                        ? 'admin.jobsPublished'
+                        : 'admin.applicationsSent'
+                    )
+                  }}
+                </dt>
+                <dd>{{ user.activityCount }}</dd>
+              </div>
+              <div>
+                <dt>
+                  {{ language.t('profile.location') }}
+                </dt>
+                <dd>{{ user.location }}</dd>
+              </div>
+              @if (user.suspendedUntil) {
+                <div>
+                  <dt>
+                    {{ language.t('admin.suspendedUntil') }}
+                  </dt>
+                  <dd>
+                    {{
+                      language.shortDate(
+                        user.suspendedUntil
+                      )
+                    }}
+                  </dd>
+                </div>
+              }
+            </dl>
+
+            <h3>{{ language.t('admin.history') }}</h3>
+            <ol class="history">
+              @for (
+                entry of user.history.slice().reverse();
+                track $index
+              ) {
+                <li>
+                  <span class="history-date">
+                    {{ language.shortDate(entry.date) }}
+                  </span>
+                  <span
+                    >{{
+                      language.t(
+                        'admin.historyAction.' +
+                          entry.action
+                      )
+                    }}<span class="meta">{{
+                      entry.note ? ': ' + entry.note : ''
+                    }}</span></span
+                  >
+                </li>
+              }
+            </ol>
+
+            @if (pendingAction(); as action) {
+              <app-decision-form
+                [heading]="
+                  language.t('admin.userAction.' + action) +
+                  ' · ' +
+                  user.name
+                "
+                [notePlaceholder]="
+                  language.t('admin.reasonPlaceholder')
+                "
+                [danger]="action !== 'warn'"
+                (confirmed)="confirmAction(user, $event)"
+                (cancelled)="pendingAction.set(null)"
+              >
+              </app-decision-form>
+            } @else {
+              <div class="button-row user-actions">
+                @if (user.status !== 'active') {
+                  <button
+                    class="primary-button small"
+                    type="button"
+                    (click)="reactivate(user)"
+                  >
+                    {{ language.t('admin.reactivate') }}
+                  </button>
+                } @else {
+                  <button
+                    class="outline-button small"
+                    type="button"
+                    (click)="pendingAction.set('warn')"
+                  >
+                    {{
+                      language.t('admin.userAction.warn')
+                    }}
+                  </button>
+                }
+                @if (user.status !== 'banned') {
+                  <button
+                    class="outline-button small"
+                    type="button"
+                    (click)="pendingAction.set('suspend7')"
+                  >
+                    {{
+                      language.t(
+                        'admin.userAction.suspend7'
+                      )
+                    }}
+                  </button>
+                  <button
+                    class="outline-button small"
+                    type="button"
+                    (click)="pendingAction.set('suspend30')"
+                  >
+                    {{
+                      language.t(
+                        'admin.userAction.suspend30'
+                      )
+                    }}
+                  </button>
+                  <button
+                    class="ghost-button small danger"
+                    type="button"
+                    (click)="pendingAction.set('ban')"
+                  >
+                    {{ language.t('admin.userAction.ban') }}
+                  </button>
+                }
+              </div>
+            }
+          </div>
+        }
+      </li>
+    } @empty {
+      <li class="empty-state">
+        {{ language.t('admin.noUsers') }}
+      </li>
+    }
+  </ul>
+</app-page-layout>

@@ -1,0 +1,63 @@
+<section class="wizard-card">
+  <header>
+    <p class="step-label">
+      {{
+        language.t('onboarding.stepOf', {
+          step: step() + 1,
+          total: steps().length,
+        })
+      }}
+    </p>
+    <h1>{{ language.t(steps()[step()]) }}</h1>
+    <div class="progress" [style.--steps]="steps().length">
+      @for (
+        title of steps();
+        track title;
+        let index = $index
+      ) {
+        <span
+          class="progress-bar"
+          [class.done]="index <= step()"
+        ></span>
+      }
+    </div>
+  </header>
+
+  <ng-content></ng-content>
+
+  <footer class="wizard-actions">
+    <button
+      class="ghost-button"
+      type="button"
+      [disabled]="step() === 0"
+      (click)="back.emit()"
+    >
+      {{ language.t('common.back') }}
+    </button>
+    <div class="button-row">
+      @if (canSkip()) {
+        <button
+          class="ghost-button"
+          type="button"
+          (click)="skip.emit()"
+        >
+          {{ language.t('onboarding.skip') }}
+        </button>
+      }
+      <button
+        class="primary-button"
+        type="button"
+        [disabled]="!canContinue()"
+        (click)="next.emit()"
+      >
+        {{
+          language.t(
+            isLast()
+              ? 'onboarding.finish'
+              : 'onboarding.next'
+          )
+        }}
+      </button>
+    </div>
+  </footer>
+</section>

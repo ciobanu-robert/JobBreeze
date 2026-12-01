@@ -1,0 +1,56 @@
+<div class="chat-layout" [class.show-chat]="showChat()">
+  <aside class="chat-list">
+    <div class="list-header">
+      <h1>{{ heading() }}</h1>
+      <p>{{ subheading() }}</p>
+      <app-search-input
+        [placeholder]="searchPlaceholder()"
+        [(value)]="search"
+      >
+      </app-search-input>
+    </div>
+    <div class="list-items" #list>
+      <ng-content select="[chatList]"></ng-content>
+    </div>
+  </aside>
+
+  <section class="chat">
+    @if (hasChat()) {
+      <header class="chat-header">
+        <button
+          class="icon-button back-button"
+          type="button"
+          [attr.aria-label]="backLabel()"
+          (click)="back.emit()"
+        >
+          <span
+            class="icon"
+            style="
+              --icon: url(/assets/navigation/arrow-left.svg);
+            "
+          ></span>
+        </button>
+        <ng-content select="[chatAvatar]"></ng-content>
+        <div class="chat-title">
+          <h2>{{ chatTitle() }}</h2>
+          <p>{{ chatSubtitle() }}</p>
+        </div>
+        <ng-content select="[chatActions]"></ng-content>
+      </header>
+      <div class="chat-thread" #thread>
+        <ng-content select="[chatThread]"></ng-content>
+      </div>
+      <ng-content select="[chatComposer]"></ng-content>
+    } @else {
+      <div class="chat-empty">
+        <span
+          class="icon"
+          style="
+            --icon: url(/assets/communication/message-square.svg);
+          "
+        ></span>
+        <p>{{ emptyText() }}</p>
+      </div>
+    }
+  </section>
+</div>

@@ -1,0 +1,88 @@
+:host {
+  display: block;
+}
+
+.application-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+.application-info {
+  min-width: 0;
+}
+
+.application-title {
+  margin: 0;
+  color: var(--foreground);
+  font: 700 16px var(--font-sans);
+}
+
+.application-meta {
+  margin: 4px 0 0;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.application-date {
+  margin: 6px 0 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.open-chat {
+  margin: 10px 0 0 -8px;
+}
+
+.status-badge {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.status-shortlisted {
+  background: color-mix(
+    in srgb,
+    var(--primary) 18%,
+    transparent
+  );
+  color: var(--primary);
+}
+
+.status-rejected {
+  background: color-mix(
+    in srgb,
+    var(--destructive) 15%,
+    transparent
+  );
+  color: var(--destructive);
+}
+
+.status-accepted {
+  background: color-mix(
+    in srgb,
+    var(--success) 15%,
+    transparent
+  );
+  color: var(--success);
+}
+
+@media (max-width: 767px) {
+  .application-card {
+    padding: 14px 16px;
+  }
+}

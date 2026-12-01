@@ -1,0 +1,96 @@
+:root {
+  --background: #fbfaf6;
+  --foreground: #0e111b;
+  --card: #ffffff;
+  --card-foreground: #0e111b;
+  --popover: #ffffff;
+  --primary: #00afb8;
+  --primary-foreground: #f8fdfd;
+  --secondary: #e8f0f3;
+  --secondary-foreground: #0b181c;
+  --muted: #ebeff4;
+  --muted-foreground: #5f636f;
+  --destructive: #f52027;
+  --destructive-foreground: #fcfcfc;
+  --success: #22c373;
+  --success-foreground: #050e08;
+  --warning: #f3ba25;
+  --border: #d7e0e3;
+  --input: #dee6e9;
+  --ring: #00afb8;
+
+  --sidebar: #f3fafa;
+  --sidebar-foreground: #071418;
+  --sidebar-accent: #e8f0f3;
+  --sidebar-accent-foreground: #071418;
+  --sidebar-border: #d7e0e3;
+
+  --gradient-primary: linear-gradient(
+    135deg,
+    #00afb8,
+    #00b9e5
+  );
+  --mesh-a: rgb(0 175 184 / 16%);
+  --mesh-b: rgb(0 185 229 / 14%);
+
+  --shadow-soft: 0 8px 30px -12px rgb(24 32 38 / 15%);
+  --shadow-glow: 0 20px 60px -20px rgb(0 175 184 / 40%);
+
+  --radius-sm: 12px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  --radius-full: 9999px;
+
+  --font-sans: 'Poppins', sans-serif;
+  --focus-ring: 0 0 0 3px
+    color-mix(in srgb, var(--primary) 18%, transparent);
+  --overlay: rgb(0 0 0 / 45%);
+
+  --scrollbar-thumb: rgb(14 17 27 / 16%);
+  --scrollbar-thumb-hover: rgb(14 17 27 / 30%);
+}
+
+:root.dark-theme {
+  --background: #06090f;
+  --foreground: #f6f5f1;
+  --card: #0f141d;
+  --card-foreground: #f6f5f1;
+  --popover: #0b0f18;
+  --primary: #00c9d3;
+  --primary-foreground: #000407;
+  --secondary: #142226;
+  --secondary-foreground: #f1f6f6;
+  --muted: #131c1f;
+  --muted-foreground: #8b9ba1;
+  --destructive: #ff3f3c;
+  --destructive-foreground: #fcfcfc;
+  --success: #1cce79;
+  --success-foreground: #010502;
+  --warning: #f6b900;
+  --border: rgb(255 255 255 / 8%);
+  --input: rgb(255 255 255 / 10%);
+  --ring: #00c9d3;
+
+  --sidebar: #040f13;
+  --sidebar-foreground: #f1f6f6;
+  --sidebar-accent: #101d21;
+  --sidebar-accent-foreground: #f1f6f6;
+  --sidebar-border: rgb(255 255 255 / 8%);
+
+  --gradient-primary: linear-gradient(
+    135deg,
+    #00c9d3,
+    #00aff3
+  );
+  --mesh-a: rgb(34 211 232 / 18%);
+  --mesh-b: rgb(0 153 230 / 18%);
+
+  --shadow-soft: 0 8px 30px -12px rgb(0 0 0 / 30%);
+  --shadow-glow: 0 25px 80px -20px rgb(34 211 232 / 45%);
+
+  --scrollbar-thumb: rgb(255 255 255 / 12%);
+  --scrollbar-thumb-hover: rgb(255 255 255 / 24%);
+}

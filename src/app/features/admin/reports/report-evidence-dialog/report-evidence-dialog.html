@@ -1,0 +1,45 @@
+<app-dialog
+  size="lg"
+  [open]="!!evidence()"
+  [heading]="heading()"
+  [subheading]="subheading()"
+  (closed)="closed.emit()"
+>
+  @if (chat(); as chat) {
+    <p class="note snapshot-note">
+      {{ language.t('admin.evidenceSnapshot') }}
+    </p>
+    <div class="thread">
+      @for (message of chat.messages; track message.id) {
+        <app-message-bubble
+          [message]="message"
+          [author]="author(message)"
+          [highlight]="message.sender === 'company'"
+        >
+        </app-message-bubble>
+      } @empty {
+        <p class="meta">
+          {{ language.t('admin.evidenceEmpty') }}
+        </p>
+      }
+    </div>
+  }
+
+  @if (job(); as job) {
+    <app-profile-details
+      part="front"
+      [facts]="facts()"
+      [candidate]="job.candidateProfile"
+      [job]="job.candidateProfile ? undefined : job"
+    >
+    </app-profile-details>
+    @if (job.candidateProfile || job.companyProfile) {
+      <app-profile-details
+        [candidate]="job.candidateProfile"
+        [company]="job.companyProfile"
+        [jobLocation]="job.location"
+      >
+      </app-profile-details>
+    }
+  }
+</app-dialog>

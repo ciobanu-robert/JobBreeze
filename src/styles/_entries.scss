@@ -1,0 +1,57 @@
+.entry {
+  display: flex;
+  gap: 16px;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid
+    color-mix(in srgb, var(--primary) 50%, transparent);
+
+  h4 {
+    margin-bottom: 4px;
+    color: var(--foreground);
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+.entry-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.entry-subtitle {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.entry-period {
+  margin-top: 2px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.entry-description {
+  margin-top: 10px;
+  color: var(--foreground);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.entry-actions {
+  display: flex;
+  align-self: flex-start;
+  gap: 4px;
+}
+
+.entry-form {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+
+  .button-row {
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+}

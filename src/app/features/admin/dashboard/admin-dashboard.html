@@ -1,0 +1,154 @@
+<app-page-layout
+  width="wide"
+  [heading]="language.t('admin.dashboardTitle')"
+  [subheading]="language.t('admin.dashboardSubtitle')"
+>
+  <app-filter-tabs
+    pageActions
+    variant="chip"
+    [options]="rangeOptions()"
+    [(value)]="range"
+  >
+  </app-filter-tabs>
+
+  <div class="kpi-grid">
+    @for (kpi of kpis(); track kpi.labelKey) {
+      @if (kpi.link) {
+        <a class="kpi" [routerLink]="kpi.link">
+          <span class="kpi-label">{{
+            language.t(kpi.labelKey)
+          }}</span>
+          <span class="kpi-value">{{
+            language.formatNumber(kpi.value)
+          }}</span>
+          <span class="kpi-foot"
+            >{{ language.t('admin.viewQueue') }} →</span
+          >
+        </a>
+      } @else {
+        <div class="kpi">
+          <span class="kpi-label">{{
+            language.t(kpi.labelKey)
+          }}</span>
+          <span class="kpi-value">{{
+            language.formatNumber(kpi.value)
+          }}</span>
+          @if (kpi.delta !== null) {
+            <span
+              class="kpi-foot"
+              [class.up]="kpi.delta >= 0"
+              [class.down]="kpi.delta < 0"
+            >
+              {{ kpi.delta >= 0 ? '▲ +' : '▼ '
+              }}{{ kpi.delta }}%
+              <span class="kpi-muted">{{
+                language.t('admin.vsPrevious')
+              }}</span>
+            </span>
+          }
+        </div>
+      }
+    }
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>{{ language.t('admin.chartSignups') }}</h2>
+      <app-line-chart
+        [series]="signupSeries()"
+        [labels]="signupLabels()"
+        [ariaLabel]="language.t('admin.chartSignups')"
+      >
+      </app-line-chart>
+    </section>
+    <section class="card">
+      <h2>
+        {{
+          language.t(
+            range() < 90
+              ? 'admin.chartApplicationsDaily'
+              : 'admin.chartApplicationsWeekly'
+          )
+        }}
+      </h2>
+      <app-bar-chart
+        [values]="applicationBars().values"
+        [labels]="applicationBars().labels"
+        [seriesLabel]="
+          language.t('admin.seriesApplications')
+        "
+        [ariaLabel]="language.t('admin.seriesApplications')"
+      >
+      </app-bar-chart>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <header class="panel-head">
+        <h2>{{ language.t('admin.attentionJobs') }}</h2>
+        <a
+          class="link-button"
+          routerLink="/admin/moderation"
+        >
+          {{ language.t('admin.viewAll') }}
+        </a>
+      </header>
+      <ul class="attention-list">
+        @for (item of pendingPreview(); track item.id) {
+          <li>
+            <div>
+              <p class="item-title">{{ item.job.title }}</p>
+              <p class="meta">{{ item.job.company }}</p>
+            </div>
+            @if (item.flags.length) {
+              <span class="badge tone-warning">
+                {{
+                  language.plural(
+                    'admin.flags',
+                    item.flags.length
+                  )
+                }}
+              </span>
+            }
+          </li>
+        } @empty {
+          <li class="meta">
+            {{ language.t('admin.queueEmpty') }}
+          </li>
+        }
+      </ul>
+    </section>
+    <section class="card">
+      <header class="panel-head">
+        <h2>{{ language.t('admin.attentionReports') }}</h2>
+        <a class="link-button" routerLink="/admin/reports">
+          {{ language.t('admin.viewAll') }}
+        </a>
+      </header>
+      <ul class="attention-list">
+        @for (report of reportPreview(); track report.id) {
+          <li>
+            <div>
+              <p class="item-title">
+                {{ report.targetTitle }}
+              </p>
+              <p class="meta">
+                {{ report.targetSubtitle }}
+              </p>
+            </div>
+            <span class="badge tone-danger">
+              {{
+                language.t('admin.reason.' + report.reason)
+              }}
+            </span>
+          </li>
+        } @empty {
+          <li class="meta">
+            {{ language.t('admin.reportsEmpty') }}
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+</app-page-layout>

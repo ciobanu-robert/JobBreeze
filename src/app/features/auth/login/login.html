@@ -1,0 +1,58 @@
+<app-auth-layout
+  titleKey="auth.login.title"
+  subtitleKey="auth.login.subtitle"
+>
+  <form
+    class="auth-form"
+    (submit)="$event.preventDefault(); signIn()"
+  >
+    <div class="field">
+      <span>{{ language.t('auth.demoRoleLabel') }}</span>
+      <div class="choices">
+        @for (option of roles; track option.value) {
+          <button
+            class="choice"
+            type="button"
+            [class.active]="role() === option.value"
+            (click)="selectRole(option.value)"
+          >
+            {{ language.t(option.labelKey) }}
+          </button>
+        }
+      </div>
+    </div>
+    <label class="field">
+      <span>{{ language.t('auth.emailLabel') }}</span>
+      <input type="email" autocomplete="email" />
+    </label>
+    <div class="field">
+      <span class="password-label">
+        <label for="login-password">{{
+          language.t('auth.passwordLabel')
+        }}</label>
+        <a
+          class="link-button auth-link"
+          routerLink="/forgot-password"
+        >
+          {{ language.t('auth.forgotPassword') }}
+        </a>
+      </span>
+      <app-password-field
+        fieldId="login-password"
+      ></app-password-field>
+    </div>
+    <button
+      class="primary-button auth-submit"
+      type="submit"
+    >
+      {{ language.t('auth.signIn') }}
+    </button>
+    <p class="auth-switch">
+      {{ language.t('auth.noAccount') }}
+      <a class="link-button" routerLink="/register">
+        {{ language.t('auth.signUp') }}
+      </a>
+    </p>
+    <app-social-login-buttons></app-social-login-buttons>
+  </form>
+</app-auth-layout>

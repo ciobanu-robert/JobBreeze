@@ -1,0 +1,205 @@
+<app-dialog
+  position="side"
+  [open]="open()"
+  [heading]="
+    language.t(
+      session.isCompany()
+        ? 'candidates.filtersTitle'
+        : 'browse.filters'
+    )
+  "
+  (closed)="closed.emit()"
+>
+  <div class="filters">
+    @if (session.isCompany()) {
+      @let draft = candidateDraft();
+      <label class="field">
+        <span>{{
+          language.t('candidates.filtersJobLabel')
+        }}</span>
+        <select
+          [value]="draft.jobTitle"
+          (change)="
+            setCandidate(
+              'jobTitle',
+              $any($event.target).value
+            )
+          "
+        >
+          <option value="">
+            {{ language.t('candidates.filtersAllJobs') }}
+          </option>
+          @for (title of jobTitles(); track title) {
+            <option [value]="title">{{ title }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        <span>{{
+          language.t('candidates.filtersStatusLabel')
+        }}</span>
+        <select
+          [value]="draft.status"
+          (change)="
+            setCandidate(
+              'status',
+              $any($event.target).value
+            )
+          "
+        >
+          <option value="">
+            {{ language.t('candidates.filtersAnyStatus') }}
+          </option>
+          @for (
+            option of statusOptions;
+            track option.value
+          ) {
+            <option [value]="option.value">
+              {{ language.t(option.labelKey) }}
+            </option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        <span>{{
+          language.t('browse.filtersLocationLabel')
+        }}</span>
+        <input
+          type="text"
+          [placeholder]="
+            language.t('browse.filtersLocationPlaceholder')
+          "
+          [value]="draft.location"
+          (input)="
+            setCandidate(
+              'location',
+              $any($event.target).value
+            )
+          "
+        />
+      </label>
+      <label class="field">
+        <span>{{
+          language.t('candidates.filtersExperienceLabel')
+        }}</span>
+        <select
+          [value]="draft.experience"
+          (change)="
+            setCandidate(
+              'experience',
+              $any($event.target).value
+            )
+          "
+        >
+          <option value="">
+            {{
+              language.t('candidates.filtersAnyExperience')
+            }}
+          </option>
+          @for (
+            option of experienceOptions;
+            track option.value
+          ) {
+            <option [value]="option.value">
+              {{ language.t(option.labelKey) }}
+            </option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        <span>{{
+          language.t('candidates.filtersSkillLabel')
+        }}</span>
+        <input
+          type="text"
+          [placeholder]="
+            language.t('candidates.filtersSkillPlaceholder')
+          "
+          [value]="draft.skill"
+          (input)="
+            setCandidate('skill', $any($event.target).value)
+          "
+        />
+      </label>
+    } @else {
+      @let draft = jobDraft();
+      <label class="field">
+        <span>{{
+          language.t('browse.filtersLocationLabel')
+        }}</span>
+        <input
+          type="text"
+          [placeholder]="
+            language.t('browse.filtersLocationPlaceholder')
+          "
+          [value]="draft.location"
+          (input)="
+            setJob('location', $any($event.target).value)
+          "
+        />
+      </label>
+      @for (select of jobSelects; track select.field) {
+        <label class="field">
+          <span>{{ language.t(select.labelKey) }}</span>
+          <select
+            [value]="draft[select.field]"
+            (change)="
+              setJob(
+                select.field,
+                $any($event.target).value
+              )
+            "
+          >
+            <option value="">
+              {{ language.t('browse.filtersAny') }}
+            </option>
+            @for (
+              option of select.options;
+              track option.value
+            ) {
+              <option [value]="option.value">
+                {{ language.t(option.labelKey) }}
+              </option>
+            }
+          </select>
+        </label>
+      }
+      <label class="field">
+        <span>{{
+          language.t('browse.filtersSalaryMinLabel')
+        }}</span>
+        <input
+          type="number"
+          min="0"
+          step="100"
+          inputmode="numeric"
+          placeholder="0"
+          [value]="draft.salaryMin ?? ''"
+          (input)="
+            setJob(
+              'salaryMin',
+              salaryFrom($any($event.target).value)
+            )
+          "
+        />
+      </label>
+    }
+  </div>
+
+  <div dialogFooter class="button-row footer">
+    <button
+      class="outline-button"
+      type="button"
+      (click)="clear()"
+    >
+      {{ language.t('browse.filtersClear') }}
+    </button>
+    <button
+      class="primary-button"
+      type="button"
+      (click)="apply()"
+    >
+      {{ language.t('browse.filtersApply') }}
+    </button>
+  </div>
+</app-dialog>

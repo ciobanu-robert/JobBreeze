@@ -1,0 +1,44 @@
+<div class="chip" [class.on-primary]="onPrimary()">
+  <a
+    class="chip-body"
+    target="_blank"
+    rel="noopener"
+    [href]="attachment().url"
+    [attr.download]="attachment().name"
+  >
+    @if (isImage()) {
+      <img
+        class="chip-thumb"
+        [src]="attachment().url"
+        alt=""
+      />
+    } @else {
+      <span class="chip-icon">
+        <span
+          class="icon"
+          style="--icon: url(/assets/ui/file-text.svg)"
+        ></span>
+      </span>
+    }
+    <span class="chip-text">
+      <span class="chip-name">{{ attachment().name }}</span>
+      <span class="chip-size">{{ size() }}</span>
+    </span>
+  </a>
+
+  @if (removable()) {
+    <button
+      class="close-button chip-remove"
+      type="button"
+      [attr.aria-label]="
+        language.t('messages.removeAttachmentAria')
+      "
+      (click)="removed.emit()"
+    >
+      <span
+        class="icon"
+        style="--icon: url(/assets/ui/x.svg)"
+      ></span>
+    </button>
+  }
+</div>

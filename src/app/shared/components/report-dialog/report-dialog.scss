@@ -1,0 +1,10 @@
+.report-form {
+  display: grid;
+  gap: 16px;
+}
+
+.success-text {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.5;
+}

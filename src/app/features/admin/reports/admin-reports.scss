@@ -1,0 +1,46 @@
+.report-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+
+  > .button-row {
+    flex-shrink: 0;
+    justify-content: flex-end;
+  }
+}
+
+h2 {
+  margin: 10px 0 2px;
+  color: var(--foreground);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.report-list {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+.report-details {
+  margin-top: 8px;
+  color: var(--foreground);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .report-head {
+    flex-direction: column;
+
+    > .button-row {
+      justify-content: flex-start;
+    }
+  }
+}

@@ -1,0 +1,65 @@
+@if (interactive()) {
+  <button
+    class="action small undo"
+    type="button"
+    [class.active]="undoActive()"
+    [attr.aria-label]="language.t('swipeCard.undoAria')"
+    [disabled]="!canUndo()"
+    (click)="action.emit('undo')"
+  >
+    <span
+      class="icon"
+      style="--icon: url(/assets/ui/undo-2.svg)"
+    ></span>
+  </button>
+}
+<button
+  class="action reject"
+  type="button"
+  [class.active]="direction() === 'reject'"
+  [attr.aria-label]="language.t('swipeCard.rejectAria')"
+  (click)="action.emit('reject')"
+>
+  <span
+    class="icon"
+    style="--icon: url(/assets/ui/x.svg)"
+  ></span>
+</button>
+<button
+  class="action save"
+  type="button"
+  [class.active]="direction() === 'save'"
+  [attr.aria-label]="language.t('swipeCard.bookmarkAria')"
+  (click)="action.emit('save')"
+>
+  <span
+    class="icon"
+    style="--icon: url(/assets/jobs/bookmark.svg)"
+  ></span>
+</button>
+<button
+  class="action like"
+  type="button"
+  [class.active]="direction() === 'like' || !interactive()"
+  [attr.aria-label]="language.t('swipeCard.likeAria')"
+  (click)="action.emit('like')"
+>
+  <span
+    class="icon"
+    style="--icon: url(/assets/jobs/heart.svg)"
+  ></span>
+</button>
+@if (interactive()) {
+  <button
+    class="action small flag"
+    type="button"
+    [class.active]="flagActive()"
+    [attr.aria-label]="language.t('swipeCard.flagAria')"
+    (click)="action.emit('flag')"
+  >
+    <span
+      class="icon"
+      style="--icon: url(/assets/ui/flag.svg)"
+    ></span>
+  </button>
+}

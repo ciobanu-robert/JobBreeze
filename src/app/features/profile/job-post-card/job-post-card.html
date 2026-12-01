@@ -1,0 +1,207 @@
+@if (editing()) {
+  <form
+    class="entry-form"
+    (submit)="$event.preventDefault(); submit()"
+  >
+    <div class="form-grid">
+      <label class="field field-full">
+        <span>{{ language.t('company.jobTitle') }}</span>
+        <input
+          type="text"
+          [value]="draft().title"
+          (input)="setField('title', $event)"
+        />
+      </label>
+      <label class="field">
+        <span>{{ language.t('profile.location') }}</span>
+        <input
+          type="text"
+          [value]="draft().location"
+          (input)="setField('location', $event)"
+        />
+      </label>
+      <label class="field">
+        <span>{{ language.t('company.salary') }}</span>
+        <input
+          type="text"
+          placeholder="€3000-4000"
+          [value]="draft().salary"
+          (input)="setField('salary', $event)"
+        />
+      </label>
+
+      <div class="form-grid form-grid-3 field-full">
+        @for (select of selects; track select.field) {
+          <label class="field">
+            <span>{{ language.t(select.labelKey) }}</span>
+            <select
+              (change)="setField(select.field, $event)"
+            >
+              @for (
+                option of select.options;
+                track option.value
+              ) {
+                <option
+                  [value]="option.value"
+                  [selected]="
+                    draft()[select.field] === option.value
+                  "
+                >
+                  {{ language.t(option.labelKey) }}
+                </option>
+              }
+            </select>
+          </label>
+        }
+      </div>
+
+      <label class="field field-full">
+        <span>{{ language.t('profile.description') }}</span>
+        <textarea
+          rows="4"
+          [value]="draft().description"
+          (input)="setField('description', $event)"
+        ></textarea>
+      </label>
+      <div class="tags-field field-full">
+        <p class="tags-label">
+          {{ language.t('company.tags') }}
+        </p>
+        <app-tag-input
+          [tags]="draft().tags"
+          (changed)="setTags($event)"
+        >
+        </app-tag-input>
+      </div>
+      <div class="tags-field field-full">
+        <p class="tags-label">
+          {{ language.t('company.benefits') }}
+        </p>
+        <app-tag-input
+          placeholderKey="company.benefitPlaceholder"
+          addLabelKey="company.addBenefit"
+          [tags]="draft().benefits"
+          (changed)="setBenefits($event)"
+        >
+        </app-tag-input>
+      </div>
+    </div>
+
+    <div class="button-row">
+      <button
+        class="ghost-button"
+        type="button"
+        (click)="cancelled.emit()"
+      >
+        {{ language.t('common.cancel') }}
+      </button>
+      <button
+        class="primary-button"
+        type="submit"
+        [disabled]="!canSave()"
+      >
+        {{ language.t('company.publish') }}
+      </button>
+    </div>
+  </form>
+} @else {
+  <article class="entry">
+    <div class="entry-body">
+      <div class="entry-heading">
+        <h4>{{ job().title }}</h4>
+        @if (job().moderation === 'pending') {
+          <span class="badge tone-warning">
+            {{ language.t('job.moderationPending') }}
+          </span>
+        } @else if (job().moderation === 'rejected') {
+          <span
+            class="badge tone-danger"
+            [title]="job().moderationNote ?? ''"
+          >
+            {{ language.t('job.moderationRejected') }}
+          </span>
+        }
+        @if (job().salary) {
+          <span class="pill highlight">
+            {{ job().salary }}
+          </span>
+        }
+        <span class="pill muted">
+          <span
+            class="icon"
+            style="--icon: url(/assets/jobs/users.svg)"
+          ></span>
+          {{
+            language.plural(
+              'job.applicants',
+              job().applicants ?? 0
+            )
+          }}
+        </span>
+        @if (job().publishedAt; as publishedAt) {
+          <span class="pill muted">
+            <span
+              class="icon"
+              style="--icon: url(/assets/ui/calendar.svg)"
+            ></span>
+            {{ language.t('job.publishedOn') }}
+            {{ language.shortDate(publishedAt) }}
+          </span>
+        }
+      </div>
+      <p class="entry-subtitle">{{ meta() }}</p>
+      @if (job().description) {
+        <p class="entry-description">
+          {{ job().description }}
+        </p>
+      }
+      @if (job().tags.length) {
+        <div class="pill-list entry-tags">
+          @for (tag of job().tags; track tag) {
+            <span class="pill outlined">{{ tag }}</span>
+          }
+        </div>
+      }
+      @if (job().benefits.length) {
+        <div class="pill-list entry-tags">
+          @for (benefit of job().benefits; track benefit) {
+            <span class="pill">
+              <span
+                class="icon benefit-icon"
+                style="--icon: url(/assets/jobs/award.svg)"
+              ></span>
+              {{ benefit }}
+            </span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="entry-actions">
+      <button
+        class="icon-button"
+        type="button"
+        [attr.aria-label]="language.t('common.edit')"
+        (click)="editRequested.emit()"
+      >
+        <span
+          class="icon"
+          style="--icon: url(/assets/ui/pencil.svg)"
+        >
+        </span>
+      </button>
+      <button
+        class="icon-button danger"
+        type="button"
+        [attr.aria-label]="language.t('common.delete')"
+        (click)="removed.emit()"
+      >
+        <span
+          class="icon"
+          style="--icon: url(/assets/ui/trash-2.svg)"
+        >
+        </span>
+      </button>
+    </div>
+  </article>
+}

@@ -1,0 +1,320 @@
+<app-wizard
+  [steps]="steps"
+  [step]="step()"
+  [canContinue]="canContinue()"
+  (back)="back()"
+  (next)="next()"
+>
+  @switch (step()) {
+    @case (0) {
+      <p class="step-intro">
+        {{ language.t('companyOnboarding.verifyIntro') }}
+      </p>
+
+      @if (verification(); as company) {
+        <div
+          class="verified-card"
+          [class.blocked]="!isActive()"
+        >
+          <div class="verified-head">
+            <span class="verified-icon">
+              <span
+                class="icon"
+                [style.--icon]="
+                  isActive()
+                    ? 'url(/assets/ui/shield.svg)'
+                    : 'url(/assets/ui/flag.svg)'
+                "
+              >
+              </span>
+            </span>
+            <div>
+              <p class="verified-name">
+                {{ company.legalName }}
+              </p>
+              <span
+                class="status-badge"
+                [class]="'status-' + company.status"
+              >
+                {{
+                  language.t(
+                    'companyOnboarding.status.' +
+                      company.status
+                  )
+                }}
+              </span>
+            </div>
+          </div>
+
+          <dl class="verified-details">
+            <div>
+              <dt>CUI</dt>
+              <dd>{{ company.cui }}</dd>
+            </div>
+            <div>
+              <dt>
+                {{ language.t('companyOnboarding.regNo') }}
+              </dt>
+              <dd>
+                {{ company.registrationNumber || '-' }}
+              </dd>
+            </div>
+            <div>
+              <dt>
+                {{
+                  language.t('companyOnboarding.registered')
+                }}
+              </dt>
+              <dd>
+                {{
+                  company.registeredAt
+                    ? language.shortDate(
+                        company.registeredAt
+                      )
+                    : '-'
+                }}
+              </dd>
+            </div>
+            <div>
+              <dt>CAEN</dt>
+              <dd>{{ company.caenCode || '-' }}</dd>
+            </div>
+            <div class="detail-full">
+              <dt>
+                {{
+                  language.t('companyOnboarding.address')
+                }}
+              </dt>
+              <dd>{{ company.address }}</dd>
+            </div>
+          </dl>
+
+          @if (!isActive()) {
+            <p class="note error verify-note">
+              {{
+                language.t('companyOnboarding.notActive')
+              }}
+            </p>
+          }
+
+          <button
+            class="link-button change-button"
+            type="button"
+            (click)="resetVerification()"
+          >
+            {{ language.t('companyOnboarding.change') }}
+          </button>
+        </div>
+      } @else {
+        <div class="cui-row">
+          <label class="field">
+            <span>
+              {{ language.t('companyOnboarding.cuiLabel') }}
+            </span>
+            <input
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="RO14399840"
+              [value]="cui()"
+              (input)="setCui($any($event.target).value)"
+              (keydown.enter)="verify()"
+            />
+          </label>
+          <button
+            class="primary-button verify-button"
+            type="button"
+            [disabled]="!cui().trim() || verifying()"
+            (click)="verify()"
+          >
+            <span
+              class="icon"
+              [class.spinning]="verifying()"
+              [style.--icon]="
+                verifying()
+                  ? 'url(/assets/ui/loader-circle.svg)'
+                  : 'url(/assets/ui/search.svg)'
+              "
+            >
+            </span>
+            {{
+              language.t(
+                verifying()
+                  ? 'companyOnboarding.verifying'
+                  : 'companyOnboarding.verify'
+              )
+            }}
+          </button>
+        </div>
+        @if (verifyError(); as error) {
+          <p class="note error verify-note">
+            {{
+              language.t('companyOnboarding.error.' + error)
+            }}
+          </p>
+        }
+        <p class="note verify-note">
+          {{ language.t('companyOnboarding.verifyHint') }}
+        </p>
+      }
+    }
+    @case (1) {
+      <p class="step-intro">
+        {{ language.t('companyOnboarding.profileIntro') }}
+      </p>
+      <app-company-tab
+        [profile]="draft()"
+        (changed)="updateDraft($event)"
+      >
+      </app-company-tab>
+    }
+    @case (2) {
+      <p class="step-intro">
+        {{ language.t('companyOnboarding.recruiterIntro') }}
+      </p>
+      <div class="form-grid">
+        <label class="field">
+          <span>{{
+            language.t('auth.fullNameLabel')
+          }}</span>
+          <input
+            type="text"
+            autocomplete="name"
+            [value]="recruiter().fullName"
+            (input)="
+              setRecruiter(
+                'fullName',
+                $any($event.target).value
+              )
+            "
+          />
+        </label>
+        <label class="field">
+          <span>
+            {{ language.t('companyOnboarding.jobRole') }}
+          </span>
+          <input
+            type="text"
+            autocomplete="organization-title"
+            [placeholder]="
+              language.t('companyOnboarding.jobRoleHint')
+            "
+            [value]="recruiter().role"
+            (input)="
+              setRecruiter(
+                'role',
+                $any($event.target).value
+              )
+            "
+          />
+        </label>
+        <label class="field">
+          <span>
+            {{ language.t('companyOnboarding.workEmail') }}
+          </span>
+          <input
+            type="email"
+            autocomplete="email"
+            placeholder="nume@companie.ro"
+            [value]="recruiter().email"
+            (input)="
+              setRecruiter(
+                'email',
+                $any($event.target).value
+              )
+            "
+          />
+        </label>
+        <label class="field">
+          <span>{{ language.t('profile.phone') }}</span>
+          <input
+            type="tel"
+            autocomplete="tel"
+            [value]="recruiter().phone"
+            (input)="
+              setRecruiter(
+                'phone',
+                $any($event.target).value
+              )
+            "
+          />
+        </label>
+      </div>
+
+      @switch (emailCheck()) {
+        @case ('match') {
+          <p class="note success email-note">
+            {{ language.t('companyOnboarding.emailMatch') }}
+          </p>
+        }
+        @case ('free') {
+          <p class="note warning email-note">
+            {{ language.t('companyOnboarding.emailFree') }}
+          </p>
+        }
+        @case ('other') {
+          <p class="note email-note">
+            {{ language.t('companyOnboarding.emailOther') }}
+          </p>
+        }
+      }
+
+      <label class="checkbox consent">
+        <input
+          type="checkbox"
+          [checked]="authorized()"
+          (change)="
+            authorized.set($any($event.target).checked)
+          "
+        />
+        <span>
+          {{ language.t('companyOnboarding.authorized') }}
+          <strong>
+            {{ verification()?.legalName ?? draft().name }}
+          </strong>
+          {{
+            language.t('companyOnboarding.authorizedSuffix')
+          }}
+        </span>
+      </label>
+    }
+    @case (3) {
+      <p class="step-intro">
+        {{ language.t('companyOnboarding.cultureIntro') }}
+      </p>
+      <div class="field">
+        <span>
+          {{ language.t('companyOnboarding.workModel') }}
+        </span>
+        <div class="choices">
+          @for (model of workModels; track model) {
+            <button
+              class="choice"
+              type="button"
+              [class.active]="draft().workModel === model"
+              (click)="updateDraft({ workModel: model })"
+            >
+              {{
+                language.t(
+                  'companyOnboarding.workModel.' + model
+                )
+              }}
+            </button>
+          }
+        </div>
+      </div>
+      <div class="field perks-field">
+        <span>{{
+          language.t('companyOnboarding.perks')
+        }}</span>
+        <app-tag-input
+          placeholderKey="company.benefitPlaceholder"
+          addLabelKey="company.addBenefit"
+          [tags]="draft().perks ?? []"
+          (changed)="updateDraft({ perks: $event })"
+        >
+        </app-tag-input>
+      </div>
+    }
+  }
+</app-wizard>

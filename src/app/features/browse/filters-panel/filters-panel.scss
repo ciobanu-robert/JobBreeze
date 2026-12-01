@@ -1,0 +1,12 @@
+:host {
+  display: contents;
+}
+
+.filters {
+  display: grid;
+  gap: 20px;
+}
+
+.footer > button {
+  flex: 1;
+}

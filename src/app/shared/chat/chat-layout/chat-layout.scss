@@ -1,0 +1,161 @@
+:host {
+  display: contents;
+}
+
+.chat-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  overflow: hidden;
+}
+
+.chat-list {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+}
+
+.list-header {
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid var(--border);
+
+  h1 {
+    color: var(--foreground);
+    font: 700 24px var(--font-sans);
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin: 4px 0 14px;
+    color: var(--muted-foreground);
+    font-size: 13px;
+  }
+}
+
+.list-items,
+.chat-thread {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
+    transparent
+  );
+}
+
+.list-items {
+  --fade: 16px;
+
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--fade) 8px;
+  overflow-y: auto;
+}
+
+.chat {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chat-title {
+  flex: 1;
+  min-width: 0;
+
+  h2 {
+    color: var(--foreground);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  p {
+    margin-top: 2px;
+    color: var(--muted-foreground);
+    font-size: 12px;
+  }
+}
+
+.back-button {
+  display: none;
+  color: var(--foreground);
+}
+
+.chat-thread {
+  --fade: 20px;
+
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--fade) 20px;
+  overflow-y: auto;
+}
+
+.chat-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+
+  .icon {
+    width: 40px;
+    height: 40px;
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 767px) {
+  .chat-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chat-list {
+    border-right: 0;
+  }
+
+  .chat,
+  .show-chat .chat-list {
+    display: none;
+  }
+
+  .show-chat .chat {
+    display: flex;
+  }
+
+  .list-header {
+    padding: 16px;
+  }
+
+  .chat-header {
+    padding: 10px 16px;
+  }
+
+  .chat-thread {
+    --fade: 16px;
+
+    padding: var(--fade) 16px;
+  }
+
+  .back-button {
+    display: grid;
+  }
+}

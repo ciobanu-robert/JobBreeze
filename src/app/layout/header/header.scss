@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  min-height: 78px;
+}
+
+.header-options {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

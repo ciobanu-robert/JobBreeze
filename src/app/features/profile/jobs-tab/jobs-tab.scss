@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+app-job-post-card + app-job-post-card {
+  display: block;
+  margin-top: 24px;
+}
