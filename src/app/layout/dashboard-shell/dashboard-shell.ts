@@ -103,6 +103,11 @@ export class DashboardShell {
       route: '/admin/users',
     },
     {
+      icon: '/assets/communication/bot.svg',
+      labelKey: 'nav.adminJobby',
+      route: '/admin/jobby',
+    },
+    {
       icon: '/assets/ui/settings.svg',
       labelKey: 'nav.adminSettings',
       route: '/admin/settings',

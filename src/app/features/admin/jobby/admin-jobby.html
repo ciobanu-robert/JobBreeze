@@ -1,0 +1,200 @@
+<app-page-layout
+  width="wide"
+  [heading]="language.t('admin.jobbyTitle')"
+  [subheading]="language.t('admin.jobbySubtitle')"
+>
+  <div class="kpi-grid">
+    @for (kpi of kpis(); track kpi.labelKey) {
+      <div class="kpi">
+        <span class="kpi-label">{{
+          language.t(kpi.labelKey)
+        }}</span>
+        <span class="kpi-value">{{ kpi.value }}</span>
+        <span class="kpi-foot kpi-muted">{{
+          language.t(kpi.hintKey)
+        }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>{{ language.t('admin.jobbyTopics') }}</h2>
+      <ul class="topic-list">
+        @for (stat of topicStats(); track stat.topic) {
+          <li>
+            <button
+              class="topic-row"
+              type="button"
+              [class.active]="topic() === stat.topic"
+              [attr.aria-pressed]="topic() === stat.topic"
+              (click)="toggleTopic(stat.topic)"
+            >
+              <span class="topic-name">{{
+                language.t('admin.jobbyTopic.' + stat.topic)
+              }}</span>
+              <span class="topic-count">
+                {{ stat.count }} · {{ stat.share }}%
+              </span>
+              <span class="topic-bar">
+                <span [style.width.%]="stat.share"></span>
+              </span>
+            </button>
+          </li>
+        } @empty {
+          <li class="meta">
+            {{ language.t('admin.jobbyEmpty') }}
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="card">
+      <header class="panel-head">
+        <h2>{{ language.t('admin.jobbyUnanswered') }}</h2>
+        @if (unansweredQuestions().length) {
+          <button
+            class="link-button"
+            type="button"
+            (click)="topic.set('unanswered')"
+          >
+            {{ language.t('admin.viewAll') }}
+          </button>
+        }
+      </header>
+      <p class="meta hint">
+        {{ language.t('admin.jobbyUnansweredHint') }}
+      </p>
+      <ul class="attention-list">
+        @for (
+          question of unansweredQuestions();
+          track question.message.id
+        ) {
+          <li>
+            <div>
+              <p class="item-title">
+                “{{ question.message.text }}”
+              </p>
+              <p class="meta">
+                {{ question.row.chat.userName }} ·
+                {{
+                  language.dateTime(question.message.sentAt)
+                }}
+              </p>
+            </div>
+            <button
+              class="outline-button small"
+              type="button"
+              (click)="viewing.set(question.row)"
+            >
+              {{ language.t('admin.jobbyOpen') }}
+            </button>
+          </li>
+        } @empty {
+          <li class="meta">
+            {{ language.t('admin.jobbyUnansweredEmpty') }}
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+
+  <section class="chats">
+    <h2>{{ language.t('admin.jobbyChats') }}</h2>
+    <div class="toolbar">
+      <app-filter-tabs
+        [options]="roleOptions()"
+        [(value)]="role"
+      >
+      </app-filter-tabs>
+      <app-search-input
+        [placeholder]="language.t('admin.jobbySearch')"
+        [(value)]="query"
+      >
+      </app-search-input>
+    </div>
+    <app-filter-tabs
+      class="sub-filters"
+      variant="chip"
+      [options]="topicOptions()"
+      [(value)]="topic"
+    >
+    </app-filter-tabs>
+
+    <ul class="card-list">
+      @for (row of filtered(); track row.chat.id) {
+        <li class="card">
+          <header class="chat-head">
+            <div>
+              <span class="badge">
+                {{ language.t('admin.role.' + row.chat.role) }}
+              </span>
+              <h3>{{ row.chat.title }}</h3>
+              <p class="meta">
+                {{ row.chat.userName }} ·
+                {{ language.dateTime(row.chat.startedAt) }} ·
+                {{
+                  language.plural(
+                    'admin.jobbyQuestions',
+                    row.questions.length
+                  )
+                }}
+              </p>
+            </div>
+            <button
+              class="outline-button small"
+              type="button"
+              (click)="viewing.set(row)"
+            >
+              <span
+                class="icon"
+                style="--icon: url(/assets/ui/eye.svg)"
+              ></span>
+              {{ language.t('admin.view.conversation') }}
+            </button>
+          </header>
+          <div class="button-row topics">
+            @for (item of row.topics; track item) {
+              <span class="badge tone-primary">
+                {{ language.t('admin.jobbyTopic.' + item) }}
+              </span>
+            }
+            @if (row.unanswered) {
+              <span class="badge tone-warning">
+                {{
+                  language.plural(
+                    'admin.jobbyUnansweredCount',
+                    row.unanswered
+                  )
+                }}
+              </span>
+            }
+          </div>
+        </li>
+      } @empty {
+        <li class="empty-state">
+          {{ language.t('admin.jobbyEmpty') }}
+        </li>
+      }
+    </ul>
+  </section>
+</app-page-layout>
+
+<app-dialog
+  size="lg"
+  [open]="!!viewing()"
+  [heading]="viewing()?.chat?.title ?? ''"
+  [subheading]="subheading(viewing())"
+  (closed)="viewing.set(null)"
+>
+  <div class="thread">
+    @for (message of viewing()?.chat?.messages ?? []; track message.id) {
+      <app-message-bubble
+        [message]="message"
+        [author]="author(message)"
+        [highlight]="unansweredIds().has(message.id)"
+      >
+      </app-message-bubble>
+    }
+  </div>
+</app-dialog>

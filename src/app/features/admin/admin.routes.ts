@@ -30,6 +30,13 @@ export const ADMIN_ROUTES: Routes = [
       ),
   },
   {
+    path: 'jobby',
+    loadComponent: () =>
+      import('./jobby/admin-jobby').then(
+        (m) => m.AdminJobby,
+      ),
+  },
+  {
     path: 'settings',
     loadComponent: () =>
       import('../settings/settings').then(

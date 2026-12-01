@@ -5,6 +5,7 @@ import {
   signal,
 } from '@angular/core';
 import {
+  AdminJobbyChat,
   AdminReport,
   AdminUser,
   ModerationFlag,
@@ -21,13 +22,16 @@ import {
   DEMO_USERS,
   demoMetrics,
 } from '../../data/demo-admin';
+import { DEMO_ADMIN_JOBBY_CHATS } from '../../data/demo-admin-jobby';
 import { CompanyProfileService } from './company-profile.service';
 import { CandidateService } from './candidate.service';
 import { JobService } from './job.service';
+import { JobbyService } from './jobby.service';
 import { LanguageService } from './language.service';
 import { candidateToJob } from '../../shared/utils/candidate-mappers';
 
 const METRIC_DAYS = 180;
+const CURRENT_SEEKER_ID = 'user-robert';
 const SHORT_DESCRIPTION = 80;
 const BANNED_KEYWORDS = [
   'taxă de înscriere',
@@ -66,6 +70,7 @@ export class AdminService {
   );
   private readonly language = inject(LanguageService);
   private readonly jobService = inject(JobService);
+  private readonly jobby = inject(JobbyService);
 
   private readonly moderationStore =
     signal<ModerationItem[]>(DEMO_MODERATION);
@@ -78,6 +83,28 @@ export class AdminService {
   readonly reports = this.reportsStore.asReadonly();
   readonly users = this.usersStore.asReadonly();
   readonly metrics = demoMetrics(METRIC_DAYS);
+
+  readonly jobbyChats = computed<AdminJobbyChat[]>(() => {
+    const seeker = this.users().find(
+      (user) => user.id === CURRENT_SEEKER_ID,
+    );
+    const ownChats = this.jobby
+      .chats()
+      .filter((chat) =>
+        chat.messages.some(
+          (message) => message.sender === 'me',
+        ),
+      )
+      .map((chat) => ({
+        ...chat,
+        userId: CURRENT_SEEKER_ID,
+        userName: seeker?.name ?? '',
+        role: 'seeker' as const,
+      }));
+    return [...ownChats, ...DEMO_ADMIN_JOBBY_CHATS].sort(
+      (a, b) => b.startedAt.localeCompare(a.startedAt),
+    );
+  });
 
   readonly pendingJobs = computed(() =>
     this.moderation().filter(

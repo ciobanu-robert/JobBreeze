@@ -58,7 +58,7 @@ function percentChange(
     LineChart,
     BarChart,
   ],
-  styleUrl: './admin-dashboard.scss',
+  styleUrls: ['../admin.scss', './admin-dashboard.scss'],
   templateUrl: './admin-dashboard.html',
 })
 export class AdminDashboard {

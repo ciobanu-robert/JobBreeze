@@ -5,10 +5,11 @@ import {
 } from '../models/conversation';
 import { JobbyChat } from '../models/jobby';
 import { LanguageService } from './language.service';
+import { DEMO_JOBBY_CHATS } from '../../data/demo-jobby';
 import {
-  DEMO_JOBBY_CHATS,
-  JOBBY_REPLIES,
-} from '../../data/demo-jobby';
+  jobbyReplyKey,
+  jobbyTopic,
+} from '../../shared/utils/jobby-topics';
 
 const REPLY_DELAY_MS = 1200;
 const TITLE_MAX_LENGTH = 40;
@@ -88,16 +89,9 @@ export class JobbyService {
     text: string,
     attachments: ChatAttachment[],
   ): string {
-    if (!text && attachments.length) {
-      return this.language.t('jobby.reply.file');
-    }
-    const lower = text.toLowerCase();
-    const reply = JOBBY_REPLIES.find(
-      ({ keywords }) =>
-        keywords.length === 0 ||
-        keywords.some((word) => lower.includes(word)),
+    return this.language.t(
+      jobbyReplyKey(jobbyTopic(text, attachments)),
     );
-    return reply ? this.language.t(reply.key) : '';
   }
 
   private message(

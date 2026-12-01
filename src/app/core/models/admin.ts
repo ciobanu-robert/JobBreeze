@@ -1,5 +1,6 @@
 import { ChatMessage } from './conversation';
 import { Job, JobModerationStatus } from './job';
+import { JobbyChat } from './jobby';
 import { ReportReason } from './report';
 
 export type ModerationFlag =
@@ -101,4 +102,10 @@ export interface DailyMetric {
   seekers: number;
   companies: number;
   applications: number;
+}
+
+export interface AdminJobbyChat extends JobbyChat {
+  userId: string;
+  userName: string;
+  role: AdminUserRole;
 }

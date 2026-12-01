@@ -96,19 +96,18 @@ export const DEMO_JOBBY_CHATS: JobbyChat[] = [
 export const JOBBY_REPLIES: JobbyReply[] = [
   {
     keywords: ['cv', 'resume', 'curriculum'],
-    key: 'jobby.reply.cv',
+    topic: 'cv',
   },
   {
     keywords: ['interview', 'interviu'],
-    key: 'jobby.reply.interview',
+    topic: 'interview',
   },
   {
     keywords: ['salary', 'salariu', 'negoci', 'negotiat'],
-    key: 'jobby.reply.salary',
+    topic: 'salary',
   },
   {
     keywords: ['job', 'role', 'rol', 'fit', 'potriv'],
-    key: 'jobby.reply.jobs',
+    topic: 'jobs',
   },
-  { keywords: [], key: 'jobby.reply.fallback' },
 ];

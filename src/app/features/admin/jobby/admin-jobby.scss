@@ -1,0 +1,119 @@
+h2 {
+  margin: 0 0 14px;
+  color: var(--foreground);
+  font: 600 16px var(--font-sans);
+}
+
+.panel-head h2 {
+  margin-bottom: 4px;
+}
+
+.hint {
+  margin: 0 0 6px;
+}
+
+.topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topic-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--muted);
+  }
+
+  &.active {
+    border-color: var(--primary);
+    background: var(--secondary);
+  }
+}
+
+.topic-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.topic-count {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.topic-bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--primary);
+  }
+}
+
+.chats {
+  margin-top: 28px;
+
+  > h2 {
+    margin-bottom: 0;
+    font-size: 18px;
+  }
+}
+
+.card-list {
+  margin-top: 16px;
+}
+
+.chat-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+
+  > button {
+    flex-shrink: 0;
+  }
+}
+
+h3 {
+  margin: 10px 0 2px;
+  color: var(--foreground);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.topics:not(:empty) {
+  margin-top: 14px;
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .chat-head {
+    flex-direction: column;
+  }
+}
